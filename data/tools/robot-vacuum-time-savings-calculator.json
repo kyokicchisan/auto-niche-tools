@@ -1,0 +1,28 @@
+{
+  "slug": "robot-vacuum-time-savings-calculator",
+  "title": "ロボット掃除機 時短＆時給換算コスパ計算機！本体代は何ヶ月で回収できる？",
+  "category": "家電・エネルギー",
+  "summary": "ロボット掃除機（ルンバ等）の購入費用は何ヶ月で回収できる？日々の掃除時間とあなたの時給換算価値から、節約できる時間と実質的なコスパ・回収期間を即座にシミュレーションします。",
+  "targetKeywords": [
+    "ロボット掃除機 コスパ 計算",
+    "ロボット掃除機 元が取れる",
+    "ルンバ 時速換算 比較"
+  ],
+  "affiliateSearchQuery": "ロボット掃除機 自動ゴミ収集 水拭き",
+  "affiliateRecommendations": [
+    {
+      "name": "自動ゴミ収集＆水拭き対応 高機能ロボット掃除機",
+      "description": "ゴミ捨て頻度を数ヶ月に1回へ激減させ、床拭きの手間もゼロにするためタイムパフォーマンスが最大化します。",
+      "searchQuery": "ロボット掃除機 水拭き 自動ゴミ収集"
+    },
+    {
+      "name": "配線整理用コードカバー・ケーブル配線モール",
+      "description": "ロボット掃除機の立ち往生を未然に防ぎ、外出先からの自動清掃の成功率を100%に近づけます。",
+      "searchQuery": "配線モール ケーブルカバー 床用"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"devicePrice\">ロボット掃除機 本体価格（円）</label>\n    <input type=\"number\" id=\"devicePrice\" value=\"68000\" min=\"10000\" step=\"1000\" oninput=\"calculateTimeSavings()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"cleanMinutes\">1回あたりの掃除機がけ時間（分）</label>\n    <input type=\"number\" id=\"cleanMinutes\" value=\"20\" min=\"5\" max=\"120\" step=\"5\" oninput=\"calculateTimeSavings()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"cleanFrequency\">週の掃除頻度（回）</label>\n    <select id=\"cleanFrequency\" onchange=\"calculateTimeSavings()\">\n      <option value=\"1\">週1回</option>\n      <option value=\"2\">週2回</option>\n      <option value=\"3\" selected>週3回</option>\n      <option value=\"5\">週5回（平日毎日）</option>\n      <option value=\"7\">毎日（週7回）</option>\n    </select>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"hourlyWage\">ご自身の時給換算価値（円/時間）</label>\n    <input type=\"number\" id=\"hourlyWage\" value=\"1800\" min=\"1000\" step=\"100\" oninput=\"calculateTimeSavings()\">\n  </div>\n  <div id=\"calcResult\" class=\"result-box\"></div>\n</div>",
+  "calculatorJs": "function calculateTimeSavings() {\n  const price = parseFloat(document.getElementById('devicePrice').value) || 0;\n  const minutes = parseFloat(document.getElementById('cleanMinutes').value) || 0;\n  const freq = parseFloat(document.getElementById('cleanFrequency').value) || 0;\n  const wage = parseFloat(document.getElementById('hourlyWage').value) || 0;\n\n  // ロボット掃除機導入後も、フィルター掃除や片付け等で約15%の手間が残ると仮定\n  const netMinutesSavedPerClean = minutes * 0.85;\n  const weeklyMinutesSaved = netMinutesSavedPerClean * freq;\n  const monthlyHoursSaved = (weeklyMinutesSaved * (52 / 12)) / 60;\n  const annualHoursSaved = (weeklyMinutesSaved * 52) / 60;\n\n  // 月あたりの金銭的価値\n  const monthlyValue = monthlyHoursSaved * wage;\n\n  let payoffMonths = monthlyValue > 0 ? (price / monthlyValue) : 0;\n  let payoffDisplay = payoffMonths > 0 ? payoffMonths.toFixed(1) + 'ヶ月' : '算出不可';\n\n  const resultBox = document.getElementById('calcResult');\n  resultBox.innerHTML = `\n    <div class=\"result-headline\">\n      結論：<strong>約${payoffDisplay}</strong>で本体代の元が取れます！\n    </div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>年間浮く時間</span>\n        <strong>${annualHoursSaved.toFixed(1)} 時間</strong>\n        <small>まるまる自由な時間が増加</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>月間の創出価値</span>\n        <strong>${Math.round(monthlyValue).toLocaleString()} 円/月</strong>\n        <small>時給${wage.toLocaleString()}円換算</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>3年利用時の実質利益</span>\n        <strong>${Math.round((monthlyValue * 36) - price).toLocaleString()} 円</strong>\n        <small>本体代を差し引いた差引純便益</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateTimeSavings);",
+  "articleHtml": "<h2>ロボット掃除機は本当に「元が取れる」家電なのか？</h2><p>ルンバをはじめとするロボット掃除機は、5万円〜15万円台と決して安い買い物ではありません。購入を躊躇する多くの人が「自分で掃除機をかければタダなのに、高いお金を払う価値があるのか」と悩みます。しかし、タイムパフォーマンス（タイパ）の観点から考えると、ロボット掃除機は全家電の中でもトップクラスの投資対効果を誇ります。</p><h3>時間単価（時給）で考える家電投資の基準</h3><p>掃除機がけに毎日15分費やしている場合、1ヶ月で約7.5時間、年間では約90時間もの労働になります。一般的な社会人の時給（手取り換算で1,500円〜2,000円）で換算すると、年間で13万〜18万円相当の労働時間です。ロボット掃除機の本体代金が7万円前後であれば、わずか半年〜1年未満で投じた資金以上の価値を取り戻せる計算になります。</p><h3>失敗しない選び方：自動ゴミ収集＆水拭きがタイパ向上の鍵</h3><p>安価なエントリーモデルを買ったものの、「毎回ダストボックスのゴミを捨てるのが面倒」「床のベタつきが取れず結局モップがけが必要」となり、使用頻度が落ちてしまうケースは少なくありません。真に手放しで時短効果を最大化したい場合は、次の2点を備えたモデルがおすすめです。</p><ul><li><strong>自動ゴミ収集機能</strong>：約2ヶ月間ゴミ捨てが不要になり、日々のメンテナンス時間をほぼゼロにします。</li><li><strong>吸引・水拭き両用モデル</strong>：裸足で歩いた時の皮脂汚れやざらつきを同時に解消し、フローリング拭き掃除の時間を完全にカットします。</li></ul><h3>導入前にチェックしたい「床の障害物対策」</h3><p>ロボット掃除機を効率よく走らせるためには、床に置いたコード類や小物を整理する必要があります。最初に配線カバーでケーブルを浮かせたり、床置き収納を減らす工夫をするだけで、清掃エラーによる立ち往生を防ぎ、外出中に掃除が完了する快適な生活が手に入ります。</p>",
+  "createdAt": "2026-11-28"
+}
