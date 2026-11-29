@@ -189,5 +189,41 @@
     ],
     "affiliateSearchQuery": "ロボット掃除機 自動ゴミ収集 水拭き",
     "status": "done"
+  },
+  {
+    "slug": "nas-cloud-storage-cost-breakeven",
+    "title": "自宅NAS vs 有料クラウド維持費比較＆元取れシミュレーター（iCloud・Google One・Dropbox）",
+    "category": "ガジェット・PC",
+    "targetKeywords": [
+      "NAS クラウド 比較",
+      "iCloud NAS 乗り換え 費用",
+      "Synology コスパ 計算"
+    ],
+    "affiliateSearchQuery": "Synology NAS 2ベイ",
+    "status": "done"
+  },
+  {
+    "slug": "pressure-washer-car-wash-breakeven",
+    "title": "家庭用高圧洗浄機元取れ計算機｜コイン洗車・ガソリンスタンド洗車機との損益分岐点",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "高圧洗浄機 洗車 元取れる",
+      "ケルヒャー 洗車代 節約",
+      "コイン洗車 高圧洗浄機 比較"
+    ],
+    "affiliateSearchQuery": "ケルヒャー 高圧洗浄機 静音",
+    "status": "pending"
+  },
+  {
+    "slug": "portable-power-solar-breakeven",
+    "title": "ポータブル電源＋ソーラーパネル元取れシミュレーター｜日常節電と停電・防災の投資回収計算",
+    "category": "家電・エネルギー",
+    "targetKeywords": [
+      "ポータブル電源 ソーラーパネル 元取れる",
+      "ポタ電 節電 効果",
+      "家庭用ソーラー ポータブル電源 比較"
+    ],
+    "affiliateSearchQuery": "ポータブル電源 ソーラーパネル セット",
+    "status": "pending"
   }
 ]
