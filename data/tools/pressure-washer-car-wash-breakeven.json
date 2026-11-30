@@ -1,0 +1,28 @@
+{
+  "slug": "pressure-washer-car-wash-breakeven",
+  "title": "家庭用高圧洗浄機元取れ計算機｜コイン洗車・ガソリンスタンド洗車機との損益分岐点",
+  "category": "暮らし・節約",
+  "summary": "コイン洗車場やガソリンスタンドの洗車機を利用中の方へ。家庭用高圧洗浄機（ケルヒャー等）を購入した場合の損益分岐点を瞬時に計算！何回の洗車で元が取れて何円節約できるかが一目でわかります。",
+  "targetKeywords": [
+    "高圧洗浄機 洗車 元取れる",
+    "ケルヒャー 洗車代 節約",
+    "コイン洗車 高圧洗浄機 比較"
+  ],
+  "affiliateSearchQuery": "ケルヒャー 高圧洗浄機 静音",
+  "affiliateRecommendations": [
+    {
+      "name": "ケルヒャー(KARCHER) 高圧洗浄機 K3 サイレント プラス",
+      "description": "体感音を約50%カットした静音モデル。住宅街でも気を遣わずに本格的な洗車や外壁掃除が可能で、元を取るのに最適なベストセラーです。",
+      "searchQuery": "ケルヒャー K3 サイレント プラス"
+    },
+    {
+      "name": "ケルヒャー用 フォームノズル＆カーシャンプーセット",
+      "description": "高圧洗浄機の先端に取り付けるだけで、プロ並みの濃密な泡洗車を実現。愛車を傷つけずにピカピカに仕上げることができます。",
+      "searchQuery": "ケルヒャー フォームノズル 洗車"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"washCost\">現在の1回あたり洗車代（円）</label>\n    <input type=\"number\" id=\"washCost\" value=\"800\" min=\"0\" step=\"50\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"washFrequency\">月間の洗車回数（回）</label>\n    <input type=\"number\" id=\"washFrequency\" value=\"2\" min=\"0.5\" step=\"0.5\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"machinePrice\">高圧洗浄機の本体・付属品価格（円）</label>\n    <input type=\"number\" id=\"machinePrice\" value=\"24000\" min=\"0\" step=\"1000\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"runningCost\">1回あたりの水道・電気代目安（円）</label>\n    <input type=\"number\" id=\"runningCost\" value=\"40\" min=\"0\" step=\"5\" oninput=\"calculateBreakeven()\">\n  </div>\n</div>\n<div id=\"calcResult\" class=\"result-box\"></div>",
+  "calculatorJs": "function calculateBreakeven() {\n  const washCost = parseFloat(document.getElementById('washCost').value) || 0;\n  const washFrequency = parseFloat(document.getElementById('washFrequency').value) || 0;\n  const machinePrice = parseFloat(document.getElementById('machinePrice').value) || 0;\n  const runningCost = parseFloat(document.getElementById('runningCost').value) || 0;\n\n  const savingPerWash = washCost - runningCost;\n  const monthlySaving = savingPerWash * washFrequency;\n  const resultEl = document.getElementById('calcResult');\n\n  if (savingPerWash <= 0) {\n    resultEl.innerHTML = '<div class=\"result-headline\">結論：<strong>現在の洗車代が高圧洗浄機のランニングコスト以下です</strong></div><p style=\"text-align:center; color:#666; font-size:0.9rem; margin-top:10px;\">費用面での回収は難しいですが、自宅で好きな時に洗車できる利便性やクオリティ向上を目的とする場合におすすめです。</p>';\n    return;\n  }\n\n  const washesToBreakeven = Math.ceil(machinePrice / savingPerWash);\n  const monthsToBreakeven = (washesToBreakeven / washFrequency).toFixed(1);\n  const yearlySaving = Math.round(monthlySaving * 12);\n  const threeYearSaving = Math.round((monthlySaving * 36) - machinePrice);\n\n  resultEl.innerHTML = '<div class=\"result-headline\">結論：<strong>約 ' + washesToBreakeven + ' 回の洗車（約 ' + monthsToBreakeven + ' ヶ月）で元が取れます！</strong></div>' +\n    '<div class=\"metrics-row\">' +\n      '<div class=\"metric-card\"><span>1回あたりの節約額</span><strong>' + savingPerWash.toLocaleString() + '円</strong><small>洗車代 - ランニングコスト</small></div>' +\n      '<div class=\"metric-card\"><span>年間節約金額</span><strong>' + yearlySaving.toLocaleString() + '円</strong><small>月' + washFrequency + '回ペース計算</small></div>' +\n      '<div class=\"metric-card\"><span>3年後の実質プラス額</span><strong>' + threeYearSaving.toLocaleString() + '円</strong><small>本体代金を差し引いた純利益</small></div>' +\n    '</div>';\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateBreakeven);",
+  "articleHtml": "<h2>高圧洗浄機で洗車代は本当に元が取れる？損益分岐点を徹底検証</h2><p>ガソリンスタンドのシャンプー洗車や撥水洗車、コイン洗車場の高圧ガン。月1〜2回の洗車でも、年間で見ると数万円単位の出費になっていることがあります。「家庭用高圧洗浄機を購入すれば節約になるのでは？」とお悩みの方に向けて、実際のコスト構造と元が取れるまでの期間を解説します。</p><h3>1回あたりの水道代・電気代は驚くほど安い</h3><p>高圧洗浄機は水圧を高くして噴射するため、水道の使用量はホースで流す場合よりも削減（節水）されます。一般的な家庭用高圧洗浄機（ケルヒャーなど）を洗車で約15〜20分間使用した場合のランニングコストは以下の通りです。</p><ul><li><strong>水道代：</strong>約20円〜30円（使用水量：約80〜100L）</li><li><strong>電気代：</strong>約10円〜15円（消費電力：1000〜1300W程度）</li></ul><p>合計しても<strong>1回あたり約30円〜50円程度</strong>しかかかりません。コイン洗車場（500円〜800円）やスタンドの自動洗車機（800円〜1,500円）と比較すると、1回洗車するたびに500円〜1,000円前後の節約になります。</p><h3>損益分岐点を早める3つのポイント</h3><p>高圧洗浄機を購入して最短で「元を取る」ためには、以下のポイントを意識しましょう。</p><ol><li><strong>静音モデルを選ぶ：</strong>住宅街やマンションの駐車場で使用する場合、動作音が大きいと使用頻度が落ちてしまいます。「静音（サイレント）モデル」を選ぶことでストレスなく頻繁に洗車できます。</li><li><strong>フォームノズルを活用する：</strong>泡洗浄ができるフォームノズルを組み合わせると、手洗いのクオリティが劇的に向上し、店舗の高級泡手洗い洗車（3,000円以上）と同等の仕上がりを自作できます。</li><li><strong>車以外の掃除にも使い倒す：</strong>家の外壁、ベランダ、玄関アプローチ、コケ落とし、網戸掃除などに活用することで、実質的なコスト回収スピードはさらに何倍にも加速します。</li></ol><h3>まとめ：月1回以上の洗車習慣があるなら買い！</h3><p>本体価格2万円〜3万円前後の静音高圧洗浄機を購入した場合、月2回の洗車をする人なら**約1年〜1年半（20回〜30回程度の洗車）**で完全に元が取れる計算になります。節約だけでなく「愛車をいつでも好きな時に綺麗にできる」という体験価値も大きいため、洗車頻度が高い方は導入を強くおすすめします。</p>",
+  "createdAt": "2026-11-30"
+}

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家庭用高圧洗浄機元取れ計算機｜コイン洗車・ガソリンスタンド洗車機との損益分岐点 | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="コイン洗車場やガソリンスタンドの洗車機を利用中の方へ。家庭用高圧洗浄機（ケルヒャー等）を購入した場合の損益分岐点を瞬時に計算！何回の洗車で元が取れて何円節約できるかが一目でわかります。">
+  <meta name="keywords" content="高圧洗浄機 洗車 元取れる, ケルヒャー 洗車代 節約, コイン洗車 高圧洗浄機 比較">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">暮らし・節約</span>
+      <h1>家庭用高圧洗浄機元取れ計算機｜コイン洗車・ガソリンスタンド洗車機との損益分岐点</h1>
+      <p class="summary">コイン洗車場やガソリンスタンドの洗車機を利用中の方へ。家庭用高圧洗浄機（ケルヒャー等）を購入した場合の損益分岐点を瞬時に計算！何回の洗車で元が取れて何円節約できるかが一目でわかります。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="washCost">現在の1回あたり洗車代（円）</label>
+    <input type="number" id="washCost" value="800" min="0" step="50" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="washFrequency">月間の洗車回数（回）</label>
+    <input type="number" id="washFrequency" value="2" min="0.5" step="0.5" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="machinePrice">高圧洗浄機の本体・付属品価格（円）</label>
+    <input type="number" id="machinePrice" value="24000" min="0" step="1000" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="runningCost">1回あたりの水道・電気代目安（円）</label>
+    <input type="number" id="runningCost" value="40" min="0" step="5" oninput="calculateBreakeven()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">ケルヒャー(KARCHER) 高圧洗浄機 K3 サイレント プラス</div>
+        <p class="aff-item-desc">体感音を約50%カットした静音モデル。住宅街でも気を遣わずに本格的な洗車や外壁掃除が可能で、元を取るのに最適なベストセラーです。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%B1%E3%83%AB%E3%83%92%E3%83%A3%E3%83%BC%20K3%20%E3%82%B5%E3%82%A4%E3%83%AC%E3%83%B3%E3%83%88%20%E3%83%97%E3%83%A9%E3%82%B9&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">ケルヒャー用 フォームノズル＆カーシャンプーセット</div>
+        <p class="aff-item-desc">高圧洗浄機の先端に取り付けるだけで、プロ並みの濃密な泡洗車を実現。愛車を傷つけずにピカピカに仕上げることができます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%B1%E3%83%AB%E3%83%92%E3%83%A3%E3%83%BC%20%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%83%8E%E3%82%BA%E3%83%AB%20%E6%B4%97%E8%BB%8A&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>高圧洗浄機で洗車代は本当に元が取れる？損益分岐点を徹底検証</h2><p>ガソリンスタンドのシャンプー洗車や撥水洗車、コイン洗車場の高圧ガン。月1〜2回の洗車でも、年間で見ると数万円単位の出費になっていることがあります。「家庭用高圧洗浄機を購入すれば節約になるのでは？」とお悩みの方に向けて、実際のコスト構造と元が取れるまでの期間を解説します。</p><h3>1回あたりの水道代・電気代は驚くほど安い</h3><p>高圧洗浄機は水圧を高くして噴射するため、水道の使用量はホースで流す場合よりも削減（節水）されます。一般的な家庭用高圧洗浄機（ケルヒャーなど）を洗車で約15〜20分間使用した場合のランニングコストは以下の通りです。</p><ul><li><strong>水道代：</strong>約20円〜30円（使用水量：約80〜100L）</li><li><strong>電気代：</strong>約10円〜15円（消費電力：1000〜1300W程度）</li></ul><p>合計しても<strong>1回あたり約30円〜50円程度</strong>しかかかりません。コイン洗車場（500円〜800円）やスタンドの自動洗車機（800円〜1,500円）と比較すると、1回洗車するたびに500円〜1,000円前後の節約になります。</p><h3>損益分岐点を早める3つのポイント</h3><p>高圧洗浄機を購入して最短で「元を取る」ためには、以下のポイントを意識しましょう。</p><ol><li><strong>静音モデルを選ぶ：</strong>住宅街やマンションの駐車場で使用する場合、動作音が大きいと使用頻度が落ちてしまいます。「静音（サイレント）モデル」を選ぶことでストレスなく頻繁に洗車できます。</li><li><strong>フォームノズルを活用する：</strong>泡洗浄ができるフォームノズルを組み合わせると、手洗いのクオリティが劇的に向上し、店舗の高級泡手洗い洗車（3,000円以上）と同等の仕上がりを自作できます。</li><li><strong>車以外の掃除にも使い倒す：</strong>家の外壁、ベランダ、玄関アプローチ、コケ落とし、網戸掃除などに活用することで、実質的なコスト回収スピードはさらに何倍にも加速します。</li></ol><h3>まとめ：月1回以上の洗車習慣があるなら買い！</h3><p>本体価格2万円〜3万円前後の静音高圧洗浄機を購入した場合、月2回の洗車をする人なら**約1年〜1年半（20回〜30回程度の洗車）**で完全に元が取れる計算になります。節約だけでなく「愛車をいつでも好きな時に綺麗にできる」という体験価値も大きいため、洗車頻度が高い方は導入を強くおすすめします。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/nas-cloud-storage-cost-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>自宅NAS vs 有料クラウド維持費比較＆元取れシミュレーター（iCloud・Google One・Dropbox）</h3>
+        <p>iCloudやGoogle One、Dropboxの毎月の課金と自宅NAS（Synology等）の初期費用＋電気代を比較！何年何ヶ月で元が取れるか、5年後のトータルコスト差額を瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/robot-vacuum-time-savings-calculator.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ロボット掃除機 時短＆時給換算コスパ計算機！本体代は何ヶ月で回収できる？</h3>
+        <p>ロボット掃除機（ルンバ等）の購入費用は何ヶ月で回収できる？日々の掃除時間とあなたの時給換算価値から、節約できる時間と実質的なコスパ・回収期間を即座にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/auto-cooker-meal-prep-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>自動調理鍋（ホットクック等）節約シミュレーター！外食・惣菜カットで何ヶ月で元が取れる？</h3>
+        <p>ホットクックや電気圧力鍋の購入で迷っている方必見！外食や惣菜を自炊に置き換えた場合の月間節約額と、本体代の元が取れるまでの月数を簡単シミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/inner-sash-insulation-payback.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>二重窓・内窓リフォーム電気代削減シミュレーター！何年で元が取れる？補助金対応版</h3>
+        <p>内窓（二重窓）の設置費用と国の補助金を考慮し、年間の電気代削減額と投資回収年数を即座に試算！何年で元が取れるかをシミュレーションして、賢くお得に住まいの断熱化を進めましょう。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/food-waste-composter-payback.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>生ごみ処理機 損益分岐点計算機【自治体助成金＆ゴミ袋代で何年で元が取れる？】</h3>
+        <p>生ごみ処理機の購入費・自治体助成金・電気代・フィルター代と、削減できる有料ゴミ袋代から「何年で元が取れるか」を即座にシミュレーション。金銭的損得とQOL向上コストを可視化します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/drum-washer-dryer-payback.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ドラム式洗濯乾燥機 vs 縦型＋干す手間 損益分岐点・時短価値シミュレーター</h3>
+        <p>ドラム式洗濯乾燥機の本体価格差を「時短効果の時給換算」で徹底シミュレーション！干す手間の削減時間や光熱費の差額から、何年で元が取れるか損益分岐点を一瞬で算出します。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateBreakeven() {
+  const washCost = parseFloat(document.getElementById('washCost').value) || 0;
+  const washFrequency = parseFloat(document.getElementById('washFrequency').value) || 0;
+  const machinePrice = parseFloat(document.getElementById('machinePrice').value) || 0;
+  const runningCost = parseFloat(document.getElementById('runningCost').value) || 0;
+
+  const savingPerWash = washCost - runningCost;
+  const monthlySaving = savingPerWash * washFrequency;
+  const resultEl = document.getElementById('calcResult');
+
+  if (savingPerWash <= 0) {
+    resultEl.innerHTML = '<div class="result-headline">結論：<strong>現在の洗車代が高圧洗浄機のランニングコスト以下です</strong></div><p style="text-align:center; color:#666; font-size:0.9rem; margin-top:10px;">費用面での回収は難しいですが、自宅で好きな時に洗車できる利便性やクオリティ向上を目的とする場合におすすめです。</p>';
+    return;
+  }
+
+  const washesToBreakeven = Math.ceil(machinePrice / savingPerWash);
+  const monthsToBreakeven = (washesToBreakeven / washFrequency).toFixed(1);
+  const yearlySaving = Math.round(monthlySaving * 12);
+  const threeYearSaving = Math.round((monthlySaving * 36) - machinePrice);
+
+  resultEl.innerHTML = '<div class="result-headline">結論：<strong>約 ' + washesToBreakeven + ' 回の洗車（約 ' + monthsToBreakeven + ' ヶ月）で元が取れます！</strong></div>' +
+    '<div class="metrics-row">' +
+      '<div class="metric-card"><span>1回あたりの節約額</span><strong>' + savingPerWash.toLocaleString() + '円</strong><small>洗車代 - ランニングコスト</small></div>' +
+      '<div class="metric-card"><span>年間節約金額</span><strong>' + yearlySaving.toLocaleString() + '円</strong><small>月' + washFrequency + '回ペース計算</small></div>' +
+      '<div class="metric-card"><span>3年後の実質プラス額</span><strong>' + threeYearSaving.toLocaleString() + '円</strong><small>本体代金を差し引いた純利益</small></div>' +
+    '</div>';
+}
+
+document.addEventListener('DOMContentLoaded', calculateBreakeven);
+  </script>
+</body>
+</html>
