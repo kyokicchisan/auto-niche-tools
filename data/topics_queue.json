@@ -225,5 +225,41 @@
     ],
     "affiliateSearchQuery": "ポータブル電源 ソーラーパネル セット",
     "status": "done"
+  },
+  {
+    "slug": "home-projector-cinema-breakeven",
+    "title": "【映画館vsプロジェクター】何回で元が取れる？ホームシアター損益分岐点シミュレーター",
+    "category": "家電・エネルギー",
+    "targetKeywords": [
+      "プロジェクター 元が取れる",
+      "ホームプロジェクター 映画館 比較",
+      "プロジェクター コスパ 計算"
+    ],
+    "affiliateSearchQuery": "ホームプロジェクター 4K",
+    "status": "pending"
+  },
+  {
+    "slug": "gaming-pc-cloud-gaming-breakeven",
+    "title": "【ゲーミングPC vs クラウドゲーミング】電気代・本体代で何年で元が取れる？損益分岐点計算機",
+    "category": "ガジェット・PC",
+    "targetKeywords": [
+      "ゲーミングPC クラウドゲーミング 比較",
+      "GeForce NOW ゲーミングPC コスパ",
+      "ゲーミングPC 電気代 損益分岐点"
+    ],
+    "affiliateSearchQuery": "ゲーミングPC RTX4060",
+    "status": "pending"
+  },
+  {
+    "slug": "standing-desk-massage-cost-calc",
+    "title": "【電動昇降デスク】腰痛整体代の削減で何ヶ月で元が取れる？導入コスパシミュレーター",
+    "category": "ガジェット・PC",
+    "targetKeywords": [
+      "電動昇降デスク コスパ",
+      "スタンディングデスク 整体代 節約",
+      "昇降デスク 元を取る"
+    ],
+    "affiliateSearchQuery": "電動昇降デスク FlexiSpot",
+    "status": "pending"
   }
 ]
