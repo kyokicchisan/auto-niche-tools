@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【映画館vsプロジェクター】何回で元が取れる？ホームシアター損益分岐点シミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="ホームプロジェクターを買うと何回の映画鑑賞で映画館より安くなる？本体代やスクリーン費用、映画館のチケット・交通費・飲食代を入力して損益分岐点となる回数や期間を瞬時にシミュレーションします。">
+  <meta name="keywords" content="プロジェクター 元が取れる, ホームプロジェクター 映画館 比較, プロジェクター コスパ 計算">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">家電・エネルギー</span>
+      <h1>【映画館vsプロジェクター】何回で元が取れる？ホームシアター損益分岐点シミュレーター</h1>
+      <p class="summary">ホームプロジェクターを買うと何回の映画鑑賞で映画館より安くなる？本体代やスクリーン費用、映画館のチケット・交通費・飲食代を入力して損益分岐点となる回数や期間を瞬時にシミュレーションします。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="projectorCost">プロジェクター＆機材初期投資（円）</label>
+    <input type="number" id="projectorCost" value="80000" step="5000" min="0" oninput="calcBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="viewersCount">普段一緒に観る人数（人）</label>
+    <input type="number" id="viewersCount" value="2" step="1" min="1" max="10" oninput="calcBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="ticketPrice">映画館チケット代／1人（円）</label>
+    <input type="number" id="ticketPrice" value="2000" step="100" min="500" oninput="calcBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="extraCostPerCinema">映画館の交通費・ポップコーン等／1回（円）</label>
+    <input type="number" id="extraCostPerCinema" value="1200" step="100" min="0" oninput="calcBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="homeCostPerMovie">自宅鑑賞のコスト目安／1回（円）</label>
+    <input type="number" id="homeCostPerMovie" value="150" step="50" min="0" oninput="calcBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="monthlyMovies">月に映画・動画を観る回数（回／月）</label>
+    <input type="number" id="monthlyMovies" value="4" step="1" min="1" oninput="calcBreakeven()">
+  </div>
+  <div id="calcResult" class="result-box"></div>
+</div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">高輝度・4K対応ホームプロジェクター</div>
+        <p class="aff-item-desc">昼間でも見やすい高ルーメン＆4K解像度モデル。映画館並みの臨場感を自宅で楽しめ、鑑賞体験の満足度を最大化します。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%82%BF%E3%83%BC%204K%20%E9%AB%98%E8%BC%9D%E5%BA%A6&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">遮光・超短焦点プロジェクタースクリーン</div>
+        <p class="aff-item-desc">壁投影に比べてコントラストと鮮明さが劇的に向上。部屋の明るさに左右されずプロジェクターの性能をフル活用できます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%82%BF%E3%83%BC%20%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%20%E8%87%AA%E7%AB%8B%20%E9%81%AE%E5%85%89&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>映画館とプロジェクター、どっちがコスパ最強？</h2><p>大画面で映画を楽しみたいとき、選択肢に挙がるのが「映画館に通う」ことと「自宅にホームプロジェクターを導入する」ことです。一般的な映画館の入場料金は一般2,000円前後、ペアで行けば4,000円になり、往復の電車代やポップコーン代を含めると1回で5,000円〜6,000円を超えることも珍しくありません。</p><p>一方、高画質プロジェクターの本体価格は5万〜12万円程度がボリュームゾーンです。一見高額な出費に見えますが、鑑賞頻度や家族・パートナーの人数によっては「数ヶ月〜1年程度で完全に元が取れる」計算になります。</p><h3>損益分岐点を下げる3つのポイント</h3><p>プロジェクター購入で素早く元を取るための重要要素は以下の3点です。</p><ul><li><strong>同伴者の人数：</strong>夫婦やカップル、ファミリーなど2人以上で鑑賞する場合、映画館のチケット代は人数分増えますが、自宅なら追加費用ゼロ。回収期間は一気に半分以下になります。</li><li><strong>交通費・飲食費の削減：</strong>映画館に行くとつい買ってしまうドリンクやスナック、移動の交通費は積もり積もって大きな出費になります。自宅ならコンビニ価格で贅沢な映画鑑賞が可能です。</li><li><strong>サブスク動画配信サービスの活用：</strong>NetflixやAmazonプライム・ビデオ、U-NEXTなどの定額配信を使えば、作品ごとの鑑賞コストは1回数十円〜百円台に抑えられます。</li></ul><h3>4Kモデルや短焦点を選ぶべき理由</h3><p>「せっかく買ったのに画質が粗くて結局映画館に行ってしまう」のを防ぐには、解像度（フルHD以上、できれば4K）とルーメン（明るさ）のスペック選びが不可欠です。狭い部屋でも大画面を投写できる超短焦点モデルや遮光スクリーンを組み合わせることで、映画館を超えるプライベート空間と最高のコストパフォーマンスを両立できます。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/portable-power-solar-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ポータブル電源＋ソーラーパネル元取れシミュレーター｜日常節電と停電・防災の投資回収計算</h3>
+        <p>ポータブル電源とソーラーパネルのセット導入で本当に元が取れるのか？パネル出力や電気代単価、日照条件から年間節電額と投資回収年数を瞬時に試算。防災備蓄と日常節電の両立コストを徹底検証します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/pressure-washer-car-wash-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>家庭用高圧洗浄機元取れ計算機｜コイン洗車・ガソリンスタンド洗車機との損益分岐点</h3>
+        <p>コイン洗車場やガソリンスタンドの洗車機を利用中の方へ。家庭用高圧洗浄機（ケルヒャー等）を購入した場合の損益分岐点を瞬時に計算！何回の洗車で元が取れて何円節約できるかが一目でわかります。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/nas-cloud-storage-cost-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>自宅NAS vs 有料クラウド維持費比較＆元取れシミュレーター（iCloud・Google One・Dropbox）</h3>
+        <p>iCloudやGoogle One、Dropboxの毎月の課金と自宅NAS（Synology等）の初期費用＋電気代を比較！何年何ヶ月で元が取れるか、5年後のトータルコスト差額を瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/robot-vacuum-time-savings-calculator.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ロボット掃除機 時短＆時給換算コスパ計算機！本体代は何ヶ月で回収できる？</h3>
+        <p>ロボット掃除機（ルンバ等）の購入費用は何ヶ月で回収できる？日々の掃除時間とあなたの時給換算価値から、節約できる時間と実質的なコスパ・回収期間を即座にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/auto-cooker-meal-prep-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>自動調理鍋（ホットクック等）節約シミュレーター！外食・惣菜カットで何ヶ月で元が取れる？</h3>
+        <p>ホットクックや電気圧力鍋の購入で迷っている方必見！外食や惣菜を自炊に置き換えた場合の月間節約額と、本体代の元が取れるまでの月数を簡単シミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/inner-sash-insulation-payback.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>二重窓・内窓リフォーム電気代削減シミュレーター！何年で元が取れる？補助金対応版</h3>
+        <p>内窓（二重窓）の設置費用と国の補助金を考慮し、年間の電気代削減額と投資回収年数を即座に試算！何年で元が取れるかをシミュレーションして、賢くお得に住まいの断熱化を進めましょう。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calcBreakeven() {
+  const projectorCost = parseFloat(document.getElementById('projectorCost').value) || 0;
+  const viewers = parseInt(document.getElementById('viewersCount').value) || 1;
+  const ticketPrice = parseFloat(document.getElementById('ticketPrice').value) || 0;
+  const cinemaExtra = parseFloat(document.getElementById('extraCostPerCinema').value) || 0;
+  const homeCost = parseFloat(document.getElementById('homeCostPerMovie').value) || 0;
+  const monthlyCount = parseFloat(document.getElementById('monthlyMovies').value) || 1;
+
+  const cinemaCostPerVisit = (ticketPrice * viewers) + cinemaExtra;
+  const netSavingPerMovie = cinemaCostPerVisit - homeCost;
+
+  const target = document.getElementById('calcResult');
+  if (netSavingPerMovie <= 0) {
+    target.innerHTML = '<div class="result-headline">映画館コストより自宅鑑賞コストが高い、または同等の設定です。数値を調整してください。</div>';
+    return;
+  }
+
+  const breakEvenCount = Math.ceil(projectorCost / netSavingPerMovie);
+  const breakEvenMonths = (breakEvenCount / monthlyCount).toFixed(1);
+  const yearlySavings = Math.round((netSavingPerMovie * monthlyCount * 12) - projectorCost);
+
+  target.innerHTML = `
+    <div class="result-headline">結論：<strong>約${breakEvenCount}回（${breakEvenMonths}ヶ月）</strong>で元が取れます！</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>1回の節約額</span>
+        <strong>${netSavingPerMovie.toLocaleString()}円</strong>
+        <small>映画館1回分との実質差額</small>
+      </div>
+      <div class="metric-card">
+        <span>元が取れる視聴回数</span>
+        <strong>${breakEvenCount}回</strong>
+        <small>初期投資の回収ライン</small>
+      </div>
+      <div class="metric-card">
+        <span>回収にかかる期間</span>
+        <strong>約${breakEvenMonths}ヶ月</strong>
+        <small>月${monthlyCount}回鑑賞ペースの場合</small>
+      </div>
+      <div class="metric-card">
+        <span>1年目の純節約額</span>
+        <strong>${yearlySavings > 0 ? '+' + yearlySavings.toLocaleString() : yearlySavings.toLocaleString()}円</strong>
+        <small>機材費回収後の年間浮き額</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calcBreakeven);
+  </script>
+</body>
+</html>

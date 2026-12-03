@@ -1,0 +1,28 @@
+{
+  "slug": "home-projector-cinema-breakeven",
+  "title": "【映画館vsプロジェクター】何回で元が取れる？ホームシアター損益分岐点シミュレーター",
+  "category": "家電・エネルギー",
+  "summary": "ホームプロジェクターを買うと何回の映画鑑賞で映画館より安くなる？本体代やスクリーン費用、映画館のチケット・交通費・飲食代を入力して損益分岐点となる回数や期間を瞬時にシミュレーションします。",
+  "targetKeywords": [
+    "プロジェクター 元が取れる",
+    "ホームプロジェクター 映画館 比較",
+    "プロジェクター コスパ 計算"
+  ],
+  "affiliateSearchQuery": "ホームプロジェクター 4K",
+  "affiliateRecommendations": [
+    {
+      "name": "高輝度・4K対応ホームプロジェクター",
+      "description": "昼間でも見やすい高ルーメン＆4K解像度モデル。映画館並みの臨場感を自宅で楽しめ、鑑賞体験の満足度を最大化します。",
+      "searchQuery": "ホームプロジェクター 4K 高輝度"
+    },
+    {
+      "name": "遮光・超短焦点プロジェクタースクリーン",
+      "description": "壁投影に比べてコントラストと鮮明さが劇的に向上。部屋の明るさに左右されずプロジェクターの性能をフル活用できます。",
+      "searchQuery": "プロジェクター スクリーン 自立 遮光"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"projectorCost\">プロジェクター＆機材初期投資（円）</label>\n    <input type=\"number\" id=\"projectorCost\" value=\"80000\" step=\"5000\" min=\"0\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"viewersCount\">普段一緒に観る人数（人）</label>\n    <input type=\"number\" id=\"viewersCount\" value=\"2\" step=\"1\" min=\"1\" max=\"10\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"ticketPrice\">映画館チケット代／1人（円）</label>\n    <input type=\"number\" id=\"ticketPrice\" value=\"2000\" step=\"100\" min=\"500\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"extraCostPerCinema\">映画館の交通費・ポップコーン等／1回（円）</label>\n    <input type=\"number\" id=\"extraCostPerCinema\" value=\"1200\" step=\"100\" min=\"0\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"homeCostPerMovie\">自宅鑑賞のコスト目安／1回（円）</label>\n    <input type=\"number\" id=\"homeCostPerMovie\" value=\"150\" step=\"50\" min=\"0\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"monthlyMovies\">月に映画・動画を観る回数（回／月）</label>\n    <input type=\"number\" id=\"monthlyMovies\" value=\"4\" step=\"1\" min=\"1\" oninput=\"calcBreakeven()\">\n  </div>\n  <div id=\"calcResult\" class=\"result-box\"></div>\n</div>",
+  "calculatorJs": "function calcBreakeven() {\n  const projectorCost = parseFloat(document.getElementById('projectorCost').value) || 0;\n  const viewers = parseInt(document.getElementById('viewersCount').value) || 1;\n  const ticketPrice = parseFloat(document.getElementById('ticketPrice').value) || 0;\n  const cinemaExtra = parseFloat(document.getElementById('extraCostPerCinema').value) || 0;\n  const homeCost = parseFloat(document.getElementById('homeCostPerMovie').value) || 0;\n  const monthlyCount = parseFloat(document.getElementById('monthlyMovies').value) || 1;\n\n  const cinemaCostPerVisit = (ticketPrice * viewers) + cinemaExtra;\n  const netSavingPerMovie = cinemaCostPerVisit - homeCost;\n\n  const target = document.getElementById('calcResult');\n  if (netSavingPerMovie <= 0) {\n    target.innerHTML = '<div class=\"result-headline\">映画館コストより自宅鑑賞コストが高い、または同等の設定です。数値を調整してください。</div>';\n    return;\n  }\n\n  const breakEvenCount = Math.ceil(projectorCost / netSavingPerMovie);\n  const breakEvenMonths = (breakEvenCount / monthlyCount).toFixed(1);\n  const yearlySavings = Math.round((netSavingPerMovie * monthlyCount * 12) - projectorCost);\n\n  target.innerHTML = `\n    <div class=\"result-headline\">結論：<strong>約${breakEvenCount}回（${breakEvenMonths}ヶ月）</strong>で元が取れます！</div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>1回の節約額</span>\n        <strong>${netSavingPerMovie.toLocaleString()}円</strong>\n        <small>映画館1回分との実質差額</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>元が取れる視聴回数</span>\n        <strong>${breakEvenCount}回</strong>\n        <small>初期投資の回収ライン</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>回収にかかる期間</span>\n        <strong>約${breakEvenMonths}ヶ月</strong>\n        <small>月${monthlyCount}回鑑賞ペースの場合</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>1年目の純節約額</span>\n        <strong>${yearlySavings > 0 ? '+' + yearlySavings.toLocaleString() : yearlySavings.toLocaleString()}円</strong>\n        <small>機材費回収後の年間浮き額</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calcBreakeven);",
+  "articleHtml": "<h2>映画館とプロジェクター、どっちがコスパ最強？</h2><p>大画面で映画を楽しみたいとき、選択肢に挙がるのが「映画館に通う」ことと「自宅にホームプロジェクターを導入する」ことです。一般的な映画館の入場料金は一般2,000円前後、ペアで行けば4,000円になり、往復の電車代やポップコーン代を含めると1回で5,000円〜6,000円を超えることも珍しくありません。</p><p>一方、高画質プロジェクターの本体価格は5万〜12万円程度がボリュームゾーンです。一見高額な出費に見えますが、鑑賞頻度や家族・パートナーの人数によっては「数ヶ月〜1年程度で完全に元が取れる」計算になります。</p><h3>損益分岐点を下げる3つのポイント</h3><p>プロジェクター購入で素早く元を取るための重要要素は以下の3点です。</p><ul><li><strong>同伴者の人数：</strong>夫婦やカップル、ファミリーなど2人以上で鑑賞する場合、映画館のチケット代は人数分増えますが、自宅なら追加費用ゼロ。回収期間は一気に半分以下になります。</li><li><strong>交通費・飲食費の削減：</strong>映画館に行くとつい買ってしまうドリンクやスナック、移動の交通費は積もり積もって大きな出費になります。自宅ならコンビニ価格で贅沢な映画鑑賞が可能です。</li><li><strong>サブスク動画配信サービスの活用：</strong>NetflixやAmazonプライム・ビデオ、U-NEXTなどの定額配信を使えば、作品ごとの鑑賞コストは1回数十円〜百円台に抑えられます。</li></ul><h3>4Kモデルや短焦点を選ぶべき理由</h3><p>「せっかく買ったのに画質が粗くて結局映画館に行ってしまう」のを防ぐには、解像度（フルHD以上、できれば4K）とルーメン（明るさ）のスペック選びが不可欠です。狭い部屋でも大画面を投写できる超短焦点モデルや遮光スクリーンを組み合わせることで、映画館を超えるプライベート空間と最高のコストパフォーマンスを両立できます。</p>",
+  "createdAt": "2026-12-03"
+}
