@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【ゲーミングPC vs クラウドゲーミング】電気代・本体代で何年で元が取れる？損益分岐点計算機 | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="GeForce NOWなどのクラウドゲーミングと実機ゲーミングPC、どっちがお得？本体価格と電気代、サブスク月額から何年何ヶ月で元が取れるかの損益分岐点を瞬時にシミュレーションします。">
+  <meta name="keywords" content="ゲーミングPC クラウドゲーミング 比較, GeForce NOW ゲーミングPC コスパ, ゲーミングPC 電気代 損益分岐点">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">ガジェット・PC</span>
+      <h1>【ゲーミングPC vs クラウドゲーミング】電気代・本体代で何年で元が取れる？損益分岐点計算機</h1>
+      <p class="summary">GeForce NOWなどのクラウドゲーミングと実機ゲーミングPC、どっちがお得？本体価格と電気代、サブスク月額から何年何ヶ月で元が取れるかの損益分岐点を瞬時にシミュレーションします。</p>
+      
+      <div class="calc-grid"><div class="form-group"><label for="pcPrice">ゲーミングPC本体価格 (円)</label><input type="number" id="pcPrice" value="160000" step="5000" min="50000" oninput="calculateBreakeven()"></div><div class="form-group"><label for="cloudMonthlyFee">クラウドサービス月額料金 (円)</label><input type="number" id="cloudMonthlyFee" value="1790" step="100" min="0" oninput="calculateBreakeven()"></div><div class="form-group"><label for="playHours">1日の平均プレイ時間 (時間)</label><input type="number" id="playHours" value="3" step="0.5" min="0.5" max="24" oninput="calculateBreakeven()"></div><div class="form-group"><label for="pcPowerWatt">ゲーミングPCの平均消費電力 (W)</label><input type="number" id="pcPowerWatt" value="280" step="10" min="100" max="800" oninput="calculateBreakeven()"></div><div class="form-group"><label for="cloudClientWatt">クラウド端末（ノートPC等）の消費電力 (W)</label><input type="number" id="cloudClientWatt" value="40" step="5" min="10" max="150" oninput="calculateBreakeven()"></div><div class="form-group"><label for="electricityRate">電気料金単価 (円/kWh)</label><input type="number" id="electricityRate" value="31" step="1" min="20" max="50" oninput="calculateBreakeven()"></div><div id="calcResult" class="result-box"></div></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">RTX 4060搭載 ゲーミングデスクトップPC</div>
+        <p class="aff-item-desc">フルHD〜WQHD環境で圧倒的な省電力性とコストパフォーマンスを両立。クラウドの遅延から解放されたい方に最適です。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%B2%E3%83%BC%E3%83%9F%E3%83%B3%E3%82%B0PC%20RTX4060%20%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">Wi-Fi 6E / 有線LAN対応 高速ゲーミングルーター</div>
+        <p class="aff-item-desc">クラウドゲーミングを快適にプレイするためには通信環境が命。パケットロスを減らし安定した低遅延を実現します。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=Wi-Fi%206E%20%E3%82%B2%E3%83%BC%E3%83%9F%E3%83%B3%E3%82%B0%E3%83%AB%E3%83%BC%E3%82%BF%E3%83%BC&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>ゲーミングPCとクラウドゲーミングのコスト比較：どっちが本当にお得？</h2><p>ゲームを快適にプレイしたいと考えたとき、実機の「ゲーミングPC（デスクトップ）」を購入するか、GeForce NOWやXbox Cloud Gamingなどの「クラウドゲーミング」を活用するかで迷う方が急増しています。</p><p>実機ゲーミングPCは初期投資として15万〜25万円程度が必要ですが、クラウドゲーミングなら既存のノートPCやタブレットをそのまま使え、初期費用ゼロから月額1,500〜3,500円程度で始められます。しかし、長期的な総コストや電気代を考慮すると、どちらが本当にお得なのかはプレイ時間やプレイスタイルによって大きく分かれます。</p><h3>損益分岐点を左右する3つの重要ポイント</h3><p>シミュレーターで比較する際に特に意識すべき変数は以下の3点です。</p><ul><li><strong>プレイ時間と電気代のインパクト：</strong>ゲーミングPC（RTX 4060構成など）は高負荷時に250W〜350W程度を消費します。毎日4〜5時間遊ぶヘビーゲーマーの場合、PCの電気代だけで月1,000〜1,500円程度になります。一方、クラウドゲーミングは手元の端末のデコード処理のみを行うため、消費電力は30W〜50W程度に抑えられます。</li><li><strong>ハードウェアの陳腐化サイクル：</strong>ミドルクラスのゲーミングPCの寿命（最新作を快適に動かせる期間）は概ね4〜5年です。損益分岐点が4年以上になる場合、元が取れる頃にはスペック不足を感じてグラフィックボードの換装や買い替えが必要になるリスクがあります。</li><li><strong>回線速度と入力遅延：</strong>コスト面だけでなく体験の質も重要です。クラウドゲーミングは光回線＋有線LAN環境がほぼ必須であり、FPSや格闘ゲームのようなシビアなレスポンスが求められるタイトルでは、実機PCのネイティブ動作に軍配が上がります。</li></ul><h3>損益分岐点から導く最適な選び方</h3><p>シミュレーションの結果、損益分岐点が3年未満になる方（毎日3時間以上プレイするヘビー層、または上位プラン契約を検討している方）は、思い切って実機ゲーミングPCを購入した方が長期的なコスパが高くなります。MOD導入の自由度やSteamの豊富なセールタイトルを楽しめる点も実機の大きな強みです。</p><p>逆に、週に数時間程度しか遊ばないライト層や、損益分岐点が5年以上かかる場合は、機材のメンテや故障リスクが一切ないクラウドゲーミングを利用するのが最も賢い選択と言えます。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/home-projector-cinema-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>【映画館vsプロジェクター】何回で元が取れる？ホームシアター損益分岐点シミュレーター</h3>
+        <p>ホームプロジェクターを買うと何回の映画鑑賞で映画館より安くなる？本体代やスクリーン費用、映画館のチケット・交通費・飲食代を入力して損益分岐点となる回数や期間を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/portable-power-solar-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ポータブル電源＋ソーラーパネル元取れシミュレーター｜日常節電と停電・防災の投資回収計算</h3>
+        <p>ポータブル電源とソーラーパネルのセット導入で本当に元が取れるのか？パネル出力や電気代単価、日照条件から年間節電額と投資回収年数を瞬時に試算。防災備蓄と日常節電の両立コストを徹底検証します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/pressure-washer-car-wash-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>家庭用高圧洗浄機元取れ計算機｜コイン洗車・ガソリンスタンド洗車機との損益分岐点</h3>
+        <p>コイン洗車場やガソリンスタンドの洗車機を利用中の方へ。家庭用高圧洗浄機（ケルヒャー等）を購入した場合の損益分岐点を瞬時に計算！何回の洗車で元が取れて何円節約できるかが一目でわかります。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/nas-cloud-storage-cost-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>自宅NAS vs 有料クラウド維持費比較＆元取れシミュレーター（iCloud・Google One・Dropbox）</h3>
+        <p>iCloudやGoogle One、Dropboxの毎月の課金と自宅NAS（Synology等）の初期費用＋電気代を比較！何年何ヶ月で元が取れるか、5年後のトータルコスト差額を瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/robot-vacuum-time-savings-calculator.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ロボット掃除機 時短＆時給換算コスパ計算機！本体代は何ヶ月で回収できる？</h3>
+        <p>ロボット掃除機（ルンバ等）の購入費用は何ヶ月で回収できる？日々の掃除時間とあなたの時給換算価値から、節約できる時間と実質的なコスパ・回収期間を即座にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/auto-cooker-meal-prep-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>自動調理鍋（ホットクック等）節約シミュレーター！外食・惣菜カットで何ヶ月で元が取れる？</h3>
+        <p>ホットクックや電気圧力鍋の購入で迷っている方必見！外食や惣菜を自炊に置き換えた場合の月間節約額と、本体代の元が取れるまでの月数を簡単シミュレーションします。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateBreakeven() {
+  const pcPrice = parseFloat(document.getElementById('pcPrice').value) || 0;
+  const cloudMonthlyFee = parseFloat(document.getElementById('cloudMonthlyFee').value) || 0;
+  const playHours = parseFloat(document.getElementById('playHours').value) || 0;
+  const pcPowerWatt = parseFloat(document.getElementById('pcPowerWatt').value) || 0;
+  const cloudClientWatt = parseFloat(document.getElementById('cloudClientWatt').value) || 0;
+  const electricityRate = parseFloat(document.getElementById('electricityRate').value) || 0;
+
+  const daysPerMonth = 30.4167;
+  const pcMonthlyElec = (pcPowerWatt * playHours * daysPerMonth / 1000) * electricityRate;
+  const cloudMonthlyElec = (cloudClientWatt * playHours * daysPerMonth / 1000) * electricityRate;
+
+  const cloudMonthlyCost = cloudMonthlyFee + cloudMonthlyElec;
+  const pcMonthlyCost = pcMonthlyElec;
+  const monthlySavingWithPC = cloudMonthlyCost - pcMonthlyCost;
+
+  const resultDiv = document.getElementById('calcResult');
+
+  if (monthlySavingWithPC <= 0) {
+    resultDiv.innerHTML = `
+      <div class="result-headline">結論：<strong>実機PCでは元を取ることができません</strong></div>
+      <div class="metrics-row">
+        <div class="metric-card"><span>クラウド月額コスト</span><strong>約${Math.round(cloudMonthlyCost).toLocaleString()}円</strong><small>月額費+端末電気代</small></div>
+        <div class="metric-card"><span>実機PC月間電気代</span><strong>約${Math.round(pcMonthlyCost).toLocaleString()}円</strong><small>電気代だけでクラウドを上回る</small></div>
+        <div class="metric-card"><span>損益分岐期間</span><strong>回収不可</strong><small>電気代差額で逆転不可能</small></div>
+      </div>
+    `;
+    return;
+  }
+
+  const breakEvenMonths = pcPrice / monthlySavingWithPC;
+  const years = Math.floor(breakEvenMonths / 12);
+  const remainingMonths = Math.ceil(breakEvenMonths % 12);
+  let timeText = '';
+  if (years > 0) {
+    timeText += `${years}年`;
+  }
+  timeText += `${remainingMonths}ヶ月`;
+
+  resultDiv.innerHTML = `
+    <div class="result-headline">結論：<strong>約${timeText}（${Math.ceil(breakEvenMonths)}ヶ月）</strong>で元が取れます</div>
+    <div class="metrics-row">
+      <div class="metric-card"><span>実機PCの月間電気代</span><strong>約${Math.round(pcMonthlyCost).toLocaleString()}円</strong><small>消費電力差による純コスト</small></div>
+      <div class="metric-card"><span>クラウドの月間総費用</span><strong>約${Math.round(cloudMonthlyCost).toLocaleString()}円</strong><small>サブスク代＋軽端末電気代</small></div>
+      <div class="metric-card"><span>月あたりの差額メリット</span><strong>+約${Math.round(monthlySavingWithPC).toLocaleString()}円</strong><small>クラウド解約で浮く実質額</small></div>
+      <div class="metric-card"><span>3年経過時点の総費用差</span><strong>${Math.round(pcPrice + (pcMonthlyCost * 36) - (cloudMonthlyCost * 36)).toLocaleString()}円</strong><small>実機総コスト - クラウド総コスト</small></div>
+    </div>
+  `;
+}
+document.addEventListener('DOMContentLoaded', calculateBreakeven);
+  </script>
+</body>
+</html>
