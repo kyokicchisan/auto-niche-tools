@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【電動昇降デスク】腰痛整体代の削減で何ヶ月で元が取れる？導入コスパシミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="電動昇降デスクの導入で腰痛が改善し、整体やマッサージ通いが減ったら何ヶ月で元が取れる？本体費用と月々の整体代から回収期間と3年間の節約額を即座にシミュレーションします。">
+  <meta name="keywords" content="電動昇降デスク コスパ, スタンディングデスク 整体代 節約, 昇降デスク 元を取る">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">ガジェット・PC</span>
+      <h1>【電動昇降デスク】腰痛整体代の削減で何ヶ月で元が取れる？導入コスパシミュレーター</h1>
+      <p class="summary">電動昇降デスクの導入で腰痛が改善し、整体やマッサージ通いが減ったら何ヶ月で元が取れる？本体費用と月々の整体代から回収期間と3年間の節約額を即座にシミュレーションします。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="deskCost">昇降デスク導入総額（円）</label>
+    <input type="number" id="deskCost" value="55000" step="1000" min="0" oninput="calculatePayback()">
+  </div>
+  <div class="form-group">
+    <label for="therapyCostPerVisit">整体・マッサージ1回の費用（円）</label>
+    <input type="number" id="therapyCostPerVisit" value="6000" step="500" min="0" oninput="calculatePayback()">
+  </div>
+  <div class="form-group">
+    <label for="monthlyVisits">現在の月間通院回数（回/月）</label>
+    <input type="number" id="monthlyVisits" value="2" step="1" min="0" oninput="calculatePayback()">
+  </div>
+  <div class="form-group">
+    <label for="reliefRate">導入後の通院削減見込み（％）</label>
+    <select id="reliefRate" onchange="calculatePayback()">
+      <option value="0.3">30% 削減（月2回がたまに1回に）</option>
+      <option value="0.5" selected>50% 削減（通院回数が半分に）</option>
+      <option value="0.75">75% 削減（ほぼ行かずに済む）</option>
+      <option value="1.0">100% 削減（通院ゼロを達成）</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="otherReliefCost">湿布・薬・移動費など月間雑費（円）</label>
+    <input type="number" id="otherReliefCost" value="1500" step="100" min="0" oninput="calculatePayback()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">FlexiSpot 電動昇降デスク E7 / EF1</div>
+        <p class="aff-item-desc">安定性と静音性に優れ、長時間のデスクワークでもボタン1つで立ち作業に切り替えられる定番モデル。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=FlexiSpot%20%E9%9B%BB%E5%8B%95%E6%98%87%E9%99%8D%E3%83%87%E3%82%B9%E3%82%AF&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">疲労軽減スタンディングマット</div>
+        <p class="aff-item-desc">立ち作業時の足裏や膝・腰への負担を劇的に分散し、長時間のスタンディングを快適に支える必須アイテム。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%83%87%E3%82%B9%E3%82%AF%20%E7%96%B2%E5%8A%B4%E8%BB%BD%E6%B8%9B%E3%83%9E%E3%83%83%E3%83%88&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>電動昇降デスクは「贅沢品」ではなく「医療費削減の投資」</h2><p>リモートワークや長時間のデスクワークで多くの人を悩ませるのが慢性的な腰痛や肩こりです。「電動昇降デスクは5万円前後もして高い」と感じるかもしれませんが、実は定期的な整体・整骨院やマッサージ通いにかかるコストと比較すると、非常にコストパフォーマンスが高い健康投資であることが分かります。</p><h3>整体通いが半分になるだけで年間数万円が浮く</h3><p>例えば、1回6,000円の整体に月2回通っている場合、年間の出費は14万4,000円にも達します。湿布代や交通費を含めると年間15万円を超えるケースも珍しくありません。厚生労働省や人間工学の各種研究でも、1時間ごとに10〜15分の立ち姿勢を取り入れることで腰部椎間板への圧迫が大幅に軽減されることが報告されています。デスク導入によって通院頻度が月2回から月1回に半減するだけでも、年間7万円以上が節約できる計算です。</p><h3>FlexiSpotなどの定番モデルなら半年〜1年で元が取れる</h3><p>現在人気の電動昇降デスク（FlexiSpotなど）は、天板込みでも約4万〜6万円程度で高品質なものが購入できます。上記のシミュレーターで試算すると、月々の整体代が約6,000円〜7,000円浮くライフスタイルなら、わずか半年から1年弱でデスク代金全額を回収できることが分かります。3年スパンで見れば、本体代を差し引いても十数万円の浮いたお金と、何より「腰の痛みによる集中力低下のない快適な日常」が手に入ります。</p><h3>費用対効果を最大化するためのポイント</h3><p>立ち作業を始めた初期は、足裏やふくらはぎに疲れを感じやすくなります。最初から長時間立ち続けるのではなく、「座り45分：立ち15分」のサイクルを目安にスタートしましょう。また、クッション性のある「疲労軽減スタンディングマット」を足元に併用すると、足腰の疲労をさらに抑えられ、長時間の立ち作業もスムーズに習慣化できます。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/gaming-pc-cloud-gaming-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>【ゲーミングPC vs クラウドゲーミング】電気代・本体代で何年で元が取れる？損益分岐点計算機</h3>
+        <p>GeForce NOWなどのクラウドゲーミングと実機ゲーミングPC、どっちがお得？本体価格と電気代、サブスク月額から何年何ヶ月で元が取れるかの損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/home-projector-cinema-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>【映画館vsプロジェクター】何回で元が取れる？ホームシアター損益分岐点シミュレーター</h3>
+        <p>ホームプロジェクターを買うと何回の映画鑑賞で映画館より安くなる？本体代やスクリーン費用、映画館のチケット・交通費・飲食代を入力して損益分岐点となる回数や期間を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/portable-power-solar-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ポータブル電源＋ソーラーパネル元取れシミュレーター｜日常節電と停電・防災の投資回収計算</h3>
+        <p>ポータブル電源とソーラーパネルのセット導入で本当に元が取れるのか？パネル出力や電気代単価、日照条件から年間節電額と投資回収年数を瞬時に試算。防災備蓄と日常節電の両立コストを徹底検証します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/pressure-washer-car-wash-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>家庭用高圧洗浄機元取れ計算機｜コイン洗車・ガソリンスタンド洗車機との損益分岐点</h3>
+        <p>コイン洗車場やガソリンスタンドの洗車機を利用中の方へ。家庭用高圧洗浄機（ケルヒャー等）を購入した場合の損益分岐点を瞬時に計算！何回の洗車で元が取れて何円節約できるかが一目でわかります。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/nas-cloud-storage-cost-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>自宅NAS vs 有料クラウド維持費比較＆元取れシミュレーター（iCloud・Google One・Dropbox）</h3>
+        <p>iCloudやGoogle One、Dropboxの毎月の課金と自宅NAS（Synology等）の初期費用＋電気代を比較！何年何ヶ月で元が取れるか、5年後のトータルコスト差額を瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/robot-vacuum-time-savings-calculator.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ロボット掃除機 時短＆時給換算コスパ計算機！本体代は何ヶ月で回収できる？</h3>
+        <p>ロボット掃除機（ルンバ等）の購入費用は何ヶ月で回収できる？日々の掃除時間とあなたの時給換算価値から、節約できる時間と実質的なコスパ・回収期間を即座にシミュレーションします。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculatePayback() {
+  const deskCost = parseFloat(document.getElementById('deskCost').value) || 0;
+  const costPerVisit = parseFloat(document.getElementById('therapyCostPerVisit').value) || 0;
+  const visits = parseFloat(document.getElementById('monthlyVisits').value) || 0;
+  const rate = parseFloat(document.getElementById('reliefRate').value) || 0;
+  const otherCost = parseFloat(document.getElementById('otherReliefCost').value) || 0;
+
+  const monthlyCurrentCost = (costPerVisit * visits) + otherCost;
+  const monthlySaved = monthlyCurrentCost * rate;
+
+  let monthsToPayback = 0;
+  let paybackText = '';
+
+  if (monthlySaved > 0) {
+    monthsToPayback = (deskCost / monthlySaved).toFixed(1);
+    paybackText = monthsToPayback + ' ヶ月';
+  } else {
+    paybackText = '回収不可（削減効果0円）';
+  }
+
+  const threeYearSaved = (monthlySaved * 36) - deskCost;
+  const threeYearFormatted = threeYearSaved > 0
+    ? '+' + Math.round(threeYearSaved).toLocaleString() + ' 円'
+    : Math.round(threeYearSaved).toLocaleString() + ' 円';
+
+  const resultBox = document.getElementById('calcResult');
+  resultBox.innerHTML = `
+    <div class="result-headline">結論：約 <strong>${paybackText}</strong> で初期投資を回収できます</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>月間の整体代浮き額</span>
+        <strong>${Math.round(monthlySaved).toLocaleString()} 円/月</strong>
+        <small>削減率 ${(rate * 100).toFixed(0)}% 想定</small>
+      </div>
+      <div class="metric-card">
+        <span>3年間のトータル純節約額</span>
+        <strong>${threeYearFormatted}</strong>
+        <small>デスク購入代金を差し引いた差額</small>
+      </div>
+      <div class="metric-card">
+        <span>現在の年間腰痛コスト</span>
+        <strong>${Math.round(monthlyCurrentCost * 12).toLocaleString()} 円/年</strong>
+        <small>通院費＋湿布・移動費合算</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculatePayback);
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "slug": "standing-desk-massage-cost-calc",
+  "title": "【電動昇降デスク】腰痛整体代の削減で何ヶ月で元が取れる？導入コスパシミュレーター",
+  "category": "ガジェット・PC",
+  "summary": "電動昇降デスクの導入で腰痛が改善し、整体やマッサージ通いが減ったら何ヶ月で元が取れる？本体費用と月々の整体代から回収期間と3年間の節約額を即座にシミュレーションします。",
+  "targetKeywords": [
+    "電動昇降デスク コスパ",
+    "スタンディングデスク 整体代 節約",
+    "昇降デスク 元を取る"
+  ],
+  "affiliateSearchQuery": "電動昇降デスク FlexiSpot",
+  "affiliateRecommendations": [
+    {
+      "name": "FlexiSpot 電動昇降デスク E7 / EF1",
+      "description": "安定性と静音性に優れ、長時間のデスクワークでもボタン1つで立ち作業に切り替えられる定番モデル。",
+      "searchQuery": "FlexiSpot 電動昇降デスク"
+    },
+    {
+      "name": "疲労軽減スタンディングマット",
+      "description": "立ち作業時の足裏や膝・腰への負担を劇的に分散し、長時間のスタンディングを快適に支える必須アイテム。",
+      "searchQuery": "スタンディングデスク 疲労軽減マット"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"deskCost\">昇降デスク導入総額（円）</label>\n    <input type=\"number\" id=\"deskCost\" value=\"55000\" step=\"1000\" min=\"0\" oninput=\"calculatePayback()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"therapyCostPerVisit\">整体・マッサージ1回の費用（円）</label>\n    <input type=\"number\" id=\"therapyCostPerVisit\" value=\"6000\" step=\"500\" min=\"0\" oninput=\"calculatePayback()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"monthlyVisits\">現在の月間通院回数（回/月）</label>\n    <input type=\"number\" id=\"monthlyVisits\" value=\"2\" step=\"1\" min=\"0\" oninput=\"calculatePayback()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"reliefRate\">導入後の通院削減見込み（％）</label>\n    <select id=\"reliefRate\" onchange=\"calculatePayback()\">\n      <option value=\"0.3\">30% 削減（月2回がたまに1回に）</option>\n      <option value=\"0.5\" selected>50% 削減（通院回数が半分に）</option>\n      <option value=\"0.75\">75% 削減（ほぼ行かずに済む）</option>\n      <option value=\"1.0\">100% 削減（通院ゼロを達成）</option>\n    </select>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"otherReliefCost\">湿布・薬・移動費など月間雑費（円）</label>\n    <input type=\"number\" id=\"otherReliefCost\" value=\"1500\" step=\"100\" min=\"0\" oninput=\"calculatePayback()\">\n  </div>\n</div>\n<div id=\"calcResult\" class=\"result-box\"></div>",
+  "calculatorJs": "function calculatePayback() {\n  const deskCost = parseFloat(document.getElementById('deskCost').value) || 0;\n  const costPerVisit = parseFloat(document.getElementById('therapyCostPerVisit').value) || 0;\n  const visits = parseFloat(document.getElementById('monthlyVisits').value) || 0;\n  const rate = parseFloat(document.getElementById('reliefRate').value) || 0;\n  const otherCost = parseFloat(document.getElementById('otherReliefCost').value) || 0;\n\n  const monthlyCurrentCost = (costPerVisit * visits) + otherCost;\n  const monthlySaved = monthlyCurrentCost * rate;\n\n  let monthsToPayback = 0;\n  let paybackText = '';\n\n  if (monthlySaved > 0) {\n    monthsToPayback = (deskCost / monthlySaved).toFixed(1);\n    paybackText = monthsToPayback + ' ヶ月';\n  } else {\n    paybackText = '回収不可（削減効果0円）';\n  }\n\n  const threeYearSaved = (monthlySaved * 36) - deskCost;\n  const threeYearFormatted = threeYearSaved > 0\n    ? '+' + Math.round(threeYearSaved).toLocaleString() + ' 円'\n    : Math.round(threeYearSaved).toLocaleString() + ' 円';\n\n  const resultBox = document.getElementById('calcResult');\n  resultBox.innerHTML = `\n    <div class=\"result-headline\">結論：約 <strong>${paybackText}</strong> で初期投資を回収できます</div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>月間の整体代浮き額</span>\n        <strong>${Math.round(monthlySaved).toLocaleString()} 円/月</strong>\n        <small>削減率 ${(rate * 100).toFixed(0)}% 想定</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>3年間のトータル純節約額</span>\n        <strong>${threeYearFormatted}</strong>\n        <small>デスク購入代金を差し引いた差額</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>現在の年間腰痛コスト</span>\n        <strong>${Math.round(monthlyCurrentCost * 12).toLocaleString()} 円/年</strong>\n        <small>通院費＋湿布・移動費合算</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculatePayback);",
+  "articleHtml": "<h2>電動昇降デスクは「贅沢品」ではなく「医療費削減の投資」</h2><p>リモートワークや長時間のデスクワークで多くの人を悩ませるのが慢性的な腰痛や肩こりです。「電動昇降デスクは5万円前後もして高い」と感じるかもしれませんが、実は定期的な整体・整骨院やマッサージ通いにかかるコストと比較すると、非常にコストパフォーマンスが高い健康投資であることが分かります。</p><h3>整体通いが半分になるだけで年間数万円が浮く</h3><p>例えば、1回6,000円の整体に月2回通っている場合、年間の出費は14万4,000円にも達します。湿布代や交通費を含めると年間15万円を超えるケースも珍しくありません。厚生労働省や人間工学の各種研究でも、1時間ごとに10〜15分の立ち姿勢を取り入れることで腰部椎間板への圧迫が大幅に軽減されることが報告されています。デスク導入によって通院頻度が月2回から月1回に半減するだけでも、年間7万円以上が節約できる計算です。</p><h3>FlexiSpotなどの定番モデルなら半年〜1年で元が取れる</h3><p>現在人気の電動昇降デスク（FlexiSpotなど）は、天板込みでも約4万〜6万円程度で高品質なものが購入できます。上記のシミュレーターで試算すると、月々の整体代が約6,000円〜7,000円浮くライフスタイルなら、わずか半年から1年弱でデスク代金全額を回収できることが分かります。3年スパンで見れば、本体代を差し引いても十数万円の浮いたお金と、何より「腰の痛みによる集中力低下のない快適な日常」が手に入ります。</p><h3>費用対効果を最大化するためのポイント</h3><p>立ち作業を始めた初期は、足裏やふくらはぎに疲れを感じやすくなります。最初から長時間立ち続けるのではなく、「座り45分：立ち15分」のサイクルを目安にスタートしましょう。また、クッション性のある「疲労軽減スタンディングマット」を足元に併用すると、足腰の疲労をさらに抑えられ、長時間の立ち作業もスムーズに習慣化できます。</p>",
+  "createdAt": "2026-12-05"
+}
