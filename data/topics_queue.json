@@ -261,5 +261,41 @@
     ],
     "affiliateSearchQuery": "電動昇降デスク FlexiSpot",
     "status": "done"
+  },
+  {
+    "slug": "water-saving-shower-head-payback",
+    "title": "節水シャワーヘッド元取れ計算機｜水道・ガス代削減額シミュレーター",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "節水シャワーヘッド 元が取れる",
+      "節水シャワーヘッド 水道代 計算",
+      "シャワーヘッド 節約 シミュレーション"
+    ],
+    "affiliateSearchQuery": "節水シャワーヘッド 塩素除去",
+    "status": "done"
+  },
+  {
+    "slug": "electric-bike-commute-breakeven",
+    "title": "電動アシスト自転車通勤元取れシミュレーター｜定期代・ガソリン代比較計算機",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "電動自転車 通勤 元が取れる",
+      "電動アシスト自転車 定期代 比較",
+      "自転車通勤 コスト 計算"
+    ],
+    "affiliateSearchQuery": "電動アシスト自転車 通勤 通学",
+    "status": "pending"
+  },
+  {
+    "slug": "space-heater-electricity-cost-compare",
+    "title": "冬の暖房器具電気代比較シミュレーター｜エアコン・オイルヒーター・こたつ維持費計算機",
+    "category": "家電・エネルギー",
+    "targetKeywords": [
+      "暖房器具 電気代 比較",
+      "オイルヒーター エアコン 電気代 どっちが安い",
+      "セラミックファンヒーター 電気代 計算"
+    ],
+    "affiliateSearchQuery": "省エネ セラミックファンヒーター 人感センサー",
+    "status": "pending"
   }
 ]

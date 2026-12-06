@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>節水シャワーヘッド元取れ計算機｜水道・ガス代削減額シミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="節水シャワーヘッドの購入費用が何ヶ月で元を取れるかを即座に計算！世帯人数や給湯タイプ（都市ガス・プロパン・電気）に応じた水道代・ガス代の年間削減額をシミュレーションします。">
+  <meta name="keywords" content="節水シャワーヘッド 元が取れる, 節水シャワーヘッド 水道代 計算, シャワーヘッド 節約 シミュレーション">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">暮らし・節約</span>
+      <h1>節水シャワーヘッド元取れ計算機｜水道・ガス代削減額シミュレーター</h1>
+      <p class="summary">節水シャワーヘッドの購入費用が何ヶ月で元を取れるかを即座に計算！世帯人数や給湯タイプ（都市ガス・プロパン・電気）に応じた水道代・ガス代の年間削減額をシミュレーションします。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="familySize">世帯人数（人）</label>
+    <input type="number" id="familySize" value="2" min="1" max="10" step="1" oninput="calculatePayback()">
+  </div>
+  <div class="form-group">
+    <label for="showerTime">1人あたりの使用時間（分/日）</label>
+    <input type="number" id="showerTime" value="10" min="1" max="60" step="1" oninput="calculatePayback()">
+  </div>
+  <div class="form-group">
+    <label for="savingRate">節水率（%）</label>
+    <select id="savingRate" onchange="calculatePayback()">
+      <option value="0.3">30%（標準タイプ）</option>
+      <option value="0.5" selected>50%（高節水・手元止水あり）</option>
+      <option value="0.6">60%（超節水タイプ）</option>
+      <option value="0.7">70%（極細水流タイプ）</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="energyType">給湯熱源（ガス・電気）</label>
+    <select id="energyType" onchange="calculatePayback()">
+      <option value="cityGas" selected>都市ガス</option>
+      <option value="lpGas">プロパンガス（LPガス）</option>
+      <option value="ecoCute">オール電化（エコキュート）</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="productPrice">シャワーヘッド購入価格（円）</label>
+    <input type="number" id="productPrice" value="6000" min="0" step="500" oninput="calculatePayback()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">手元止水ボタン＆塩素除去付き 節水シャワーヘッド</div>
+        <p class="aff-item-desc">こまめな止水機能で節水率がさらにアップし、水道水中の残留塩素を取り除いて肌や髪の保湿にも効果的です。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E7%AF%80%E6%B0%B4%E3%82%B7%E3%83%A3%E3%83%AF%E3%83%BC%E3%83%98%E3%83%83%E3%83%89%20%E5%A1%A9%E7%B4%A0%E9%99%A4%E5%8E%BB%20%E6%89%8B%E5%85%83%E6%AD%A2%E6%B0%B4&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">ウルトラファインバブル 節水シャワーヘッド</div>
+        <p class="aff-item-desc">毛穴の奥まで届く超微細気泡で高い洗浄力を発揮しながら、最大50〜70%の高い節水効果を実現します。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%95%E3%82%A1%E3%82%A4%E3%83%B3%E3%83%90%E3%83%96%E3%83%AB%20%E3%82%B7%E3%83%A3%E3%83%AF%E3%83%BC%E3%83%98%E3%83%83%E3%83%89%20%E7%AF%80%E6%B0%B4&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>節水シャワーヘッドは本当に元が取れる？見落としがちな「ガス代削減効果」</h2>
+<p>「シャワーヘッドを変えるだけで本当に節約になるの？」と疑問に思う方も多いですが、結論から言えば<strong>ほとんどの世帯で数ヶ月〜1年以内に購入費用の元が取れます</strong>。シャワーヘッドによる節約の最大の特徴は、水道代だけでなく<strong>「お湯を沸かすガス代（または電気代）」も同時に同率で削減される</strong>点にあります。</p>
+<p>一般的に、シャワーから出るお湯は40℃前後に沸かされています。シャワーの使用水量が50%減れば、沸かす必要のある湯量も半減するため、実は水道料金よりもガス代の削減インパクトのほうが大きくなる傾向があります。</p>
+
+<h3>熱源タイプ別の元取れスピード比較</h3>
+<p>節約効果の大きさは、お住まいの給湯熱源によって大きく異なります。</p>
+<ul>
+  <li><strong>プロパンガス（LPガス）：</strong>基本単価が高いため節約効果が絶大。2〜3人世帯なら1〜3ヶ月程度で元が取れるケースも珍しくありません。</li>
+  <li><strong>都市ガス：</strong>平均的な料金体系ですが、年間1万円〜2万円以上の節約が見込めるため、半年〜1年前後で回収可能です。</li>
+  <li><strong>オール電化（エコキュート）：</strong>夜間電力などを利用するため給湯単価は安めですが、水道料金と合わせて確実に家計をサポートします。</li>
+</ul>
+
+<h3>失敗しない節水シャワーヘッド選びの3つのポイント</h3>
+<p>元を取るスピードと日々の満足度を両立させるために、以下の3点に注目して製品を選びましょう。</p>
+<ol>
+  <li><strong>手元止水ボタンの有無：</strong>髪や体を洗っている最中にワンタッチで湯水を止められる機能があると、実質的な節水率は10〜20%上乗せされます。</li>
+  <li><strong>水圧と浴び心地：</strong>散水板の穴が極細に加工されたモデルなら、水量を抑えながらも勢いのある水流をキープできるため、ストレスなく節水生活を継続できます。</li>
+  <li><strong>塩素除去・ファインバブル機能：</strong>節約と同時に肌トラブル予防や髪のパサつき改善を目指すなら、カートリッジ式やウルトラファインバブル対応モデルが有力な選択肢です。</li>
+</ol>
+<p>シャワーヘッドの交換は工事不要で賃貸住宅でも簡単に行えるため、最も手軽で利回りの高い固定費削減アクションと言えます。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/standing-desk-massage-cost-calc.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>【電動昇降デスク】腰痛整体代の削減で何ヶ月で元が取れる？導入コスパシミュレーター</h3>
+        <p>電動昇降デスクの導入で腰痛が改善し、整体やマッサージ通いが減ったら何ヶ月で元が取れる？本体費用と月々の整体代から回収期間と3年間の節約額を即座にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/gaming-pc-cloud-gaming-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>【ゲーミングPC vs クラウドゲーミング】電気代・本体代で何年で元が取れる？損益分岐点計算機</h3>
+        <p>GeForce NOWなどのクラウドゲーミングと実機ゲーミングPC、どっちがお得？本体価格と電気代、サブスク月額から何年何ヶ月で元が取れるかの損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/home-projector-cinema-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>【映画館vsプロジェクター】何回で元が取れる？ホームシアター損益分岐点シミュレーター</h3>
+        <p>ホームプロジェクターを買うと何回の映画鑑賞で映画館より安くなる？本体代やスクリーン費用、映画館のチケット・交通費・飲食代を入力して損益分岐点となる回数や期間を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/portable-power-solar-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ポータブル電源＋ソーラーパネル元取れシミュレーター｜日常節電と停電・防災の投資回収計算</h3>
+        <p>ポータブル電源とソーラーパネルのセット導入で本当に元が取れるのか？パネル出力や電気代単価、日照条件から年間節電額と投資回収年数を瞬時に試算。防災備蓄と日常節電の両立コストを徹底検証します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/pressure-washer-car-wash-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>家庭用高圧洗浄機元取れ計算機｜コイン洗車・ガソリンスタンド洗車機との損益分岐点</h3>
+        <p>コイン洗車場やガソリンスタンドの洗車機を利用中の方へ。家庭用高圧洗浄機（ケルヒャー等）を購入した場合の損益分岐点を瞬時に計算！何回の洗車で元が取れて何円節約できるかが一目でわかります。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/nas-cloud-storage-cost-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>自宅NAS vs 有料クラウド維持費比較＆元取れシミュレーター（iCloud・Google One・Dropbox）</h3>
+        <p>iCloudやGoogle One、Dropboxの毎月の課金と自宅NAS（Synology等）の初期費用＋電気代を比較！何年何ヶ月で元が取れるか、5年後のトータルコスト差額を瞬時に試算します。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculatePayback() {
+  var familySize = parseFloat(document.getElementById('familySize').value) || 1;
+  var showerTime = parseFloat(document.getElementById('showerTime').value) || 1;
+  var savingRate = parseFloat(document.getElementById('savingRate').value) || 0.5;
+  var energyType = document.getElementById('energyType').value;
+  var productPrice = parseFloat(document.getElementById('productPrice').value) || 0;
+
+  // 標準シャワー流量: 10L/分
+  // 水道料金単価（上下水道合計）: 約0.24円/L
+  var waterRatePerLiter = 0.24;
+
+  // 1Lの水を給湯（水温15℃から40℃へ昇温想定）するためのエネルギー単価
+  // 都市ガス: 約0.25円/L, LPガス: 約0.55円/L, エコキュート: 約0.08円/L
+  var gasRatePerLiter = 0.25;
+  if (energyType === 'lpGas') {
+    gasRatePerLiter = 0.55;
+  } else if (energyType === 'ecoCute') {
+    gasRatePerLiter = 0.08;
+  }
+
+  var dailyNormalLiters = familySize * showerTime * 10;
+  var dailySavedLiters = dailyNormalLiters * savingRate;
+
+  var dailyWaterSavings = dailySavedLiters * waterRatePerLiter;
+  var dailyGasSavings = dailySavedLiters * gasRatePerLiter;
+  var dailyTotalSavings = dailyWaterSavings + dailyGasSavings;
+
+  var monthlyTotalSavings = dailyTotalSavings * 30.4;
+  var annualTotalSavings = dailyTotalSavings * 365;
+  var annualWaterSavings = dailyWaterSavings * 365;
+  var annualGasSavings = dailyGasSavings * 365;
+
+  var paybackMonths = monthlyTotalSavings > 0 ? (productPrice / monthlyTotalSavings) : 0;
+  var paybackText = '';
+  if (productPrice <= 0) {
+    paybackText = '0ヶ月（投資なし）';
+  } else if (paybackMonths < 1) {
+    var days = Math.ceil(productPrice / dailyTotalSavings);
+    paybackText = '約 ' + days + ' 日で元が取れます';
+  } else {
+    paybackText = '約 ' + paybackMonths.toFixed(1) + ' ヶ月で元が取れます';
+  }
+
+  var html = '<div class="result-headline">結論：<strong>' + paybackText + '</strong></div>' +
+    '<div class="metrics-row">' +
+      '<div class="metric-card"><span>年間トータル節約額</span><strong>約 ' + Math.round(annualTotalSavings).toLocaleString() + ' 円</strong><small>水道代＋給湯代の合計</small></div>' +
+      '<div class="metric-card"><span>年間水道代削減</span><strong>約 ' + Math.round(annualWaterSavings).toLocaleString() + ' 円</strong><small>年間 ' + Math.round((dailySavedLiters * 365) / 1000) + ' m³ の節水</small></div>' +
+      '<div class="metric-card"><span>年間ガス・給湯削減</span><strong>約 ' + Math.round(annualGasSavings).toLocaleString() + ' 円</strong><small>お湯を沸かすエネルギー節約</small></div>' +
+      '<div class="metric-card"><span>月あたりの浮いたお金</span><strong>約 ' + Math.round(monthlyTotalSavings).toLocaleString() + ' 円</strong><small>家計の固定費削減インパクト</small></div>' +
+    '</div>';
+
+  document.getElementById('calcResult').innerHTML = html;
+}
+
+document.addEventListener('DOMContentLoaded', calculatePayback);
+  </script>
+</body>
+</html>
