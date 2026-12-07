@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電動アシスト自転車通勤元取れシミュレーター｜定期代・ガソリン代比較計算機 | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="電車定期代やマイカー通勤のガソリン代と比べ、電動アシスト自転車の購入代金が何ヶ月で元を取れるか即座に逆算！月々の節約額や3年間の浮くお金をリアルタイムに計算します。">
+  <meta name="keywords" content="電動自転車 通勤 元が取れる, 電動アシスト自転車 定期代 比較, 自転車通勤 コスト 計算">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">暮らし・節約</span>
+      <h1>電動アシスト自転車通勤元取れシミュレーター｜定期代・ガソリン代比較計算機</h1>
+      <p class="summary">電車定期代やマイカー通勤のガソリン代と比べ、電動アシスト自転車の購入代金が何ヶ月で元を取れるか即座に逆算！月々の節約額や3年間の浮くお金をリアルタイムに計算します。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="currentMode">現在の通勤手段</label>
+    <select id="currentMode" onchange="toggleTransportInputs(); calculateBreakeven();">
+      <option value="train" selected>電車・バス（定期代）</option>
+      <option value="car">マイカー（ガソリン・駐車場代）</option>
+    </select>
+  </div>
+  <div class="form-group" id="trainInputGroup">
+    <label for="transitPassMonthly">1ヶ月の定期代（円）</label>
+    <input type="number" id="transitPassMonthly" value="12000" min="0" step="500" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group car-input" id="carDistGroup" style="display:none;">
+    <label for="carDistance">片道通勤距離 (km)</label>
+    <input type="number" id="carDistance" value="7" min="1" step="0.5" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group car-input" id="carFuelGroup" style="display:none;">
+    <label for="fuelEfficiency">車の実燃費 (km/L)</label>
+    <input type="number" id="fuelEfficiency" value="14" min="1" step="1" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group car-input" id="gasPriceGroup" style="display:none;">
+    <label for="gasolinePrice">ガソリン単価 (円/L)</label>
+    <input type="number" id="gasolinePrice" value="175" min="100" step="1" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group car-input" id="carParkingGroup" style="display:none;">
+    <label for="parkingCost">勤務先等の駐車場代 (円/月)</label>
+    <input type="number" id="parkingCost" value="5000" min="0" step="1000" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="workDays">月間出勤日数（日）</label>
+    <input type="number" id="workDays" value="20" min="1" max="31" step="1" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="ebikeInitCost">電動自転車 初期費用（本体＋備品 円）</label>
+    <input type="number" id="ebikeInitCost" value="135000" min="30000" step="5000" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="ebikeMonthlyCost">月間維持費（充電代・消耗品積立 円）</label>
+    <input type="number" id="ebikeMonthlyCost" value="800" min="100" step="100" oninput="calculateBreakeven()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">大容量バッテリー搭載 通勤向け電動アシスト自転車</div>
+        <p class="aff-item-desc">1回の充電で長距離走れるモデルを選ぶと充電の手間が減り、バッテリー劣化も遅らせてランニングコストを最小化できます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E9%9B%BB%E5%8B%95%E3%82%A2%E3%82%B7%E3%82%B9%E3%83%88%E8%87%AA%E8%BB%A2%E8%BB%8A%20%E9%80%9A%E5%8B%A4%20%E3%82%AF%E3%83%AD%E3%82%B9%E3%83%90%E3%82%A4%E3%82%AF&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">高輝度USB充電式自転車ライト＆軽量ヘルメット</div>
+        <p class="aff-item-desc">安全性を高めつつ、夜間帰宅時の視認性を確保して通勤トラブルを防ぐ必須アクセサリーです。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E8%87%AA%E8%BB%A2%E8%BB%8A%20%E3%83%98%E3%83%AB%E3%83%A1%E3%83%83%E3%83%88%20%E9%80%9A%E5%8B%A4%20%E5%85%85%E9%9B%BB%E5%BC%8F%E3%83%A9%E3%82%A4%E3%83%88&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>電動アシスト自転車通勤は本当に元が取れる？損益分岐点の目安</h2><p>電動アシスト自転車の購入価格は10万〜15万円前後と決して安くありません。「本当に電車定期代や車の維持費より安上がりになるのか」と躊躇する方も多いはずです。結論から言うと、<strong>片道4km〜10km程度で月々の定期代が1万円以上、または車通勤でガソリン代や駐車場代がかかっている場合、約1年〜1年半（12〜18ヶ月）で元が取れる</strong>ケースが大半です。</p><h3>電動アシスト自転車の月間ランニングコストはわずか数百円</h3><p>自転車通勤に切り替えた場合でも、電気代や消耗品費がゼロになるわけではありません。しかし、その額は公共交通機関や自動車に比べると驚くほど安価です。</p><ul><li><strong>電気代（充電コスト）：</strong>1回の満充電あたり約10〜15円。月20日通勤し、週1回充電しても月50〜80円程度です。</li><li><strong>消耗品・メンテ費：</strong>タイヤチューブ交換、ブレーキシュー交換、チェーン注油などの費用として月換算500〜1,000円程度を積立考慮すれば十分です。</li></ul><p>これらを合算しても、電動アシスト自転車の月額維持費は1,000円前後に収まるため、毎月の通勤定期代（1万〜1.5万円）の大部分がまるまる手元に残る計算になります。</p><h2>通勤手当の規程と雨の日の予備費に注意</h2><p>元取れシミュレーションを実践する際、事前に押さえておくべきポイントが2点あります。</p><h3>1. 会社の通勤手当ルールを確認する</h3><p>会社によっては、自転車通勤に切り替えると通勤手当が全額支給停止、または自転車用手当（月数千円程度）に減額される規程があります。もし「定期代支給がなくなり自己負担なしだった状態から自転車を購入する」場合は手元資金の持ち出しになるため、純粋な家計節約ではなく「満員電車のストレス回避」や「運動時間の確保」というウェルビーイング価値との引き換えになります。一方、定期代の代わりにマイカー通勤していて自己負担がある方や、自腹で定期を購入している方にとっては直接的な節約効果が直撃します。</p><h3>2. 雨天時の交通費・バス代を見込んでおく</h3><p>年間で雨が降る日は約3割あります。完全防雨のレインウェアで走る場合を除き、月2〜4回程度は雨天のため電車・バスを利用する可能性があります。シミュレーターの月間出勤日数を調整するか、少し維持費を高めに設定して無理のない計画を立てましょう。</p><h2>3年乗れば15万〜20万円以上の純節約に</h2><p>初期投資の13万円前後は1年強で回収でき、2年目以降は月々1万円以上の浮いたお金がそのまま貯蓄や趣味に回せます。さらに毎日の通勤がそのまま有酸素運動になり、ジム代の節約や健康増進にもつながるため、数値以上のコストパフォーマンスを実感できるはずです。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/water-saving-shower-head-payback.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>節水シャワーヘッド元取れ計算機｜水道・ガス代削減額シミュレーター</h3>
+        <p>節水シャワーヘッドの購入費用が何ヶ月で元を取れるかを即座に計算！世帯人数や給湯タイプ（都市ガス・プロパン・電気）に応じた水道代・ガス代の年間削減額をシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/standing-desk-massage-cost-calc.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>【電動昇降デスク】腰痛整体代の削減で何ヶ月で元が取れる？導入コスパシミュレーター</h3>
+        <p>電動昇降デスクの導入で腰痛が改善し、整体やマッサージ通いが減ったら何ヶ月で元が取れる？本体費用と月々の整体代から回収期間と3年間の節約額を即座にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/gaming-pc-cloud-gaming-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>【ゲーミングPC vs クラウドゲーミング】電気代・本体代で何年で元が取れる？損益分岐点計算機</h3>
+        <p>GeForce NOWなどのクラウドゲーミングと実機ゲーミングPC、どっちがお得？本体価格と電気代、サブスク月額から何年何ヶ月で元が取れるかの損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/home-projector-cinema-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>【映画館vsプロジェクター】何回で元が取れる？ホームシアター損益分岐点シミュレーター</h3>
+        <p>ホームプロジェクターを買うと何回の映画鑑賞で映画館より安くなる？本体代やスクリーン費用、映画館のチケット・交通費・飲食代を入力して損益分岐点となる回数や期間を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/portable-power-solar-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ポータブル電源＋ソーラーパネル元取れシミュレーター｜日常節電と停電・防災の投資回収計算</h3>
+        <p>ポータブル電源とソーラーパネルのセット導入で本当に元が取れるのか？パネル出力や電気代単価、日照条件から年間節電額と投資回収年数を瞬時に試算。防災備蓄と日常節電の両立コストを徹底検証します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/pressure-washer-car-wash-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>家庭用高圧洗浄機元取れ計算機｜コイン洗車・ガソリンスタンド洗車機との損益分岐点</h3>
+        <p>コイン洗車場やガソリンスタンドの洗車機を利用中の方へ。家庭用高圧洗浄機（ケルヒャー等）を購入した場合の損益分岐点を瞬時に計算！何回の洗車で元が取れて何円節約できるかが一目でわかります。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function toggleTransportInputs() {
+  const mode = document.getElementById('currentMode').value;
+  const isCar = mode === 'car';
+  document.getElementById('trainInputGroup').style.display = isCar ? 'none' : 'block';
+  document.querySelectorAll('.car-input').forEach(el => {
+    el.style.display = isCar ? 'block' : 'none';
+  });
+}
+
+function calculateBreakeven() {
+  const mode = document.getElementById('currentMode').value;
+  const workDays = parseFloat(document.getElementById('workDays').value) || 20;
+  const initCost = parseFloat(document.getElementById('ebikeInitCost').value) || 135000;
+  const ebikeMonthly = parseFloat(document.getElementById('ebikeMonthlyCost').value) || 800;
+
+  let currentMonthlyCost = 0;
+  if (mode === 'train') {
+    currentMonthlyCost = parseFloat(document.getElementById('transitPassMonthly').value) || 0;
+  } else {
+    const dist = parseFloat(document.getElementById('carDistance').value) || 0;
+    const fuelEff = parseFloat(document.getElementById('fuelEfficiency').value) || 1;
+    const gasPrice = parseFloat(document.getElementById('gasolinePrice').value) || 0;
+    const parking = parseFloat(document.getElementById('parkingCost').value) || 0;
+    const monthlyDistance = dist * 2 * workDays;
+    const fuelCost = (monthlyDistance / fuelEff) * gasPrice;
+    currentMonthlyCost = fuelCost + parking;
+  }
+
+  const netMonthlySavings = currentMonthlyCost - ebikeMonthly;
+  const resultBox = document.getElementById('calcResult');
+
+  if (netMonthlySavings <= 0) {
+    resultBox.innerHTML = `
+      <div class="result-headline">結論：<strong>元を取ることは困難です</strong></div>
+      <p style="margin-top:8px;font-size:0.9rem;color:#666;">現在の通勤コストが自転車の月間維持費（充電・消耗品）以下のため、経済面でのプラスは出ません。健康や混雑回避を主目的に検討することをおすすめします。</p>
+    `;
+    return;
+  }
+
+  const breakevenMonths = Math.ceil(initCost / netMonthlySavings);
+  const years = Math.floor(breakevenMonths / 12);
+  const months = breakevenMonths % 12;
+  let periodText = '';
+  if (years > 0 && months > 0) {
+    periodText = `${years}年${months}ヶ月`;
+  } else if (years > 0) {
+    periodText = `${years}年`;
+  } else {
+    periodText = `${months}ヶ月`;
+  }
+
+  const oneYearNet = (netMonthlySavings * 12) - initCost;
+  const threeYearNet = (netMonthlySavings * 36) - initCost;
+
+  const formatCurrency = (val) => {
+    const prefix = val >= 0 ? '+' : '';
+    return `${prefix}${Math.round(val).toLocaleString()} 円`;
+  };
+
+  resultBox.innerHTML = `
+    <div class="result-headline">結論：<strong>約 ${periodText}（${breakevenMonths}ヶ月）</strong> で元が取れます</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>月間の実質節約額</span>
+        <strong>${Math.round(netMonthlySavings).toLocaleString()} 円</strong>
+        <small>維持費差引後</small>
+      </div>
+      <div class="metric-card">
+        <span>1年後の収支</span>
+        <strong>${formatCurrency(oneYearNet)}</strong>
+        <small>車体代相殺後</small>
+      </div>
+      <div class="metric-card">
+        <span>3年後の純節約額</span>
+        <strong style="color:#2e7d32;">${formatCurrency(threeYearNet)}</strong>
+        <small>車体代相殺後の手元資金</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  toggleTransportInputs();
+  calculateBreakeven();
+});
+  </script>
+</body>
+</html>
