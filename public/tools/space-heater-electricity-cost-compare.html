@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冬の暖房器具電気代比較シミュレーター｜エアコン・オイルヒーター・こたつ維持費計算機 | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="エアコン・オイルヒーター・セラミックファンヒーター・こたつの電気代を1日あたりの使用時間から一括比較！冬の暖房費を月数千円単位で節約するための維持費逆算ツールです。">
+  <meta name="keywords" content="暖房器具 電気代 比較, オイルヒーター エアコン 電気代 どっちが安い, セラミックファンヒーター 電気代 計算">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">家電・エネルギー</span>
+      <h1>冬の暖房器具電気代比較シミュレーター｜エアコン・オイルヒーター・こたつ維持費計算機</h1>
+      <p class="summary">エアコン・オイルヒーター・セラミックファンヒーター・こたつの電気代を1日あたりの使用時間から一括比較！冬の暖房費を月数千円単位で節約するための維持費逆算ツールです。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="hoursPerDay">1日の暖房使用時間（時間）</label>
+    <input type="number" id="hoursPerDay" min="1" max="24" step="0.5" value="8" oninput="calculateHeatingCost()">
+  </div>
+  <div class="form-group">
+    <label for="daysPerMonth">1ヶ月の使用日数（日）</label>
+    <input type="number" id="daysPerMonth" min="1" max="31" step="1" value="30" oninput="calculateHeatingCost()">
+  </div>
+  <div class="form-group">
+    <label for="electricityRate">電気料金単価（円/kWh）</label>
+    <input type="number" id="electricityRate" min="10" max="60" step="0.5" value="31" oninput="calculateHeatingCost()">
+  </div>
+  <div class="form-group">
+    <label for="primaryAppliance">現在メインで検討・使用中の器具</label>
+    <select id="primaryAppliance" onchange="calculateHeatingCost()">
+      <option value="oil" selected>オイルヒーター（約800W実効）</option>
+      <option value="ceramic">セラミックファンヒーター（約1000W実効）</option>
+      <option value="ac">エアコン暖房（約450W安定時）</option>
+      <option value="kotatsu">こたつ（約160W安定時）</option>
+      <option value="carpet">ホットカーペット2畳（約300W実効）</option>
+    </select>
+  </div>
+  <div id="calcResult" class="result-box"></div>
+</div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">人感センサー付き省エネセラミックファンヒーター</div>
+        <p class="aff-item-desc">人の出入りに合わせて自動ON/OFF。脱衣所やトイレなどピンポイント暖房で無駄な電気代を最大40%カットします。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E4%BA%BA%E6%84%9F%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%20%E3%82%BB%E3%83%A9%E3%83%9F%E3%83%83%E3%82%AF%E3%83%95%E3%82%A1%E3%83%B3%E3%83%92%E3%83%BC%E3%82%BF%E3%83%BC%20%E7%9C%81%E3%82%A8%E3%83%8D%20%E3%82%A8%E3%82%B3%E9%81%8B%E8%BB%A2&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">省エネ窓断熱シート＆隙間風防止テープ</div>
+        <p class="aff-item-desc">窓からの冷気を遮断することで室温低下を防ぎ、エアコンやヒーターの稼働負荷を下げて電気代を抑えます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E7%AA%93%20%E6%96%AD%E7%86%B1%E3%82%B7%E3%83%BC%E3%83%88%20%E9%9A%99%E9%96%93%E9%A2%A8%E9%98%B2%E6%AD%A2%E3%83%86%E3%83%BC%E3%83%97%20%E5%86%B7%E6%B0%97%E9%81%AE%E6%96%AD&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>冬の暖房器具は「熱の作り方」で電気代が劇的に変わる</h2>
+<p>寒さが本格化する冬、毎月の電気代明細を見て驚いた経験はないでしょうか。暖房器具の電気代は、機種選びと使い分けによって月数千円から1万円以上の差が生じます。電気代が高くなる最大の理由は、「ヒートポンプ技術」を使っているか「電熱線（ヒーター抵抗）」で熱を作っているかの根本的な仕組みの違いにあります。</p>
+
+<h2>エアコンとオイルヒーター、どっちが安い？</h2>
+<p>結論から言うと、<strong>圧倒的にエアコン暖房のほうが電気代は安い</strong>です。エアコンは空気中の熱を集めて室内に運ぶ「ヒートポンプ」を採用しており、消費電力の3〜5倍以上の熱エネルギーを生み出します。一方で、オイルヒーターやセラミックファンヒーターは電気を直接熱に変換するため、投入した電力以上の熱は原理的に生み出せません。</p>
+<ul>
+  <li><strong>エアコン：</strong>部屋全体を暖める主暖房として圧倒的に省エネ（1ヶ月あたり約3,000〜5,000円台）。</li>
+  <li><strong>オイルヒーター：</strong>風が出ず乾燥しにくい・安全という優れたメリットがありますが、消費電力が大きく月額はエアコンの1.5〜2倍以上になりがちです。</li>
+</ul>
+
+<h2>セラミックファンヒーターの賢い節約術</h2>
+<p>「小型で持ち運びやすいから」とセラミックファンヒーターをリビング全体の主暖房として使い続けると、エアコン以上の高額請求につながる恐れがあります。消費電力が1000W〜1200Wと高いためです。</p>
+<h3>おすすめの使い方と選び方</h3>
+<p>セラミックファンヒーターは「脱衣所やトイレ、足元だけを短時間暖める」スポット暖房として使うのが正解です。特に<strong>人感センサー機能</strong>が備わったモデルを選べば、人がいる時だけ自動稼働し、無駄な電力消費を大幅にカットできます。</p>
+
+<h2>組み合わせで電気代を下げるハイブリッド暖房</h2>
+<p>最も効率的な節電方法は、部屋のベース暖房をエアコンで行い、体感温度を上げるために「こたつ」や「ホットカーペット」を併用することです。エアコンの設定温度を1℃下げるだけでも約10%の節電になるとされています。足元を省エネ器具で直接温めることで、エアコンの設定温度を低めに維持でき、冬のトータル光熱費を最小限に抑えることが可能です。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/electric-bike-commute-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>電動アシスト自転車通勤元取れシミュレーター｜定期代・ガソリン代比較計算機</h3>
+        <p>電車定期代やマイカー通勤のガソリン代と比べ、電動アシスト自転車の購入代金が何ヶ月で元を取れるか即座に逆算！月々の節約額や3年間の浮くお金をリアルタイムに計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/water-saving-shower-head-payback.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>節水シャワーヘッド元取れ計算機｜水道・ガス代削減額シミュレーター</h3>
+        <p>節水シャワーヘッドの購入費用が何ヶ月で元を取れるかを即座に計算！世帯人数や給湯タイプ（都市ガス・プロパン・電気）に応じた水道代・ガス代の年間削減額をシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/standing-desk-massage-cost-calc.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>【電動昇降デスク】腰痛整体代の削減で何ヶ月で元が取れる？導入コスパシミュレーター</h3>
+        <p>電動昇降デスクの導入で腰痛が改善し、整体やマッサージ通いが減ったら何ヶ月で元が取れる？本体費用と月々の整体代から回収期間と3年間の節約額を即座にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/gaming-pc-cloud-gaming-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>【ゲーミングPC vs クラウドゲーミング】電気代・本体代で何年で元が取れる？損益分岐点計算機</h3>
+        <p>GeForce NOWなどのクラウドゲーミングと実機ゲーミングPC、どっちがお得？本体価格と電気代、サブスク月額から何年何ヶ月で元が取れるかの損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/home-projector-cinema-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>【映画館vsプロジェクター】何回で元が取れる？ホームシアター損益分岐点シミュレーター</h3>
+        <p>ホームプロジェクターを買うと何回の映画鑑賞で映画館より安くなる？本体代やスクリーン費用、映画館のチケット・交通費・飲食代を入力して損益分岐点となる回数や期間を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/portable-power-solar-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ポータブル電源＋ソーラーパネル元取れシミュレーター｜日常節電と停電・防災の投資回収計算</h3>
+        <p>ポータブル電源とソーラーパネルのセット導入で本当に元が取れるのか？パネル出力や電気代単価、日照条件から年間節電額と投資回収年数を瞬時に試算。防災備蓄と日常節電の両立コストを徹底検証します。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateHeatingCost() {
+  const hours = parseFloat(document.getElementById('hoursPerDay').value) || 0;
+  const days = parseFloat(document.getElementById('daysPerMonth').value) || 0;
+  const rate = parseFloat(document.getElementById('electricityRate').value) || 0;
+  const selectedAppliance = document.getElementById('primaryAppliance').value;
+
+  // 実効平均消費電力（W）※サーモスタット制御やインバーター制御を考慮した平均値
+  const wattages = {
+    ac: 450,       // エアコン（安定運転時・冷暖房効率COPを考慮した平均）
+    oil: 800,      // オイルヒーター（サーモスタットON/OFF中運転の平均）
+    ceramic: 1000, // セラミックファンヒーター（強運転寄り平均）
+    kotatsu: 160,  // こたつ（中〜弱安定時）
+    carpet: 300    // ホットカーペット2畳（中運転）
+  };
+
+  const names = {
+    ac: 'エアコン暖房',
+    oil: 'オイルヒーター',
+    ceramic: 'セラミックヒーター',
+    kotatsu: 'こたつ',
+    carpet: 'ホットカーペット'
+  };
+
+  const monthlyHours = hours * days;
+  const calcMonthlyCost = (watts) => Math.round((watts * monthlyHours / 1000) * rate);
+
+  const costAc = calcMonthlyCost(wattages.ac);
+  const costOil = calcMonthlyCost(wattages.oil);
+  const costCeramic = calcMonthlyCost(wattages.ceramic);
+  const costKotatsu = calcMonthlyCost(wattages.kotatsu);
+  const costCarpet = calcMonthlyCost(wattages.carpet);
+
+  const selectedCost = calcMonthlyCost(wattages[selectedAppliance]);
+  const diffWithAc = selectedCost - costAc;
+
+  let headlineMsg = '';
+  if (selectedAppliance === 'ac') {
+    headlineMsg = `エアコン暖房の月額は <strong>約${costAc.toLocaleString()}円</strong>。部屋全体を暖める器具として最安クラスの省エネ性能です。`;
+  } else if (diffWithAc > 0) {
+    headlineMsg = `${names[selectedAppliance]}の月額は <strong>約${selectedCost.toLocaleString()}円</strong>。エアコン暖房に切り替えると月 <strong>約${diffWithAc.toLocaleString()}円</strong> 節約できる可能性があります。`;
+  } else {
+    headlineMsg = `${names[selectedAppliance]}の月額は <strong>約${selectedCost.toLocaleString()}円</strong>。エアコンより <strong>約${Math.abs(diffWithAc).toLocaleString()}円</strong> 安い局所暖房の優等生です。`;
+  }
+
+  const resultDiv = document.getElementById('calcResult');
+  resultDiv.innerHTML = `
+    <div class="result-headline">結論：${headlineMsg}</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>エアコン暖房</span>
+        <strong>約${costAc.toLocaleString()}円/月</strong>
+        <small>部屋全体暖房で最安</small>
+      </div>
+      <div class="metric-card">
+        <span>オイルヒーター</span>
+        <strong>約${costOil.toLocaleString()}円/月</strong>
+        <small>無風で快適だが高コスト</small>
+      </div>
+      <div class="metric-card">
+        <span>セラミックヒーター</span>
+        <strong>約${costCeramic.toLocaleString()}円/月</strong>
+        <small>速暖・局所暖房向け</small>
+      </div>
+      <div class="metric-card">
+        <span>こたつ</span>
+        <strong>約${costKotatsu.toLocaleString()}円/月</strong>
+        <small>省エネ性能No.1</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateHeatingCost);
+  </script>
+</body>
+</html>
