@@ -297,5 +297,41 @@
     ],
     "affiliateSearchQuery": "省エネ セラミックファンヒーター 人感センサー",
     "status": "done"
+  },
+  {
+    "slug": "garment-steamer-dry-cleaning-breakeven",
+    "title": "衣類スチーマー導入シミュレーター【クリーニング代比較で何着・何ヶ月で元が取れる？】",
+    "category": "家電・暮らし",
+    "targetKeywords": [
+      "衣類スチーマー 元が取れる",
+      "クリーニング代 節約 スチーマー",
+      "衣類スチーマー コスパ 比較"
+    ],
+    "affiliateSearchQuery": "衣類スチーマー スチームアイロン",
+    "status": "done"
+  },
+  {
+    "slug": "tent-sauna-facility-cost-breakeven",
+    "title": "自宅・テントサウナ損益分岐点計算機【サウナ施設利用とどっちがお得？何回で元が取れる？】",
+    "category": "暮らし・アウトドア",
+    "targetKeywords": [
+      "テントサウナ 元が取れる",
+      "テントサウナ 維持費 比較",
+      "自宅サウナ コスパ 施設通い"
+    ],
+    "affiliateSearchQuery": "テントサウナ 家庭用サウナ",
+    "status": "pending"
+  },
+  {
+    "slug": "electric-toothbrush-dental-cost-breakeven",
+    "title": "電動歯ブラシ投資対効果シミュレーター【手磨き・歯科予防コスト比較で生涯いくら得？】",
+    "category": "ヘルスケア・家電",
+    "targetKeywords": [
+      "電動歯ブラシ コスパ 比較",
+      "電動歯ブラシ ランニングコスト 歯科治療費",
+      "音波歯ブラシ 替えブラシ代 計算"
+    ],
+    "affiliateSearchQuery": "電動歯ブラシ 音波ブラシ フィリップス ブラウン",
+    "status": "pending"
   }
 ]

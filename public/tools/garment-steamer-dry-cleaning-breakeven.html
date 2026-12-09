@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>衣類スチーマー導入シミュレーター【クリーニング代比較で何着・何ヶ月で元が取れる？】 | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="衣類スチーマーを買うとクリーニング代は何ヶ月・何着で元が取れる？本体価格やクリーニング頻度から損益分岐点と年間節約額を即座に試算します。">
+  <meta name="keywords" content="衣類スチーマー 元が取れる, クリーニング代 節約 スチーマー, 衣類スチーマー コスパ 比較">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">家電・暮らし</span>
+      <h1>衣類スチーマー導入シミュレーター【クリーニング代比較で何着・何ヶ月で元が取れる？】</h1>
+      <p class="summary">衣類スチーマーを買うとクリーニング代は何ヶ月・何着で元が取れる？本体価格やクリーニング頻度から損益分岐点と年間節約額を即座に試算します。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="steamerPrice">スチーマー本体購入価格（円）</label>
+    <input type="number" id="steamerPrice" value="8000" step="500" min="2000" max="30000" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="dryCleaningCost">代替するクリーニング1回あたりの費用（円）</label>
+    <input type="number" id="dryCleaningCost" value="1200" step="100" min="300" max="5000" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="monthlyGarments">月あたりスチームケアで済ませる衣類の着数（着/月）</label>
+    <input type="number" id="monthlyGarments" value="3" step="1" min="1" max="30" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="runningCostPerUse">スチーマー1回あたりの電気・水道代（目安 円）</label>
+    <input type="number" id="runningCostPerUse" value="5" step="1" min="1" max="20" oninput="calculateBreakeven()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">立ち上がり20秒以内の高性能衣類スチーマー</div>
+        <p class="aff-item-desc">出勤前の忙しい朝でもサッとシワ伸ばし＆脱臭ができ、クリーニング出しの手間とコストを大幅カットします。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E8%A1%A3%E9%A1%9E%E3%82%B9%E3%83%81%E3%83%BC%E3%83%9E%E3%83%BC%20%E8%BB%BD%E9%87%8F%20%E7%AB%8B%E3%81%A1%E4%B8%8A%E3%81%8C%E3%82%8A%E6%97%A9%E3%81%84&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">アイロンミトン（耐熱スチーム用手袋）</div>
+        <p class="aff-item-desc">ハンガーにかけた衣類の襟元や袖口をしっかり挟み込んでプレスでき、スチーマーの仕上がりをワンランク上げられます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%A2%E3%82%A4%E3%83%AD%E3%83%B3%E3%83%9F%E3%83%88%E3%83%B3%20%E3%82%B9%E3%83%81%E3%83%BC%E3%83%A0%E7%94%A8&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>衣類スチーマーは本当に元が取れる？クリーニング代との損得比較</h2>
+<p>ジャケットやニット、ワンピースなどのシワ取りやニオイ対策として人気の「衣類スチーマー」。購入を迷う理由の多くは「本当に本体代金を回収できるほど得なのか？」という疑問です。</p>
+<p>一般的なジャケットやコートのドライクリーニング料金は1着あたり800円〜1,500円程度。一方、スチーマーの本体価格は手頃なモデルで5,000円〜8,000円、ハイエンドモデルでも12,000円〜18,000円程度です。スチーマー1回使用にかかる電気代・水道代は約3〜5円程度と極めて微小なため、<strong>わずか6〜10回程度クリーニングに出す回数を減らすだけで本体代金は完全に回収できます。</strong></p>
+
+<h3>クリーニングとスチーマーの上手な使い分け</h3>
+<p>衣類スチーマーはすべてのクリーニングをゼロにする魔法の道具ではありませんが、「クリーニングに出す頻度を1/3〜1/4に抑える」ための最強の時短・節約ツールです。</p>
+<ul>
+  <li><strong>スチーマーでケアすべき衣類：</strong>スーツジャケットの着用後リセット、ニットのシワ・匂い取り、レーヨン・ポリエステル素材のブラウス、タバコや焼肉の匂いがついたアウター。</li>
+  <li><strong>プロに任せるべき衣類：</strong>頑固な油汚れや汗ジミ、ズボンの折り目（クリース）のプレス加工、シーズンオフの長期保管前メンテナンス。</li>
+</ul>
+
+<h3>シワ伸ばしだけじゃない！脱臭・除菌による「見えないコスパ」</h3>
+<p>衣類スチーマーの大きなメリットは高温スチームによる「脱臭・除菌効果」です。頻繁に洗えないスーツやコート、カーテンやソファなどの布製品に吹きかけるだけで、ニオイ物質やアレル物質を分解します。クリーニング店へ持ち運び・引き取りに行く時間と労力も浮くため、金銭面以上のタイパ（時間対効果）を実感できる家電です。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/space-heater-electricity-cost-compare.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>冬の暖房器具電気代比較シミュレーター｜エアコン・オイルヒーター・こたつ維持費計算機</h3>
+        <p>エアコン・オイルヒーター・セラミックファンヒーター・こたつの電気代を1日あたりの使用時間から一括比較！冬の暖房費を月数千円単位で節約するための維持費逆算ツールです。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/electric-bike-commute-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>電動アシスト自転車通勤元取れシミュレーター｜定期代・ガソリン代比較計算機</h3>
+        <p>電車定期代やマイカー通勤のガソリン代と比べ、電動アシスト自転車の購入代金が何ヶ月で元を取れるか即座に逆算！月々の節約額や3年間の浮くお金をリアルタイムに計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/water-saving-shower-head-payback.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>節水シャワーヘッド元取れ計算機｜水道・ガス代削減額シミュレーター</h3>
+        <p>節水シャワーヘッドの購入費用が何ヶ月で元を取れるかを即座に計算！世帯人数や給湯タイプ（都市ガス・プロパン・電気）に応じた水道代・ガス代の年間削減額をシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/standing-desk-massage-cost-calc.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>【電動昇降デスク】腰痛整体代の削減で何ヶ月で元が取れる？導入コスパシミュレーター</h3>
+        <p>電動昇降デスクの導入で腰痛が改善し、整体やマッサージ通いが減ったら何ヶ月で元が取れる？本体費用と月々の整体代から回収期間と3年間の節約額を即座にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/gaming-pc-cloud-gaming-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>【ゲーミングPC vs クラウドゲーミング】電気代・本体代で何年で元が取れる？損益分岐点計算機</h3>
+        <p>GeForce NOWなどのクラウドゲーミングと実機ゲーミングPC、どっちがお得？本体価格と電気代、サブスク月額から何年何ヶ月で元が取れるかの損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/home-projector-cinema-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>【映画館vsプロジェクター】何回で元が取れる？ホームシアター損益分岐点シミュレーター</h3>
+        <p>ホームプロジェクターを買うと何回の映画鑑賞で映画館より安くなる？本体代やスクリーン費用、映画館のチケット・交通費・飲食代を入力して損益分岐点となる回数や期間を瞬時にシミュレーションします。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateBreakeven() {
+  const price = parseFloat(document.getElementById('steamerPrice').value) || 0;
+  const dryCost = parseFloat(document.getElementById('dryCleaningCost').value) || 0;
+  const monthlyCount = parseFloat(document.getElementById('monthlyGarments').value) || 0;
+  const runningCost = parseFloat(document.getElementById('runningCostPerUse').value) || 0;
+
+  const netSavingPerGarment = dryCost - runningCost;
+  const resultBox = document.getElementById('calcResult');
+
+  if (netSavingPerGarment <= 0) {
+    resultBox.innerHTML = '<div class="result-headline">クリーニング代よりランニングコストが高いため元が取れません</div>';
+    return;
+  }
+
+  const breakevenGarments = Math.ceil(price / netSavingPerGarment);
+  const breakevenMonths = monthlyCount > 0 ? (breakevenGarments / monthlyCount).toFixed(1) : 0;
+  const annualNetSavings = Math.round((netSavingPerGarment * monthlyCount * 12) - price);
+  const threeYearSavings = Math.round((netSavingPerGarment * monthlyCount * 36) - price);
+
+  resultBox.innerHTML = `
+    <div class="result-headline">結論：わずか <strong>${breakevenGarments}着（約${breakevenMonths}ヶ月）</strong> で本体代の元が取れます！</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>元が取れる着数</span>
+        <strong>${breakevenGarments} 着</strong>
+        <small>クリーニング代替回数</small>
+      </div>
+      <div class="metric-card">
+        <span>回収期間</span>
+        <strong>約 ${breakevenMonths} ヶ月</strong>
+        <small>月${monthlyCount}着ペースの場合</small>
+      </div>
+      <div class="metric-card">
+        <span>初年度の純節約額</span>
+        <strong>${annualNetSavings.toLocaleString()} 円</strong>
+        <small>本体代金を差し引いた利益</small>
+      </div>
+      <div class="metric-card">
+        <span>3年間の累積節約額</span>
+        <strong>${threeYearSavings.toLocaleString()} 円</strong>
+        <small>家計への浮いたコスト合計</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateBreakeven);
+  </script>
+</body>
+</html>

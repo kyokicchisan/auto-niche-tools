@@ -1,0 +1,28 @@
+{
+  "slug": "garment-steamer-dry-cleaning-breakeven",
+  "title": "衣類スチーマー導入シミュレーター【クリーニング代比較で何着・何ヶ月で元が取れる？】",
+  "category": "家電・暮らし",
+  "summary": "衣類スチーマーを買うとクリーニング代は何ヶ月・何着で元が取れる？本体価格やクリーニング頻度から損益分岐点と年間節約額を即座に試算します。",
+  "targetKeywords": [
+    "衣類スチーマー 元が取れる",
+    "クリーニング代 節約 スチーマー",
+    "衣類スチーマー コスパ 比較"
+  ],
+  "affiliateSearchQuery": "衣類スチーマー スチームアイロン",
+  "affiliateRecommendations": [
+    {
+      "name": "立ち上がり20秒以内の高性能衣類スチーマー",
+      "description": "出勤前の忙しい朝でもサッとシワ伸ばし＆脱臭ができ、クリーニング出しの手間とコストを大幅カットします。",
+      "searchQuery": "衣類スチーマー 軽量 立ち上がり早い"
+    },
+    {
+      "name": "アイロンミトン（耐熱スチーム用手袋）",
+      "description": "ハンガーにかけた衣類の襟元や袖口をしっかり挟み込んでプレスでき、スチーマーの仕上がりをワンランク上げられます。",
+      "searchQuery": "アイロンミトン スチーム用"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"steamerPrice\">スチーマー本体購入価格（円）</label>\n    <input type=\"number\" id=\"steamerPrice\" value=\"8000\" step=\"500\" min=\"2000\" max=\"30000\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"dryCleaningCost\">代替するクリーニング1回あたりの費用（円）</label>\n    <input type=\"number\" id=\"dryCleaningCost\" value=\"1200\" step=\"100\" min=\"300\" max=\"5000\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"monthlyGarments\">月あたりスチームケアで済ませる衣類の着数（着/月）</label>\n    <input type=\"number\" id=\"monthlyGarments\" value=\"3\" step=\"1\" min=\"1\" max=\"30\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"runningCostPerUse\">スチーマー1回あたりの電気・水道代（目安 円）</label>\n    <input type=\"number\" id=\"runningCostPerUse\" value=\"5\" step=\"1\" min=\"1\" max=\"20\" oninput=\"calculateBreakeven()\">\n  </div>\n</div>\n<div id=\"calcResult\" class=\"result-box\"></div>",
+  "calculatorJs": "function calculateBreakeven() {\n  const price = parseFloat(document.getElementById('steamerPrice').value) || 0;\n  const dryCost = parseFloat(document.getElementById('dryCleaningCost').value) || 0;\n  const monthlyCount = parseFloat(document.getElementById('monthlyGarments').value) || 0;\n  const runningCost = parseFloat(document.getElementById('runningCostPerUse').value) || 0;\n\n  const netSavingPerGarment = dryCost - runningCost;\n  const resultBox = document.getElementById('calcResult');\n\n  if (netSavingPerGarment <= 0) {\n    resultBox.innerHTML = '<div class=\"result-headline\">クリーニング代よりランニングコストが高いため元が取れません</div>';\n    return;\n  }\n\n  const breakevenGarments = Math.ceil(price / netSavingPerGarment);\n  const breakevenMonths = monthlyCount > 0 ? (breakevenGarments / monthlyCount).toFixed(1) : 0;\n  const annualNetSavings = Math.round((netSavingPerGarment * monthlyCount * 12) - price);\n  const threeYearSavings = Math.round((netSavingPerGarment * monthlyCount * 36) - price);\n\n  resultBox.innerHTML = `\n    <div class=\"result-headline\">結論：わずか <strong>${breakevenGarments}着（約${breakevenMonths}ヶ月）</strong> で本体代の元が取れます！</div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>元が取れる着数</span>\n        <strong>${breakevenGarments} 着</strong>\n        <small>クリーニング代替回数</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>回収期間</span>\n        <strong>約 ${breakevenMonths} ヶ月</strong>\n        <small>月${monthlyCount}着ペースの場合</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>初年度の純節約額</span>\n        <strong>${annualNetSavings.toLocaleString()} 円</strong>\n        <small>本体代金を差し引いた利益</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>3年間の累積節約額</span>\n        <strong>${threeYearSavings.toLocaleString()} 円</strong>\n        <small>家計への浮いたコスト合計</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateBreakeven);",
+  "articleHtml": "<h2>衣類スチーマーは本当に元が取れる？クリーニング代との損得比較</h2>\n<p>ジャケットやニット、ワンピースなどのシワ取りやニオイ対策として人気の「衣類スチーマー」。購入を迷う理由の多くは「本当に本体代金を回収できるほど得なのか？」という疑問です。</p>\n<p>一般的なジャケットやコートのドライクリーニング料金は1着あたり800円〜1,500円程度。一方、スチーマーの本体価格は手頃なモデルで5,000円〜8,000円、ハイエンドモデルでも12,000円〜18,000円程度です。スチーマー1回使用にかかる電気代・水道代は約3〜5円程度と極めて微小なため、<strong>わずか6〜10回程度クリーニングに出す回数を減らすだけで本体代金は完全に回収できます。</strong></p>\n\n<h3>クリーニングとスチーマーの上手な使い分け</h3>\n<p>衣類スチーマーはすべてのクリーニングをゼロにする魔法の道具ではありませんが、「クリーニングに出す頻度を1/3〜1/4に抑える」ための最強の時短・節約ツールです。</p>\n<ul>\n  <li><strong>スチーマーでケアすべき衣類：</strong>スーツジャケットの着用後リセット、ニットのシワ・匂い取り、レーヨン・ポリエステル素材のブラウス、タバコや焼肉の匂いがついたアウター。</li>\n  <li><strong>プロに任せるべき衣類：</strong>頑固な油汚れや汗ジミ、ズボンの折り目（クリース）のプレス加工、シーズンオフの長期保管前メンテナンス。</li>\n</ul>\n\n<h3>シワ伸ばしだけじゃない！脱臭・除菌による「見えないコスパ」</h3>\n<p>衣類スチーマーの大きなメリットは高温スチームによる「脱臭・除菌効果」です。頻繁に洗えないスーツやコート、カーテンやソファなどの布製品に吹きかけるだけで、ニオイ物質やアレル物質を分解します。クリーニング店へ持ち運び・引き取りに行く時間と労力も浮くため、金銭面以上のタイパ（時間対効果）を実感できる家電です。</p>",
+  "createdAt": "2026-12-09"
+}
