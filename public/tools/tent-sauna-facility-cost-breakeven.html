@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自宅・テントサウナ損益分岐点計算機【サウナ施設利用とどっちがお得？何回で元が取れる？】 | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="テントサウナや家庭用サウナの購入費用は施設通いと比べて何回・何ヶ月で元が取れるのか即座に試算。薪代や電気代、同伴人数に応じた損益分岐点を瞬時に可視化します。">
+  <meta name="keywords" content="テントサウナ 元が取れる, テントサウナ 維持費 比較, 自宅サウナ コスパ 施設通い">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">暮らし・アウトドア</span>
+      <h1>自宅・テントサウナ損益分岐点計算機【サウナ施設利用とどっちがお得？何回で元が取れる？】</h1>
+      <p class="summary">テントサウナや家庭用サウナの購入費用は施設通いと比べて何回・何ヶ月で元が取れるのか即座に試算。薪代や電気代、同伴人数に応じた損益分岐点を瞬時に可視化します。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="initialCost">テント・サウナ導入初期費用（円）</label>
+    <input type="number" id="initialCost" value="150000" step="5000" min="0" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="runningCost">1回あたりの維持費（薪代・燃料・電気等/円）</label>
+    <input type="number" id="runningCost" value="1500" step="100" min="0" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="facilityCost">施設利用 1回あたりの費用（入館料＋交通費/円）</label>
+    <input type="number" id="facilityCost" value="2000" step="100" min="0" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="monthlyFrequency">サウナに入る頻度（回/月）</label>
+    <input type="number" id="monthlyFrequency" value="4" step="1" min="1" max="31" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="groupSize">主な利用人数（薪代等を分担する人数）</label>
+    <input type="number" id="groupSize" value="1" step="1" min="1" max="10" oninput="calculateBreakeven()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">高断熱テントサウナ一式セット</div>
+        <p class="aff-item-desc">3層レイヤー仕様で熱を逃がさず薪の消費量を大幅削減。温度上昇も早くランニングコストを抑えられます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%86%E3%83%B3%E3%83%88%E3%82%B5%E3%82%A6%E3%83%8A%20%E8%96%AA%E3%82%B9%E3%83%88%E3%83%BC%E3%83%96%20%E3%82%BB%E3%83%83%E3%83%88%203%E5%B1%A4&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">広葉樹 乾燥薪・ペレット燃料まとめ買い</div>
+        <p class="aff-item-desc">火持ちが良い広葉樹薪を通販で箱買いすることで、1回あたりの薪代を安く抑えて損益分岐点を早められます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E7%94%A8%E8%96%AA%20%E5%BA%83%E8%91%89%E6%A8%B9%20%E4%B9%BE%E7%87%A5%20%E3%81%BE%E3%81%A8%E3%82%81%E8%B2%B7%E3%81%84&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>テントサウナや自宅サウナは本当に「元が取れる」のか？</h2>
+<p>空前のサウナブームの中、「毎回2,000円前後の施設通いを続けるより、テントサウナや家庭用サウナを買ってしまった方が安上がりなのでは？」と悩むサウナーが急増しています。結論から言うと、<strong>月2回以上サウナに通う人や、友人・家族と複数人でシェアできる環境がある場合、1〜2年程度で元が取れるケースがほとんど</strong>です。</p>
+
+<h2>損益分岐点を大きく左右する3つの要素</h2>
+<h3>1. 1回あたりの薪代・燃料費（ランニングコスト）</h3>
+<p>テントサウナの主な維持費は「薪代」です。1回のセッション（約2〜3時間）で広葉樹の薪を1〜2束消費するため、ホームセンターやキャンプ場で購入すると約1,200〜2,000円程度かかります。ネット通販で端材や乾燥薪をまとめ買いしたり、自宅の庭に電気式サウナを置く場合は電気代が1回約200〜400円程度で済むため、回収期間を劇的に短縮できます。</p>
+
+<h3>2. 利用人数（グループ割り勘の効果）</h3>
+<p>温浴施設では人数分の入館料（例：1人2,000円×4人＝8,000円）が毎回かかりますが、自前のテントサウナなら燃料代を人数で頭割りできます。4人で使えば1人あたり数百円の負担で済むため、複数人での定期利用を前提にするなら驚くほどのハイスピードで本体代金を回収可能です。</p>
+
+<h3>3. 移動にかかる交通費とプライベート価値</h3>
+<p>人気のサウナ施設へ行くためのガソリン代や電車代、駐車料金も積み重なると大きな支出になります。また、混雑に煩わされず「自分の好きな温度・アロマでセルフロウリュができる」「会話や音楽を気兼ねなく楽しめる」という金銭換算できない付加価値も、自前サウナの大きな強みです。</p>
+
+<h2>賢く最短で元を取るための節約テクニック</h2>
+<p>購入時の初期投資（テント本体・薪ストーブ・サウナストーンなど）を10万〜15万円前後に抑えつつ、断熱性の高い3層レイヤー仕様のテントを選ぶのがベストです。熱が逃げにくいテントはストーブの薪消費を抑え、結果的に毎回のランニングコストを最小限に抑えてくれます。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/garment-steamer-dry-cleaning-breakeven.html">
+        <span class="category-badge">家電・暮らし</span>
+        <h3>衣類スチーマー導入シミュレーター【クリーニング代比較で何着・何ヶ月で元が取れる？】</h3>
+        <p>衣類スチーマーを買うとクリーニング代は何ヶ月・何着で元が取れる？本体価格やクリーニング頻度から損益分岐点と年間節約額を即座に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/space-heater-electricity-cost-compare.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>冬の暖房器具電気代比較シミュレーター｜エアコン・オイルヒーター・こたつ維持費計算機</h3>
+        <p>エアコン・オイルヒーター・セラミックファンヒーター・こたつの電気代を1日あたりの使用時間から一括比較！冬の暖房費を月数千円単位で節約するための維持費逆算ツールです。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/electric-bike-commute-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>電動アシスト自転車通勤元取れシミュレーター｜定期代・ガソリン代比較計算機</h3>
+        <p>電車定期代やマイカー通勤のガソリン代と比べ、電動アシスト自転車の購入代金が何ヶ月で元を取れるか即座に逆算！月々の節約額や3年間の浮くお金をリアルタイムに計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/water-saving-shower-head-payback.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>節水シャワーヘッド元取れ計算機｜水道・ガス代削減額シミュレーター</h3>
+        <p>節水シャワーヘッドの購入費用が何ヶ月で元を取れるかを即座に計算！世帯人数や給湯タイプ（都市ガス・プロパン・電気）に応じた水道代・ガス代の年間削減額をシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/standing-desk-massage-cost-calc.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>【電動昇降デスク】腰痛整体代の削減で何ヶ月で元が取れる？導入コスパシミュレーター</h3>
+        <p>電動昇降デスクの導入で腰痛が改善し、整体やマッサージ通いが減ったら何ヶ月で元が取れる？本体費用と月々の整体代から回収期間と3年間の節約額を即座にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/gaming-pc-cloud-gaming-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>【ゲーミングPC vs クラウドゲーミング】電気代・本体代で何年で元が取れる？損益分岐点計算機</h3>
+        <p>GeForce NOWなどのクラウドゲーミングと実機ゲーミングPC、どっちがお得？本体価格と電気代、サブスク月額から何年何ヶ月で元が取れるかの損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateBreakeven() {
+  const initialCost = parseFloat(document.getElementById('initialCost').value) || 0;
+  const runningCost = parseFloat(document.getElementById('runningCost').value) || 0;
+  const facilityCost = parseFloat(document.getElementById('facilityCost').value) || 0;
+  const monthlyFrequency = parseFloat(document.getElementById('monthlyFrequency').value) || 1;
+  const groupSize = Math.max(1, parseFloat(document.getElementById('groupSize').value) || 1);
+
+  const resultDiv = document.getElementById('calcResult');
+
+  // 1人あたりのテントサウナ1回自己負担
+  const tentCostPerPerson = runningCost / groupSize;
+  // 1人1回あたりの差額（施設代 - 自前サウナ代）
+  const savingsPerSession = facilityCost - tentCostPerPerson;
+
+  if (savingsPerSession <= 0) {
+    resultDiv.innerHTML = `
+      <div class="result-headline">結論：<strong>施設利用の方が割安です</strong></div>
+      <div class="metrics-row">
+        <div class="metric-card">
+          <span>1回の自前費用</span>
+          <strong>${Math.round(tentCostPerPerson).toLocaleString()}円/人</strong>
+          <small>薪・燃料代の負担額</small>
+        </div>
+        <div class="metric-card">
+          <span>施設利用料</span>
+          <strong>${Math.round(facilityCost).toLocaleString()}円/回</strong>
+          <small>1回の比較対象額</small>
+        </div>
+        <div class="metric-card">
+          <span>損益判定</span>
+          <strong>元は取れません</strong>
+          <small>燃料代が施設料を上回っています</small>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // 損益分岐点（回数）
+  const breakEvenSessions = Math.ceil(initialCost / (savingsPerSession * groupSize));
+  const breakEvenMonths = (breakEvenSessions / monthlyFrequency).toFixed(1);
+  const breakEvenYears = (breakEvenMonths / 12).toFixed(1);
+  
+  // 元を取った後の年間節約額（グループ全体または1人分）
+  const annualSavingsPerPerson = Math.round(savingsPerSession * monthlyFrequency * 12);
+
+  resultDiv.innerHTML = `
+    <div class="result-headline">結論：<strong>約${breakEvenSessions}回（約${breakEvenMonths}ヶ月）</strong>で元が取れます！</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>損益分岐回数</span>
+        <strong>${breakEvenSessions}回</strong>
+        <small>導入費回収に必要な回数</small>
+      </div>
+      <div class="metric-card">
+        <span>回収にかかる期間</span>
+        <strong>${breakEvenMonths}ヶ月</strong>
+        <small>約${breakEvenYears}年（月${monthlyFrequency}回利用時）</small>
+      </div>
+      <div class="metric-card">
+        <span>1回あたりの差額</span>
+        <strong>+${Math.round(savingsPerSession).toLocaleString()}円</strong>
+        <small>1人1回あたりの浮く費用</small>
+      </div>
+      <div class="metric-card">
+        <span>回収後の年間節約額</span>
+        <strong>+${annualSavingsPerPerson.toLocaleString()}円/年</strong>
+        <small>1人あたりの年間浮く費用</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateBreakeven);
+  </script>
+</body>
+</html>
