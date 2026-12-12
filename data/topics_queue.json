@@ -333,5 +333,41 @@
     ],
     "affiliateSearchQuery": "電動歯ブラシ 音波ブラシ フィリップス ブラウン",
     "status": "done"
+  },
+  {
+    "slug": "pet-grooming-clippers-salon-breakeven",
+    "title": "犬のセルフカット・トリミング機材vsサロン代の損益分岐点シミュレーター",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "犬 トリミング セルフ 元が取れる",
+      "ペット バリカン サロン 比較 費用",
+      "トリミング代 節約 シミュレーション"
+    ],
+    "affiliateSearchQuery": "ペット グルーミングセット バリカン 掃除機",
+    "status": "done"
+  },
+  {
+    "slug": "gel-nail-kit-salon-breakeven",
+    "title": "セルフジェルネイルキットvsネイルサロン代の元取れ・節約額計算機",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "セルフネイル ネイルサロン コスパ 比較",
+      "ジェルネイルキット 元が取れる 何回",
+      "ネイルサロン代 節約 計算"
+    ],
+    "affiliateSearchQuery": "ジェルネイル スターターキット UV LEDライト",
+    "status": "pending"
+  },
+  {
+    "slug": "gas-clothes-dryer-laundromat-breakeven",
+    "title": "ガス衣類乾燥機（乾太くん等）導入vsコインランドリー利用の損益分岐点計算機",
+    "category": "家電・エネルギー",
+    "targetKeywords": [
+      "乾太くん 元が取れる 何年",
+      "ガス衣類乾燥機 コインランドリー 比較",
+      "乾太くん 初期費用 ガス代 シミュレーション"
+    ],
+    "affiliateSearchQuery": "ガス衣類乾燥機 専用台 乾太くん 部品",
+    "status": "pending"
   }
 ]

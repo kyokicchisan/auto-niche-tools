@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>犬のセルフカット・トリミング機材vsサロン代の損益分岐点シミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="毎月のトリミングサロン代に悩んでいませんか？高性能バリカンや集じんグルーミング掃除機を導入した場合、何回セルフカットすれば機材代の元が取れるのか、年間いくら節約できるかを瞬時に計算します。">
+  <meta name="keywords" content="犬 トリミング セルフ 元が取れる, ペット バリカン サロン 比較 費用, トリミング代 節約 シミュレーション">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">暮らし・節約</span>
+      <h1>犬のセルフカット・トリミング機材vsサロン代の損益分岐点シミュレーター</h1>
+      <p class="summary">毎月のトリミングサロン代に悩んでいませんか？高性能バリカンや集じんグルーミング掃除機を導入した場合、何回セルフカットすれば機材代の元が取れるのか、年間いくら節約できるかを瞬時に計算します。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="salonCost">現在のサロン1回あたりの費用（円）</label>
+    <input type="number" id="salonCost" value="8000" min="1000" step="500" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="yearlyVisits">年間のサロン利用頻度（回/年）</label>
+    <select id="yearlyVisits" onchange="calculateBreakeven()">
+      <option value="4">年4回（約3ヶ月に1回）</option>
+      <option value="6">年6回（約2ヶ月に1回）</option>
+      <option value="8" selected>年8回（約1.5ヶ月に1回）</option>
+      <option value="12">年12回（月1回）</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="gearCost">セルフ機材の購入予算（円）</label>
+    <input type="number" id="gearCost" value="18000" min="2000" step="1000" oninput="calculateBreakeven()">
+    <small style="color:#666;">※吸じんバリカンセットやハサミ等の合計</small>
+  </div>
+  <div class="form-group">
+    <label for="selfCostPerTime">セルフ1回あたりの消耗品費（円）</label>
+    <input type="number" id="selfCostPerTime" value="500" min="0" step="100" oninput="calculateBreakeven()">
+    <small style="color:#666;">※専用シャンプー・替刃・電気代など</small>
+  </div>
+  <div class="form-group">
+    <label for="replaceRatio">セルフへの切り替え割合</label>
+    <select id="replaceRatio" onchange="calculateBreakeven()">
+      <option value="0.5">隔回セルフ（半分はサロン、半分は自宅）</option>
+      <option value="0.75">4回中3回セルフ（年1〜2回だけプロにお任せ）</option>
+      <option value="1.0" selected>完全セルフ移行（100%自宅カット）</option>
+    </select>
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">吸引式ペットグルーミング掃除機・バリカンセット</div>
+        <p class="aff-item-desc">カットした毛をその場で99%吸引するため、部屋が毛だらけにならず後片付けの手間を大幅削減。初心者のセルフカット成功率を高める必須アイテムです。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%9A%E3%83%83%E3%83%88%20%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%BB%E3%83%83%E3%83%88%20%E5%90%B8%E5%BC%95%E5%BC%8F%20%E3%83%90%E3%83%AA%E3%82%AB%E3%83%B3%20%E6%8E%83%E9%99%A4%E6%A9%9F&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">静音設計 プロ用ペット用部分カットバリカン＆カーブハサミ</div>
+        <p class="aff-item-desc">足裏の肉球周りや顔・お尻周りのデリケートなカットに最適。音が静かで愛犬が怖がりにくく、安全ガード付きで怪我を防げます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E7%8A%AC%20%E3%83%90%E3%83%AA%E3%82%AB%E3%83%B3%20%E9%9D%99%E9%9F%B3%20%E9%83%A8%E5%88%86%E3%82%AB%E3%83%83%E3%83%88%20%E3%82%AB%E3%83%BC%E3%83%96%E3%83%90%E3%82%B5%E3%83%9F%20%E3%82%BB%E3%83%83%E3%83%88&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>トリミング代は生涯で100万円以上？セルフカットの費用対効果</h2>
+<p>トイプードルやマルチーズ、シーズーなど毛が伸び続ける犬種を飼っている場合、1回あたり6,000円〜12,000円前後のトリミングサロン代が定期的に発生します。月1回通うと年間で約10万円、愛犬の寿命である15年間では150万円以上の大きな出費となります。</p>
+<p>家庭用のペット用バリカンや、毛を自動で吸い込むペットグルーミング掃除機は1万〜2万円程度で購入できます。シミュレーターで試算すると分かる通り、<strong>わずか2〜4回のセルフカットで機材代は完全に回収</strong>でき、その後は1回ごとに数千円の家計節約に直結します。</p>
+
+<h2>挫折しない「ハイブリッド運用（部分セルフ）」のススメ</h2>
+<p>「いきなり全身を完璧にカットするのは技術的に不安」「怪我をさせそうで怖い」という飼い主さんも多いはずです。その場合は、<strong>完全セルフではなく『隔回セルフ』や『部分セルフ』から始めるハイブリッド型</strong>が最も現実的でおすすめです。</p>
+<ul>
+  <li><strong>サロンにお任せする部位：</strong>顔周りの繊細なカット、肛門腺絞り、爪切り</li>
+  <li><strong>自宅で行う部位：</strong>背中や胴体のバリカン、お尻周りの衛生カット、足裏の肉球周りの毛刈り</li>
+</ul>
+<p>例えば「2ヶ月に1回サロン」から「自宅で胴体と足裏を整えてサロンは4ヶ月に1回」に頻度を半減させるだけでも、年間3万〜5万円以上の節約になり、機材代も半年以内に回収可能です。</p>
+
+<h2>セルフカットを成功させる機材選びの3大ポイント</h2>
+<h3>1. 掃除機一体型のグルーミングセットを選ぶ</h3>
+<p>自宅カットで一番のストレスは「部屋中に飛び散る細かな被毛の掃除」です。バリカンの刃先から直接毛を吸引するタンク付き掃除機タイプを使えば、部屋を汚さず後片付けが数分で終わるため、継続しやすさが段違いになります。</p>
+
+<h3>2. 静音・低振動モデルを選ぶ</h3>
+<p>犬はモーター音や振動に非常に敏感です。特に顔周りや耳元をカットする際、音が大きいと暴れて怪我の原因になります。静音設計（60dB以下）のペット専用バリカンを選ぶことが安全の基本です。</p>
+
+<h3>3. アタッチメント（コームガード）を活用する</h3>
+<p>刃が直接皮膚に触れないアタッチメントコームを使えば、初心者でも毛を虎刈りにしたり皮膚を傷つけたりする心配が激減します。3mm・6mm・9mm・12mmなど複数サイズがセットになっているものを選びましょう。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/electric-toothbrush-dental-cost-breakeven.html">
+        <span class="category-badge">ヘルスケア・家電</span>
+        <h3>電動歯ブラシ投資対効果シミュレーター【手磨き・歯科予防コスト比較で生涯いくら得？】</h3>
+        <p>電動歯ブラシの本体代・替えブラシ代と、手磨きとのコスト差を徹底比較！歯垢除去率アップによる将来の歯科治療費・定期検診の節約効果を含めた生涯トータルコストと損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/tent-sauna-facility-cost-breakeven.html">
+        <span class="category-badge">暮らし・アウトドア</span>
+        <h3>自宅・テントサウナ損益分岐点計算機【サウナ施設利用とどっちがお得？何回で元が取れる？】</h3>
+        <p>テントサウナや家庭用サウナの購入費用は施設通いと比べて何回・何ヶ月で元が取れるのか即座に試算。薪代や電気代、同伴人数に応じた損益分岐点を瞬時に可視化します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/garment-steamer-dry-cleaning-breakeven.html">
+        <span class="category-badge">家電・暮らし</span>
+        <h3>衣類スチーマー導入シミュレーター【クリーニング代比較で何着・何ヶ月で元が取れる？】</h3>
+        <p>衣類スチーマーを買うとクリーニング代は何ヶ月・何着で元が取れる？本体価格やクリーニング頻度から損益分岐点と年間節約額を即座に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/space-heater-electricity-cost-compare.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>冬の暖房器具電気代比較シミュレーター｜エアコン・オイルヒーター・こたつ維持費計算機</h3>
+        <p>エアコン・オイルヒーター・セラミックファンヒーター・こたつの電気代を1日あたりの使用時間から一括比較！冬の暖房費を月数千円単位で節約するための維持費逆算ツールです。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/electric-bike-commute-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>電動アシスト自転車通勤元取れシミュレーター｜定期代・ガソリン代比較計算機</h3>
+        <p>電車定期代やマイカー通勤のガソリン代と比べ、電動アシスト自転車の購入代金が何ヶ月で元を取れるか即座に逆算！月々の節約額や3年間の浮くお金をリアルタイムに計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/water-saving-shower-head-payback.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>節水シャワーヘッド元取れ計算機｜水道・ガス代削減額シミュレーター</h3>
+        <p>節水シャワーヘッドの購入費用が何ヶ月で元を取れるかを即座に計算！世帯人数や給湯タイプ（都市ガス・プロパン・電気）に応じた水道代・ガス代の年間削減額をシミュレーションします。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateBreakeven() {
+  const salonCost = parseFloat(document.getElementById('salonCost').value) || 0;
+  const yearlyVisits = parseFloat(document.getElementById('yearlyVisits').value) || 0;
+  const gearCost = parseFloat(document.getElementById('gearCost').value) || 0;
+  const selfCostPerTime = parseFloat(document.getElementById('selfCostPerTime').value) || 0;
+  const replaceRatio = parseFloat(document.getElementById('replaceRatio').value) || 1.0;
+
+  const savingsPerCut = salonCost - selfCostPerTime;
+  
+  if (savingsPerCut <= 0) {
+    document.getElementById('calcResult').innerHTML = '<div class="result-headline">サロン費用が消耗品費以下のため、費用削減になりません。</div>';
+    return;
+  }
+
+  const breakevenCuts = Math.ceil(gearCost / savingsPerCut);
+  const yearlySelfCuts = yearlyVisits * replaceRatio;
+  const monthsToBreakeven = yearlySelfCuts > 0 ? ((breakevenCuts / yearlySelfCuts) * 12).toFixed(1) : 0;
+  
+  const yearlySavings = (yearlySelfCuts * savingsPerCut) - (breakevenCuts <= yearlySelfCuts ? gearCost : 0);
+  const actualYear1Savings = (yearlySelfCuts * savingsPerCut) - gearCost;
+  const steadyYearlySavings = yearlySelfCuts * savingsPerCut;
+  const threeYearSavings = (steadyYearlySavings * 3) - gearCost;
+
+  document.getElementById('calcResult').innerHTML = `
+    <div class="result-headline">
+      結論：セルフカット<strong>${breakevenCuts}回</strong>（約<strong>${monthsToBreakeven}ヶ月</strong>）で機材代の元が取れます！
+    </div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>元が取れる回数</span>
+        <strong>${breakevenCuts} 回</strong>
+        <small>1回あたり ${savingsPerCut.toLocaleString()}円 浮く計算</small>
+      </div>
+      <div class="metric-card">
+        <span>初年度の純節約額</span>
+        <strong>${Math.max(0, actualYear1Savings).toLocaleString()} 円</strong>
+        <small>機材導入費を差し引いた実質手残り</small>
+      </div>
+      <div class="metric-card">
+        <span>3年間の累計節約額</span>
+        <strong>${threeYearSavings.toLocaleString()} 円</strong>
+        <small>2年目以降は年間 ${steadyYearlySavings.toLocaleString()}円 浮く</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateBreakeven);
+  </script>
+</body>
+</html>
