@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>セルフジェルネイルキットvsネイルサロン代の元取れ・節約額計算機 | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="ネイルサロンからセルフジェルネイルキットに乗り換えると何回・何ヶ月で元が取れる？サロン施術代とキット購入費用・消耗品代から、損益分岐点と年間節約額を瞬時にシミュレーションします。">
+  <meta name="keywords" content="セルフネイル ネイルサロン コスパ 比較, ジェルネイルキット 元が取れる 何回, ネイルサロン代 節約 計算">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">暮らし・節約</span>
+      <h1>セルフジェルネイルキットvsネイルサロン代の元取れ・節約額計算機</h1>
+      <p class="summary">ネイルサロンからセルフジェルネイルキットに乗り換えると何回・何ヶ月で元が取れる？サロン施術代とキット購入費用・消耗品代から、損益分岐点と年間節約額を瞬時にシミュレーションします。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="salonCost">サロン1回あたりの施術代（円）</label>
+    <input type="number" id="salonCost" value="6500" min="1000" step="500" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="frequencyMonths">サロン・ネイルの頻度</label>
+    <select id="frequencyMonths" onchange="calculateBreakeven()">
+      <option value="0.75">3週間に1回（年17回）</option>
+      <option value="1" selected>月1回（年12回）</option>
+      <option value="1.5">1.5ヶ月に1回（年8回）</option>
+      <option value="2">2ヶ月に1回（年6回）</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="kitCost">スターターキット初期費用（円）</label>
+    <input type="number" id="kitCost" value="7500" min="0" step="500" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="perSessionCost">セルフ1回あたりの消耗品費（円）</label>
+    <input type="number" id="perSessionCost" value="500" min="0" step="100" oninput="calculateBreakeven()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">初心者向けジェルネイル スターターキット（LEDライト・基本色付き）</div>
+        <p class="aff-item-desc">下処理からトップコートまで必要な道具が全て揃い、サロン約1回分の費用ですぐに元が取れるセットです。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%B8%E3%82%A7%E3%83%AB%E3%83%8D%E3%82%A4%E3%83%AB%20%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BF%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88%20%E5%88%9D%E5%BF%83%E8%80%85%20UV-LED&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">ピールオフベースジェル（剥がせるベース）</div>
+        <p class="aff-item-desc">面倒なアセトンオフや爪削りが不要になり、週末ネイルやオフの時間短縮に劇的な効果をもたらします。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%94%E3%83%BC%E3%83%AB%E3%82%AA%E3%83%95%E3%83%99%E3%83%BC%E3%82%B9%E3%82%B8%E3%82%A7%E3%83%AB%20%E5%89%A5%E3%81%8C%E3%81%9B%E3%82%8B%E3%83%99%E3%83%BC%E3%82%B9&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>セルフジェルネイルキットは本当にサロンよりお得？元取れの目安</h2><p>ネイルサロンに通うと、1回あたり6,000円〜8,000円程度、年間では7万円〜10万円ほどの固定費になります。一方で、LEDライトやベース・トップ・カラージェルが一式揃った「セルフネイル スターターキット」は、5,000円〜10,000円前後で購入可能です。</p><p>結論として、<strong>たった2回〜3回セルフで施術するだけ</strong>でキット代の元が取れます。4回目以降は、1回あたり数百円の消耗品代（ジェルやリムーバー）しかかからないため、年間で約5万円〜7万円以上もの大きな節約につながります。</p><h3>セルフネイル移行で損をしないためのポイント</h3><ul><li><strong>使いやすいキットを選ぶ：</strong>硬化ムラが起きにくい波長対応のハイパワーLED/UVライトと、拭き取り不要なノンワイプトップジェルが入ったキットを選ぶと失敗を防げます。</li><li><strong>オフの手間を減らす工夫：</strong>セルフネイルで最も挫折しやすいのが「アセトンでのオフ（削りや長時間の放置）」です。週末だけ楽しみたい方や爪への負担を減らしたい方は、シールのように剥がせる「ピールオフベース」の併用がおすすめです。</li><li><strong>サロンとのハイブリッド利用：</strong>普段のワンカラーやシンプルなフレンチはセルフで行い、イベント前の凝ったアートや長さ出しだけサロンに任せるという使い分けでも、年間のネイル代を半額以下に抑えられます。</li></ul>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/pet-grooming-clippers-salon-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>犬のセルフカット・トリミング機材vsサロン代の損益分岐点シミュレーター</h3>
+        <p>毎月のトリミングサロン代に悩んでいませんか？高性能バリカンや集じんグルーミング掃除機を導入した場合、何回セルフカットすれば機材代の元が取れるのか、年間いくら節約できるかを瞬時に計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/electric-toothbrush-dental-cost-breakeven.html">
+        <span class="category-badge">ヘルスケア・家電</span>
+        <h3>電動歯ブラシ投資対効果シミュレーター【手磨き・歯科予防コスト比較で生涯いくら得？】</h3>
+        <p>電動歯ブラシの本体代・替えブラシ代と、手磨きとのコスト差を徹底比較！歯垢除去率アップによる将来の歯科治療費・定期検診の節約効果を含めた生涯トータルコストと損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/tent-sauna-facility-cost-breakeven.html">
+        <span class="category-badge">暮らし・アウトドア</span>
+        <h3>自宅・テントサウナ損益分岐点計算機【サウナ施設利用とどっちがお得？何回で元が取れる？】</h3>
+        <p>テントサウナや家庭用サウナの購入費用は施設通いと比べて何回・何ヶ月で元が取れるのか即座に試算。薪代や電気代、同伴人数に応じた損益分岐点を瞬時に可視化します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/garment-steamer-dry-cleaning-breakeven.html">
+        <span class="category-badge">家電・暮らし</span>
+        <h3>衣類スチーマー導入シミュレーター【クリーニング代比較で何着・何ヶ月で元が取れる？】</h3>
+        <p>衣類スチーマーを買うとクリーニング代は何ヶ月・何着で元が取れる？本体価格やクリーニング頻度から損益分岐点と年間節約額を即座に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/space-heater-electricity-cost-compare.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>冬の暖房器具電気代比較シミュレーター｜エアコン・オイルヒーター・こたつ維持費計算機</h3>
+        <p>エアコン・オイルヒーター・セラミックファンヒーター・こたつの電気代を1日あたりの使用時間から一括比較！冬の暖房費を月数千円単位で節約するための維持費逆算ツールです。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/electric-bike-commute-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>電動アシスト自転車通勤元取れシミュレーター｜定期代・ガソリン代比較計算機</h3>
+        <p>電車定期代やマイカー通勤のガソリン代と比べ、電動アシスト自転車の購入代金が何ヶ月で元を取れるか即座に逆算！月々の節約額や3年間の浮くお金をリアルタイムに計算します。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateBreakeven() {
+  const salonCost = Math.max(0, parseFloat(document.getElementById('salonCost').value) || 0);
+  const freqIntervalMonths = parseFloat(document.getElementById('frequencyMonths').value) || 1;
+  const kitCost = Math.max(0, parseFloat(document.getElementById('kitCost').value) || 0);
+  const perSessionCost = Math.max(0, parseFloat(document.getElementById('perSessionCost').value) || 0);
+
+  const diffPerSession = salonCost - perSessionCost;
+  const annualTimes = 12 / freqIntervalMonths;
+
+  const resultBox = document.getElementById('calcResult');
+  if (!resultBox) return;
+
+  if (diffPerSession <= 0) {
+    resultBox.innerHTML = `
+      <div class="result-headline">セルフ消耗品費がサロン代を上回っているため、<strong>元を取ることはできません</strong></div>
+    `;
+    return;
+  }
+
+  const breakevenTimes = Math.ceil(kitCost / diffPerSession);
+  const breakevenMonths = (breakevenTimes * freqIntervalMonths).toFixed(1);
+
+  const annualSalonCost = Math.round(salonCost * annualTimes);
+  const annualSelfCost = Math.round(kitCost + (perSessionCost * annualTimes));
+  const firstYearSavings = annualSalonCost - annualSelfCost;
+  const ongoingYearSavings = Math.round(diffPerSession * annualTimes);
+
+  resultBox.innerHTML = `
+    <div class="result-headline">結論：わずか<strong>${breakevenTimes}回（約${breakevenMonths}ヶ月）</strong>で元が取れ、初年度で<strong>約${firstYearSavings.toLocaleString()}円</strong>節約できます！</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>元取れ回数</span>
+        <strong>${breakevenTimes} 回</strong>
+        <small>約${breakevenMonths}ヶ月で初期投資回収</small>
+      </div>
+      <div class="metric-card">
+        <span>1年目の純節約額</span>
+        <strong>+${firstYearSavings.toLocaleString()} 円</strong>
+        <small>キット代${kitCost.toLocaleString()}円を差引後</small>
+      </div>
+      <div class="metric-card">
+        <span>2年目以降（年間）</span>
+        <strong>+${ongoingYearSavings.toLocaleString()} 円/年</strong>
+        <small>消耗品代のみで継続</small>
+      </div>
+    </div>
+  `;
+}
+document.addEventListener('DOMContentLoaded', calculateBreakeven);
+  </script>
+</body>
+</html>

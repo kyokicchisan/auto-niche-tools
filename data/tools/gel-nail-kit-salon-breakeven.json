@@ -1,0 +1,28 @@
+{
+  "slug": "gel-nail-kit-salon-breakeven",
+  "title": "セルフジェルネイルキットvsネイルサロン代の元取れ・節約額計算機",
+  "category": "暮らし・節約",
+  "summary": "ネイルサロンからセルフジェルネイルキットに乗り換えると何回・何ヶ月で元が取れる？サロン施術代とキット購入費用・消耗品代から、損益分岐点と年間節約額を瞬時にシミュレーションします。",
+  "targetKeywords": [
+    "セルフネイル ネイルサロン コスパ 比較",
+    "ジェルネイルキット 元が取れる 何回",
+    "ネイルサロン代 節約 計算"
+  ],
+  "affiliateSearchQuery": "ジェルネイル スターターキット UV LEDライト",
+  "affiliateRecommendations": [
+    {
+      "name": "初心者向けジェルネイル スターターキット（LEDライト・基本色付き）",
+      "description": "下処理からトップコートまで必要な道具が全て揃い、サロン約1回分の費用ですぐに元が取れるセットです。",
+      "searchQuery": "ジェルネイル スターターキット 初心者 UV-LED"
+    },
+    {
+      "name": "ピールオフベースジェル（剥がせるベース）",
+      "description": "面倒なアセトンオフや爪削りが不要になり、週末ネイルやオフの時間短縮に劇的な効果をもたらします。",
+      "searchQuery": "ピールオフベースジェル 剥がせるベース"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"salonCost\">サロン1回あたりの施術代（円）</label>\n    <input type=\"number\" id=\"salonCost\" value=\"6500\" min=\"1000\" step=\"500\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"frequencyMonths\">サロン・ネイルの頻度</label>\n    <select id=\"frequencyMonths\" onchange=\"calculateBreakeven()\">\n      <option value=\"0.75\">3週間に1回（年17回）</option>\n      <option value=\"1\" selected>月1回（年12回）</option>\n      <option value=\"1.5\">1.5ヶ月に1回（年8回）</option>\n      <option value=\"2\">2ヶ月に1回（年6回）</option>\n    </select>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"kitCost\">スターターキット初期費用（円）</label>\n    <input type=\"number\" id=\"kitCost\" value=\"7500\" min=\"0\" step=\"500\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"perSessionCost\">セルフ1回あたりの消耗品費（円）</label>\n    <input type=\"number\" id=\"perSessionCost\" value=\"500\" min=\"0\" step=\"100\" oninput=\"calculateBreakeven()\">\n  </div>\n</div>\n<div id=\"calcResult\" class=\"result-box\"></div>",
+  "calculatorJs": "function calculateBreakeven() {\n  const salonCost = Math.max(0, parseFloat(document.getElementById('salonCost').value) || 0);\n  const freqIntervalMonths = parseFloat(document.getElementById('frequencyMonths').value) || 1;\n  const kitCost = Math.max(0, parseFloat(document.getElementById('kitCost').value) || 0);\n  const perSessionCost = Math.max(0, parseFloat(document.getElementById('perSessionCost').value) || 0);\n\n  const diffPerSession = salonCost - perSessionCost;\n  const annualTimes = 12 / freqIntervalMonths;\n\n  const resultBox = document.getElementById('calcResult');\n  if (!resultBox) return;\n\n  if (diffPerSession <= 0) {\n    resultBox.innerHTML = `\n      <div class=\"result-headline\">セルフ消耗品費がサロン代を上回っているため、<strong>元を取ることはできません</strong></div>\n    `;\n    return;\n  }\n\n  const breakevenTimes = Math.ceil(kitCost / diffPerSession);\n  const breakevenMonths = (breakevenTimes * freqIntervalMonths).toFixed(1);\n\n  const annualSalonCost = Math.round(salonCost * annualTimes);\n  const annualSelfCost = Math.round(kitCost + (perSessionCost * annualTimes));\n  const firstYearSavings = annualSalonCost - annualSelfCost;\n  const ongoingYearSavings = Math.round(diffPerSession * annualTimes);\n\n  resultBox.innerHTML = `\n    <div class=\"result-headline\">結論：わずか<strong>${breakevenTimes}回（約${breakevenMonths}ヶ月）</strong>で元が取れ、初年度で<strong>約${firstYearSavings.toLocaleString()}円</strong>節約できます！</div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>元取れ回数</span>\n        <strong>${breakevenTimes} 回</strong>\n        <small>約${breakevenMonths}ヶ月で初期投資回収</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>1年目の純節約額</span>\n        <strong>+${firstYearSavings.toLocaleString()} 円</strong>\n        <small>キット代${kitCost.toLocaleString()}円を差引後</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>2年目以降（年間）</span>\n        <strong>+${ongoingYearSavings.toLocaleString()} 円/年</strong>\n        <small>消耗品代のみで継続</small>\n      </div>\n    </div>\n  `;\n}\ndocument.addEventListener('DOMContentLoaded', calculateBreakeven);",
+  "articleHtml": "<h2>セルフジェルネイルキットは本当にサロンよりお得？元取れの目安</h2><p>ネイルサロンに通うと、1回あたり6,000円〜8,000円程度、年間では7万円〜10万円ほどの固定費になります。一方で、LEDライトやベース・トップ・カラージェルが一式揃った「セルフネイル スターターキット」は、5,000円〜10,000円前後で購入可能です。</p><p>結論として、<strong>たった2回〜3回セルフで施術するだけ</strong>でキット代の元が取れます。4回目以降は、1回あたり数百円の消耗品代（ジェルやリムーバー）しかかからないため、年間で約5万円〜7万円以上もの大きな節約につながります。</p><h3>セルフネイル移行で損をしないためのポイント</h3><ul><li><strong>使いやすいキットを選ぶ：</strong>硬化ムラが起きにくい波長対応のハイパワーLED/UVライトと、拭き取り不要なノンワイプトップジェルが入ったキットを選ぶと失敗を防げます。</li><li><strong>オフの手間を減らす工夫：</strong>セルフネイルで最も挫折しやすいのが「アセトンでのオフ（削りや長時間の放置）」です。週末だけ楽しみたい方や爪への負担を減らしたい方は、シールのように剥がせる「ピールオフベース」の併用がおすすめです。</li><li><strong>サロンとのハイブリッド利用：</strong>普段のワンカラーやシンプルなフレンチはセルフで行い、イベント前の凝ったアートや長さ出しだけサロンに任せるという使い分けでも、年間のネイル代を半額以下に抑えられます。</li></ul>",
+  "createdAt": "2026-12-13"
+}
