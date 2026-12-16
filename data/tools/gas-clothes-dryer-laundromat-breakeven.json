@@ -1,0 +1,28 @@
+{
+  "slug": "gas-clothes-dryer-laundromat-breakeven",
+  "title": "ガス衣類乾燥機（乾太くん等）導入vsコインランドリー利用の損益分岐点計算機",
+  "category": "家電・エネルギー",
+  "summary": "乾太くんなどのガス衣類乾燥機導入とコインランドリー通い、どちらがお得？初期費用やランニングコストから損益分岐点（何年で元が取れるか）を即座にシミュレーションします。",
+  "targetKeywords": [
+    "乾太くん 元が取れる 何年",
+    "ガス衣類乾燥機 コインランドリー 比較",
+    "乾太くん 初期費用 ガス代 シミュレーション"
+  ],
+  "affiliateSearchQuery": "ガス衣類乾燥機 専用台 乾太くん 部品",
+  "affiliateRecommendations": [
+    {
+      "name": "リンナイ 乾太くん専用置台（高・低タイプ）",
+      "description": "洗濯機の上に省スペースで安定設置するために必須の専用スタンド。設置場所に合わせて高さ調整が可能です。",
+      "searchQuery": "乾太くん 専用置台 高"
+    },
+    {
+      "name": "乾太くん 排湿管セット（排湿トップ・延長パイプ）",
+      "description": "湿気を屋外へ逃すための必須配管部材。DIYや追加部材の事前確認に役立ちます。",
+      "searchQuery": "乾太くん 排湿管セット"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"initialCost\">導入初期費用（本体・専用台・工事費込み / 円）</label>\n    <input type=\"number\" id=\"initialCost\" value=\"230000\" step=\"5000\" min=\"50000\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"weeklyRuns\">週あたりの乾燥機利用回数（回/週）</label>\n    <input type=\"number\" id=\"weeklyRuns\" value=\"5\" step=\"1\" min=\"1\" max=\"28\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"gasCostPerRun\">ガス乾燥機 1回あたりのコスト（ガス＋電気代 / 円）</label>\n    <select id=\"gasCostPerRun\" onchange=\"calcBreakeven()\">\n      <option value=\"65\">都市ガス目安（約65円/回）</option>\n      <option value=\"110\">プロパン(LP)ガス目安（約110円/回）</option>\n      <option value=\"85\" selected>全国平均（約85円/回）</option>\n    </select>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"laundromatCostPerRun\">コインランドリー 1回あたりの乾燥料金（円）</label>\n    <input type=\"number\" id=\"laundromatCostPerRun\" value=\"400\" step=\"100\" min=\"100\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"travelCostPerRun\">コインランドリー往復の交通費・ガソリン代（円/回）</label>\n    <input type=\"number\" id=\"travelCostPerRun\" value=\"50\" step=\"10\" min=\"0\" oninput=\"calcBreakeven()\">\n  </div>\n</div>\n<div id=\"calcResult\" class=\"result-box\"></div>",
+  "calculatorJs": "function calcBreakeven() {\n  const initialCost = parseFloat(document.getElementById('initialCost').value) || 0;\n  const weeklyRuns = parseFloat(document.getElementById('weeklyRuns').value) || 0;\n  const gasCost = parseFloat(document.getElementById('gasCostPerRun').value) || 0;\n  const laundromatCost = parseFloat(document.getElementById('laundromatCostPerRun').value) || 0;\n  const travelCost = parseFloat(document.getElementById('travelCostPerRun').value) || 0;\n\n  const annualRuns = weeklyRuns * 52;\n  const dryerAnnualCost = annualRuns * gasCost;\n  const laundromatSingleTotal = laundromatCost + travelCost;\n  const laundromatAnnualCost = annualRuns * laundromatSingleTotal;\n\n  const annualSavings = laundromatAnnualCost - dryerAnnualCost;\n  const resultBox = document.getElementById('calcResult');\n\n  if (annualSavings <= 0) {\n    resultBox.innerHTML = `\n      <div class=\"result-headline\">結論：<strong>元が取れません（現状のコインランドリー利用の方が低コスト）</strong></div>\n      <p style=\"margin-top:8px;font-size:0.9rem;color:#666;\">1回あたりのガス乾燥コストがコインランドリー利用費を上回っているか、利用頻度が極端に少ない試算になっています。</p>\n    `;\n    return;\n  }\n\n  const years = initialCost / annualSavings;\n  const wholeYears = Math.floor(years);\n  const months = Math.round((years - wholeYears) * 12);\n  const timeText = wholeYears > 0 ? (months > 0 ? `${wholeYears}年${months}ヶ月` : `${wholeYears}年`) : `${months}ヶ月`;\n\n  resultBox.innerHTML = `\n    <div class=\"result-headline\">結論：<strong>約${timeText}</strong> で初期費用の元が取れます</div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>年間節約額</span>\n        <strong>${Math.round(annualSavings).toLocaleString()}円</strong>\n        <small>コインランドリー比</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>ガス乾燥機 年間維持費</span>\n        <strong>${Math.round(dryerAnnualCost).toLocaleString()}円</strong>\n        <small>年${annualRuns}回稼働</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>コインランドリー 年間総額</span>\n        <strong>${Math.round(laundromatAnnualCost).toLocaleString()}円</strong>\n        <small>交通費込み</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>5年間の差額メリット</span>\n        <strong>${Math.max(0, Math.round(annualSavings * 5 - initialCost)).toLocaleString()}円</strong>\n        <small>初期費用償却後の純利益</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calcBreakeven);",
+  "articleHtml": "<h2>ガス衣類乾燥機（乾太くん）導入は本当に元が取れる？</h2><p>雨の日や梅雨時、花粉の季節に大活躍するガス衣類乾燥機「乾太くん」。電気式ヒートポンプ乾燥機と比べても圧倒的なスピード（約5kgを約52分）とふわふわな仕上がりで大人気ですが、導入には本体価格に加えて専用台やガス配管・壁穴開けなどの設置工事費がかかり、初期費用が20万〜25万円前後発生します。</p><p>一方、週に数回コインランドリーに通っている家庭では、「毎回400円〜600円払うなら、いっそ家に乾太くんを導入した方が得なのでは？」と悩むケースが増えています。</p><h3>損益分岐点は「週の乾燥頻度」と「ガス種別」で決まる</h3><p>乾太くんの1回あたりのランニングコストは、都市ガスの場合は約60〜70円、プロパンガス（LPガス）の場合は約100〜120円程度です。電気代を合わせても1回100円前後で済むのに対し、コインランドリーは1回300円〜500円、さらに往復のガソリン代や移動時間を要します。</p><p>例えば週5回コインランドリーで乾燥機を使う家庭（1回450円換算）の場合、年間で約11.7万円をランドリーに支払っています。自宅に都市ガス乾太くんを導入すれば年間ランニングコストは約1.8万円となり、<strong>年間約9.9万円の節約</strong>になります。初期費用に23万円かかったとしても、<strong>約2年3ヶ月〜2年半で元が取れる</strong>計算です。</p><h3>金銭的メリットだけではない「見えないコスト」の削減</h3><p>コインランドリーとの比較で忘れがちなのが「移動と待ち時間」です。1回のランドリー利用に移動・乾燥待ちで往復40分を費やすとすれば、週5回で年間約170時間もの時間を奪われています。乾太くんを導入することで得られる「天候を気にせずいつでも放り込める快適さ」と「家事時短効果」は、損益分岐点以上の大きな投資対効果と言えます。</p>",
+  "createdAt": "2026-12-16"
+}

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ガス衣類乾燥機（乾太くん等）導入vsコインランドリー利用の損益分岐点計算機 | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="乾太くんなどのガス衣類乾燥機導入とコインランドリー通い、どちらがお得？初期費用やランニングコストから損益分岐点（何年で元が取れるか）を即座にシミュレーションします。">
+  <meta name="keywords" content="乾太くん 元が取れる 何年, ガス衣類乾燥機 コインランドリー 比較, 乾太くん 初期費用 ガス代 シミュレーション">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">家電・エネルギー</span>
+      <h1>ガス衣類乾燥機（乾太くん等）導入vsコインランドリー利用の損益分岐点計算機</h1>
+      <p class="summary">乾太くんなどのガス衣類乾燥機導入とコインランドリー通い、どちらがお得？初期費用やランニングコストから損益分岐点（何年で元が取れるか）を即座にシミュレーションします。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="initialCost">導入初期費用（本体・専用台・工事費込み / 円）</label>
+    <input type="number" id="initialCost" value="230000" step="5000" min="50000" oninput="calcBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="weeklyRuns">週あたりの乾燥機利用回数（回/週）</label>
+    <input type="number" id="weeklyRuns" value="5" step="1" min="1" max="28" oninput="calcBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="gasCostPerRun">ガス乾燥機 1回あたりのコスト（ガス＋電気代 / 円）</label>
+    <select id="gasCostPerRun" onchange="calcBreakeven()">
+      <option value="65">都市ガス目安（約65円/回）</option>
+      <option value="110">プロパン(LP)ガス目安（約110円/回）</option>
+      <option value="85" selected>全国平均（約85円/回）</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="laundromatCostPerRun">コインランドリー 1回あたりの乾燥料金（円）</label>
+    <input type="number" id="laundromatCostPerRun" value="400" step="100" min="100" oninput="calcBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="travelCostPerRun">コインランドリー往復の交通費・ガソリン代（円/回）</label>
+    <input type="number" id="travelCostPerRun" value="50" step="10" min="0" oninput="calcBreakeven()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">リンナイ 乾太くん専用置台（高・低タイプ）</div>
+        <p class="aff-item-desc">洗濯機の上に省スペースで安定設置するために必須の専用スタンド。設置場所に合わせて高さ調整が可能です。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E4%B9%BE%E5%A4%AA%E3%81%8F%E3%82%93%20%E5%B0%82%E7%94%A8%E7%BD%AE%E5%8F%B0%20%E9%AB%98&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">乾太くん 排湿管セット（排湿トップ・延長パイプ）</div>
+        <p class="aff-item-desc">湿気を屋外へ逃すための必須配管部材。DIYや追加部材の事前確認に役立ちます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E4%B9%BE%E5%A4%AA%E3%81%8F%E3%82%93%20%E6%8E%92%E6%B9%BF%E7%AE%A1%E3%82%BB%E3%83%83%E3%83%88&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>ガス衣類乾燥機（乾太くん）導入は本当に元が取れる？</h2><p>雨の日や梅雨時、花粉の季節に大活躍するガス衣類乾燥機「乾太くん」。電気式ヒートポンプ乾燥機と比べても圧倒的なスピード（約5kgを約52分）とふわふわな仕上がりで大人気ですが、導入には本体価格に加えて専用台やガス配管・壁穴開けなどの設置工事費がかかり、初期費用が20万〜25万円前後発生します。</p><p>一方、週に数回コインランドリーに通っている家庭では、「毎回400円〜600円払うなら、いっそ家に乾太くんを導入した方が得なのでは？」と悩むケースが増えています。</p><h3>損益分岐点は「週の乾燥頻度」と「ガス種別」で決まる</h3><p>乾太くんの1回あたりのランニングコストは、都市ガスの場合は約60〜70円、プロパンガス（LPガス）の場合は約100〜120円程度です。電気代を合わせても1回100円前後で済むのに対し、コインランドリーは1回300円〜500円、さらに往復のガソリン代や移動時間を要します。</p><p>例えば週5回コインランドリーで乾燥機を使う家庭（1回450円換算）の場合、年間で約11.7万円をランドリーに支払っています。自宅に都市ガス乾太くんを導入すれば年間ランニングコストは約1.8万円となり、<strong>年間約9.9万円の節約</strong>になります。初期費用に23万円かかったとしても、<strong>約2年3ヶ月〜2年半で元が取れる</strong>計算です。</p><h3>金銭的メリットだけではない「見えないコスト」の削減</h3><p>コインランドリーとの比較で忘れがちなのが「移動と待ち時間」です。1回のランドリー利用に移動・乾燥待ちで往復40分を費やすとすれば、週5回で年間約170時間もの時間を奪われています。乾太くんを導入することで得られる「天候を気にせずいつでも放り込める快適さ」と「家事時短効果」は、損益分岐点以上の大きな投資対効果と言えます。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/gel-nail-kit-salon-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>セルフジェルネイルキットvsネイルサロン代の元取れ・節約額計算機</h3>
+        <p>ネイルサロンからセルフジェルネイルキットに乗り換えると何回・何ヶ月で元が取れる？サロン施術代とキット購入費用・消耗品代から、損益分岐点と年間節約額を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/pet-grooming-clippers-salon-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>犬のセルフカット・トリミング機材vsサロン代の損益分岐点シミュレーター</h3>
+        <p>毎月のトリミングサロン代に悩んでいませんか？高性能バリカンや集じんグルーミング掃除機を導入した場合、何回セルフカットすれば機材代の元が取れるのか、年間いくら節約できるかを瞬時に計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/electric-toothbrush-dental-cost-breakeven.html">
+        <span class="category-badge">ヘルスケア・家電</span>
+        <h3>電動歯ブラシ投資対効果シミュレーター【手磨き・歯科予防コスト比較で生涯いくら得？】</h3>
+        <p>電動歯ブラシの本体代・替えブラシ代と、手磨きとのコスト差を徹底比較！歯垢除去率アップによる将来の歯科治療費・定期検診の節約効果を含めた生涯トータルコストと損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/tent-sauna-facility-cost-breakeven.html">
+        <span class="category-badge">暮らし・アウトドア</span>
+        <h3>自宅・テントサウナ損益分岐点計算機【サウナ施設利用とどっちがお得？何回で元が取れる？】</h3>
+        <p>テントサウナや家庭用サウナの購入費用は施設通いと比べて何回・何ヶ月で元が取れるのか即座に試算。薪代や電気代、同伴人数に応じた損益分岐点を瞬時に可視化します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/garment-steamer-dry-cleaning-breakeven.html">
+        <span class="category-badge">家電・暮らし</span>
+        <h3>衣類スチーマー導入シミュレーター【クリーニング代比較で何着・何ヶ月で元が取れる？】</h3>
+        <p>衣類スチーマーを買うとクリーニング代は何ヶ月・何着で元が取れる？本体価格やクリーニング頻度から損益分岐点と年間節約額を即座に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/space-heater-electricity-cost-compare.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>冬の暖房器具電気代比較シミュレーター｜エアコン・オイルヒーター・こたつ維持費計算機</h3>
+        <p>エアコン・オイルヒーター・セラミックファンヒーター・こたつの電気代を1日あたりの使用時間から一括比較！冬の暖房費を月数千円単位で節約するための維持費逆算ツールです。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calcBreakeven() {
+  const initialCost = parseFloat(document.getElementById('initialCost').value) || 0;
+  const weeklyRuns = parseFloat(document.getElementById('weeklyRuns').value) || 0;
+  const gasCost = parseFloat(document.getElementById('gasCostPerRun').value) || 0;
+  const laundromatCost = parseFloat(document.getElementById('laundromatCostPerRun').value) || 0;
+  const travelCost = parseFloat(document.getElementById('travelCostPerRun').value) || 0;
+
+  const annualRuns = weeklyRuns * 52;
+  const dryerAnnualCost = annualRuns * gasCost;
+  const laundromatSingleTotal = laundromatCost + travelCost;
+  const laundromatAnnualCost = annualRuns * laundromatSingleTotal;
+
+  const annualSavings = laundromatAnnualCost - dryerAnnualCost;
+  const resultBox = document.getElementById('calcResult');
+
+  if (annualSavings <= 0) {
+    resultBox.innerHTML = `
+      <div class="result-headline">結論：<strong>元が取れません（現状のコインランドリー利用の方が低コスト）</strong></div>
+      <p style="margin-top:8px;font-size:0.9rem;color:#666;">1回あたりのガス乾燥コストがコインランドリー利用費を上回っているか、利用頻度が極端に少ない試算になっています。</p>
+    `;
+    return;
+  }
+
+  const years = initialCost / annualSavings;
+  const wholeYears = Math.floor(years);
+  const months = Math.round((years - wholeYears) * 12);
+  const timeText = wholeYears > 0 ? (months > 0 ? `${wholeYears}年${months}ヶ月` : `${wholeYears}年`) : `${months}ヶ月`;
+
+  resultBox.innerHTML = `
+    <div class="result-headline">結論：<strong>約${timeText}</strong> で初期費用の元が取れます</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>年間節約額</span>
+        <strong>${Math.round(annualSavings).toLocaleString()}円</strong>
+        <small>コインランドリー比</small>
+      </div>
+      <div class="metric-card">
+        <span>ガス乾燥機 年間維持費</span>
+        <strong>${Math.round(dryerAnnualCost).toLocaleString()}円</strong>
+        <small>年${annualRuns}回稼働</small>
+      </div>
+      <div class="metric-card">
+        <span>コインランドリー 年間総額</span>
+        <strong>${Math.round(laundromatAnnualCost).toLocaleString()}円</strong>
+        <small>交通費込み</small>
+      </div>
+      <div class="metric-card">
+        <span>5年間の差額メリット</span>
+        <strong>${Math.max(0, Math.round(annualSavings * 5 - initialCost)).toLocaleString()}円</strong>
+        <small>初期費用償却後の純利益</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calcBreakeven);
+  </script>
+</body>
+</html>
