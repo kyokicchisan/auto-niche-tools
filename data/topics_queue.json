@@ -369,5 +369,41 @@
     ],
     "affiliateSearchQuery": "ガス衣類乾燥機 専用台 乾太くん 部品",
     "status": "done"
+  },
+  {
+    "slug": "second-freezer-grocery-savings-breakeven",
+    "title": "セカンド冷凍庫導入シミュレーター【電気代込みで何ヶ月で元が取れる？】",
+    "category": "家電・エネルギー",
+    "targetKeywords": [
+      "セカンド冷凍庫 元が取れる",
+      "小型冷凍庫 電気代 まとめ買い 節約",
+      "セカンド冷凍庫 損益分岐点"
+    ],
+    "affiliateSearchQuery": "小型 冷凍庫 前開き 省エネ",
+    "status": "done"
+  },
+  {
+    "slug": "car-share-vs-ownership-breakeven",
+    "title": "マイカー購入vsカーシェア損益分岐点シミュレーター【年間維持費徹底比較】",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "カーシェア マイカー 損益分岐点",
+      "車 所有 カーシェア 比較 計算",
+      "車 維持費 カーシェア どっちが得"
+    ],
+    "affiliateSearchQuery": "ドライブレコーダー 車載スマホホルダー",
+    "status": "pending"
+  },
+  {
+    "slug": "self-haircut-barber-breakeven",
+    "title": "セルフカット・バリカン元取れ計算機【散髪代vsセルフカット道具代】",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "セルフカット 節約 元取れ",
+      "バリカン 散髪代 比較",
+      "バリカン 節約 シミュレーション"
+    ],
+    "affiliateSearchQuery": "バリカン 防水 家庭用 ヘアカッター",
+    "status": "pending"
   }
 ]

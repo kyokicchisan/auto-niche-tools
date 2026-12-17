@@ -1,0 +1,28 @@
+{
+  "slug": "second-freezer-grocery-savings-breakeven",
+  "title": "セカンド冷凍庫導入シミュレーター【電気代込みで何ヶ月で元が取れる？】",
+  "category": "家電・エネルギー",
+  "summary": "セカンド冷凍庫の本体代と電気代はまとめ買いで元が取れる？本体価格・月々の節約見込み額を入力するだけで、回収にかかる月数と損益分岐点を瞬時にシミュレーションします。",
+  "targetKeywords": [
+    "セカンド冷凍庫 元が取れる",
+    "小型冷凍庫 電気代 まとめ買い 節約",
+    "セカンド冷凍庫 損益分岐点"
+  ],
+  "affiliateSearchQuery": "小型 冷凍庫 前開き 省エネ",
+  "affiliateRecommendations": [
+    {
+      "name": "省エネ基準達成 前開き式小型冷凍庫（60L〜85L）",
+      "description": "中身が見やすく冷気が逃げにくい前開き式引き出しタイプ。電気代を抑えつつまとめ買い食材をたっぷりストックできます。",
+      "searchQuery": "小型 冷凍庫 前開き 省エネ 60L"
+    },
+    {
+      "name": "家庭用 真空パック機＆専用ロール",
+      "description": "お肉や魚の冷凍焼け・霜付きを強力に防ぎ、長期保存とまとめ買いの廃棄ロスゼロを両立します。",
+      "searchQuery": "家庭用 真空パック機 脱気シーラー"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"freezerPrice\">冷凍庫の本体購入価格（円）</label>\n    <input type=\"number\" id=\"freezerPrice\" value=\"29800\" step=\"500\" min=\"0\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"annualKwh\">年間消費電力量（kWh/年 目安: 140〜200）</label>\n    <input type=\"number\" id=\"annualKwh\" value=\"170\" step=\"5\" min=\"50\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"electricityRate\">電気代単価（円/kWh）</label>\n    <input type=\"number\" id=\"electricityRate\" value=\"31\" step=\"0.5\" min=\"10\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"grocerySaving\">特売肉・冷凍食品まとめ買いによる月間節約額（円）</label>\n    <input type=\"number\" id=\"grocerySaving\" value=\"2500\" step=\"100\" min=\"0\" oninput=\"calcBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"foodLossSaving\">食材廃棄ロス削減＆ふるさと納税等の月換算節約額（円）</label>\n    <input type=\"number\" id=\"foodLossSaving\" value=\"1000\" step=\"100\" min=\"0\" oninput=\"calcBreakeven()\">\n  </div>\n  <div id=\"calcResult\" class=\"result-box\"></div>\n</div>",
+  "calculatorJs": "function calcBreakeven() {\n  const price = parseFloat(document.getElementById('freezerPrice').value) || 0;\n  const annualKwh = parseFloat(document.getElementById('annualKwh').value) || 0;\n  const rate = parseFloat(document.getElementById('electricityRate').value) || 31;\n  const grocerySaving = parseFloat(document.getElementById('grocerySaving').value) || 0;\n  const foodLossSaving = parseFloat(document.getElementById('foodLossSaving').value) || 0;\n\n  const monthlyElecCost = Math.round((annualKwh * rate) / 12);\n  const totalMonthlyGrossSavings = grocerySaving + foodLossSaving;\n  const netMonthlySavings = totalMonthlyGrossSavings - monthlyElecCost;\n\n  const resultDiv = document.getElementById('calcResult');\n\n  if (netMonthlySavings <= 0) {\n    resultDiv.innerHTML = '<div class=\"result-headline\">結論：<strong>電気代が節約額を上回っています（回収不可）</strong></div>' +\n      '<div class=\"metrics-row\">' +\n      '<div class=\"metric-card\"><span>月間電気代</span><strong>' + monthlyElecCost.toLocaleString() + ' 円</strong><small>年間約 ' + Math.round(annualKwh * rate).toLocaleString() + ' 円</small></div>' +\n      '<div class=\"metric-card\"><span>合計節約額</span><strong>' + totalMonthlyGrossSavings.toLocaleString() + ' 円/月</strong><small>食費＋ロス削減</small></div>' +\n      '<div class=\"metric-card\"><span>実質収支</span><strong>-' + Math.abs(netMonthlySavings).toLocaleString() + ' 円/月</strong><small>赤字状態</small></div>' +\n      '</div>';\n    return;\n  }\n\n  const breakevenMonths = Math.ceil(price / netMonthlySavings);\n  const years = Math.floor(breakevenMonths / 12);\n  const remainingMonths = breakevenMonths % 12;\n  const timeText = years > 0 ? years + '年' + (remainingMonths > 0 ? remainingMonths + 'ヶ月' : '') : breakevenMonths + 'ヶ月';\n  const annualNetProfit = Math.round(netMonthlySavings * 12);\n\n  resultDiv.innerHTML = '<div class=\"result-headline\">結論：約<strong>' + timeText + '（' + breakevenMonths + 'ヶ月）</strong>で元が取れます！</div>' +\n    '<div class=\"metrics-row\">' +\n    '<div class=\"metric-card\"><span>実質月間節約額</span><strong>+' + netMonthlySavings.toLocaleString() + ' 円</strong><small>電気代差引後</small></div>' +\n    '<div class=\"metric-card\"><span>月間電気代（目安）</span><strong>約 ' + monthlyElecCost.toLocaleString() + ' 円</strong><small>単価 ' + rate + ' 円/kWh</small></div>' +\n    '<div class=\"metric-card\"><span>元を取った後の年益</span><strong>約 ' + annualNetProfit.toLocaleString() + ' 円/年</strong><small>5年後には大幅プラス</small></div>' +\n    '</div>';\n}\ndocument.addEventListener('DOMContentLoaded', calcBreakeven);",
+  "articleHtml": "<h2>セカンド冷凍庫は本当に「元が取れる」のか？</h2><p>共働き世帯やまとめ買い派を中心に大人気の「セカンド冷凍庫（2台目冷凍庫）」。しかし、「本体代（約2〜4万円）や日々の電気代を考えると、本当に節約になるのか？」と疑問に思う方も少なくありません。</p><p>結論から言うと、<strong>業務スーパーやコストコでの大容量パック購入、ふるさと納税の肉・魚のストック、賞味期限切れによる食材ロスの削減</strong>を上手に組み合わせれば、多くの家庭で1年半〜3年以内に本体代＋電気代を全額回収（損益分岐点をクリア）できます。</p><h3>セカンド冷凍庫の電気代は月いくら？</h3><p>現在市販されている60L〜100L前後の小型前開き冷凍庫は、省エネ性能が大幅に向上しています。年間消費電力量はおよそ140〜190kWh程度が主流です。目安単価31円/kWhで計算すると、<strong>年間の電気代は約4,300〜5,900円、月あたり約360〜490円</strong>です。ワンコイン以下の維持費で稼働できるため、月々1,000円〜2,000円以上の食材費が浮けば確実にプラス収支になります。</p><h3>損益分岐点を早める3つの節約テクニック</h3><ul><li><strong>100g単価の安い大容量肉・魚を小分け冷凍：</strong>通常スーパーで少量パックを買うより、大容量パックを小分け保存するだけで月1,500〜3,000円の差が出ます。</li><li><strong>賞味期限間近の見切り品や特売冷食を逃さない：</strong>メイン冷蔵庫の冷凍室がパンパンだと諦めていた特売品を確実にキープできます。</li><li><strong>ふるさと納税返礼品の受け取り時期を選ばない：</strong>冷凍庫の空き容量を気にせず、お得な大容量の肉・海産物返礼品をまとめて寄付・受取可能です。</li></ul><h3>選ぶなら「前開き式・ファン式」がおすすめ</h3><p>安価な上開き式（チェスト型）は冷気が逃げにくい反面、底の食材が化石化しやすいデメリットがあります。日常的に食材を回転させて元を取るなら、中身が一目でわかり整理しやすい<strong>前開き引き出し式</strong>、かつ霜取り不要な<strong>ファン式</strong>を選ぶのが長期的な満足度を高めるポイントです。</p>",
+  "createdAt": "2026-12-17"
+}
