@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マイカー購入vsカーシェア損益分岐点シミュレーター【年間維持費徹底比較】 | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="車を買うべきかカーシェアで済ませるべきか迷っていませんか？駐車場代・保険・車両代・利用頻度から、どちらがお得になるかの「損益分岐点」をリアルタイムでシミュレーション比較できます。">
+  <meta name="keywords" content="カーシェア マイカー 損益分岐点, 車 所有 カーシェア 比較 計算, 車 維持費 カーシェア どっちが得">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">暮らし・節約</span>
+      <h1>マイカー購入vsカーシェア損益分岐点シミュレーター【年間維持費徹底比較】</h1>
+      <p class="summary">車を買うべきかカーシェアで済ませるべきか迷っていませんか？駐車場代・保険・車両代・利用頻度から、どちらがお得になるかの「損益分岐点」をリアルタイムでシミュレーション比較できます。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="carPrice">マイカー購入費（車両代・万円）</label>
+    <input type="number" id="carPrice" value="250" min="0" step="10" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="ownYears">マイカー想定保有年数（年）</label>
+    <input type="number" id="ownYears" value="7" min="1" max="20" step="1" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="parkingMonthly">月極駐車場代（円/月）</label>
+    <input type="number" id="parkingMonthly" value="15000" min="0" step="1000" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="annualFixedCost">年間維持費（自動車税・保険・車検按分・円）</label>
+    <input type="number" id="annualFixedCost" value="130000" min="0" step="5000" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="monthlyTrips">月あたりの利用回数（回/月）</label>
+    <input type="number" id="monthlyTrips" value="4" min="1" max="31" step="1" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="hoursPerTrip">1回あたりの平均利用時間（時間）</label>
+    <input type="number" id="hoursPerTrip" value="6" min="1" max="48" step="1" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="kmPerTrip">1回あたりの平均走行距離（km）</label>
+    <input type="number" id="kmPerTrip" value="40" min="0" max="500" step="5" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="shareHourlyRate">カーシェア時間料金（円/時間）</label>
+    <input type="number" id="shareHourlyRate" value="880" min="0" step="50" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="shareKmRate">カーシェア距離料金（円/km）</label>
+    <input type="number" id="shareKmRate" value="18" min="0" step="1" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="shareMonthlyFee">カーシェア月額基本料（円/月）</label>
+    <input type="number" id="shareMonthlyFee" value="880" min="0" step="100" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="gasolinePrice">ガソリン単価（マイカー用・円/L）</label>
+    <input type="number" id="gasolinePrice" value="175" min="100" max="300" step="1" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="fuelEfficiency">マイカー燃費（km/L）</label>
+    <input type="number" id="fuelEfficiency" value="15" min="5" max="40" step="1" oninput="calculateBreakeven()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">車載スマホホルダー（マグネット / ワンタッチ自動開閉）</div>
+        <p class="aff-item-desc">カーシェアでもマイカーでも必須。レンタカーのナビより使い慣れたスマホの地図アプリを瞬時に固定でき、運転ストレスを激減させます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E8%BB%8A%E8%BC%89%E3%82%B9%E3%83%9E%E3%83%9B%E3%83%9B%E3%83%AB%E3%83%80%E3%83%BC%20%E3%83%9E%E3%82%B0%E3%83%8D%E3%83%83%E3%83%88%20%E6%80%A5%E9%80%9F%E5%85%85%E9%9B%BB&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">ポータブル電源・シガーソケット急速充電器</div>
+        <p class="aff-item-desc">長距離ドライブや車中泊、家族でのシェア利用時でも複数端末を急速充電可能。非常時・防災用としても車内常備に最適です。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%AB%E3%83%BC%E3%83%81%E3%83%A3%E3%83%BC%E3%82%B8%E3%83%A3%E3%83%BC%20%E6%80%A5%E9%80%9F%E5%85%85%E9%9B%BB%20%E3%82%B7%E3%82%AC%E3%83%BC%E3%82%BD%E3%82%B1%E3%83%83%E3%83%88&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>マイカー所有とカーシェア、どちらが本当にお得？</h2><p>車を持つべきか、それとも必要な時だけカーシェアを利用すべきかという悩みは、ライフスタイルの変化や固定費削減を考える際の大きなテーマです。一般的に「週末しか乗らないならカーシェア、毎日の通勤や送迎で使うならマイカー」と言われますが、実際の損益分岐点は<strong>月極駐車場代</strong>と<strong>年間走行距離</strong>によって大きく変動します。</p><h3>見落としがちなマイカーの「見えない維持費」</h3><p>マイカーを所有すると、ローンや車両本体代金だけでなく、以下の固定費が乗っていなくても発生し続けます。</p><ul><li><strong>駐車場代：</strong>都市部では月1.5万〜3万円、年間で20万〜35万円以上の大きな出費となります。</li><li><strong>税金・車検・保険：</strong>自動車税、重量税、2年に1度の車検費用、任意保険料で年間約10万〜15万円程度。</li><li><strong>車両の減価償却：</strong>購入から年数が経つにつれて車両価値は下落していきます。</li></ul><p>これに対し、カーシェアはガソリン代や保険料、車検代が時間料金・距離料金に含まれている事業者が多く、乗らない月は月額基本料数百円〜千円程度しかかかりません。</p><h3>損益分岐点の目安は「月4回・1回6時間利用」</h3><p>都市部（駐車場代1.5万円程度）で250万円の新車・準新車を7年乗る想定の場合、<strong>「月4回（週1回）、1回あたり6時間程度のお出かけ」</strong>程度であれば、カーシェアの方が年間数十万円単位で安くなるケースがほとんどです。逆に、以下のようなライフスタイルならマイカー所有が有利になります。</p><ul><li>チャイルドシートや荷物を常に載せっぱなしにしたい子育て世帯</li><li>思い立った瞬間に予約なしで車を出したい方</li><li>週2〜3回以上の日常的な買い物・通院・送り迎えがある場合</li><li>地方在住で自宅敷地内に無料駐車場がある場合</li></ul><h3>シミュレーターを活用して賢い選択を</h3><p>維持費の差額が年間20万〜30万円ある場合、その浮いたお金を旅行や資産運用、自己投資に回すことができます。まずはご自身の住居エリアの駐車場相場と想定利用頻度を入力し、どちらが家計に最適か確かめてみましょう。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/second-freezer-grocery-savings-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>セカンド冷凍庫導入シミュレーター【電気代込みで何ヶ月で元が取れる？】</h3>
+        <p>セカンド冷凍庫の本体代と電気代はまとめ買いで元が取れる？本体価格・月々の節約見込み額を入力するだけで、回収にかかる月数と損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/gas-clothes-dryer-laundromat-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ガス衣類乾燥機（乾太くん等）導入vsコインランドリー利用の損益分岐点計算機</h3>
+        <p>乾太くんなどのガス衣類乾燥機導入とコインランドリー通い、どちらがお得？初期費用やランニングコストから損益分岐点（何年で元が取れるか）を即座にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/gel-nail-kit-salon-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>セルフジェルネイルキットvsネイルサロン代の元取れ・節約額計算機</h3>
+        <p>ネイルサロンからセルフジェルネイルキットに乗り換えると何回・何ヶ月で元が取れる？サロン施術代とキット購入費用・消耗品代から、損益分岐点と年間節約額を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/pet-grooming-clippers-salon-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>犬のセルフカット・トリミング機材vsサロン代の損益分岐点シミュレーター</h3>
+        <p>毎月のトリミングサロン代に悩んでいませんか？高性能バリカンや集じんグルーミング掃除機を導入した場合、何回セルフカットすれば機材代の元が取れるのか、年間いくら節約できるかを瞬時に計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/electric-toothbrush-dental-cost-breakeven.html">
+        <span class="category-badge">ヘルスケア・家電</span>
+        <h3>電動歯ブラシ投資対効果シミュレーター【手磨き・歯科予防コスト比較で生涯いくら得？】</h3>
+        <p>電動歯ブラシの本体代・替えブラシ代と、手磨きとのコスト差を徹底比較！歯垢除去率アップによる将来の歯科治療費・定期検診の節約効果を含めた生涯トータルコストと損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/tent-sauna-facility-cost-breakeven.html">
+        <span class="category-badge">暮らし・アウトドア</span>
+        <h3>自宅・テントサウナ損益分岐点計算機【サウナ施設利用とどっちがお得？何回で元が取れる？】</h3>
+        <p>テントサウナや家庭用サウナの購入費用は施設通いと比べて何回・何ヶ月で元が取れるのか即座に試算。薪代や電気代、同伴人数に応じた損益分岐点を瞬時に可視化します。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateBreakeven() {
+  const carPrice = (parseFloat(document.getElementById('carPrice').value) || 0) * 10000;
+  const ownYears = Math.max(1, parseFloat(document.getElementById('ownYears').value) || 1);
+  const parkingMonthly = parseFloat(document.getElementById('parkingMonthly').value) || 0;
+  const annualFixedCost = parseFloat(document.getElementById('annualFixedCost').value) || 0;
+  const monthlyTrips = parseFloat(document.getElementById('monthlyTrips').value) || 0;
+  const hoursPerTrip = parseFloat(document.getElementById('hoursPerTrip').value) || 0;
+  const kmPerTrip = parseFloat(document.getElementById('kmPerTrip').value) || 0;
+  const shareHourlyRate = parseFloat(document.getElementById('shareHourlyRate').value) || 0;
+  const shareKmRate = parseFloat(document.getElementById('shareKmRate').value) || 0;
+  const shareMonthlyFee = parseFloat(document.getElementById('shareMonthlyFee').value) || 0;
+  const gasolinePrice = parseFloat(document.getElementById('gasolinePrice').value) || 175;
+  const fuelEfficiency = Math.max(1, parseFloat(document.getElementById('fuelEfficiency').value) || 15);
+
+  const annualVehicleDepreciation = carPrice / ownYears;
+  const annualParking = parkingMonthly * 12;
+  const annualDistance = monthlyTrips * kmPerTrip * 12;
+  const annualGasCost = (annualDistance / fuelEfficiency) * gasolinePrice;
+  const annualCarTotal = annualVehicleDepreciation + annualParking + annualFixedCost + annualGasCost;
+
+  const shareCostPerTrip = (hoursPerTrip * shareHourlyRate) + (kmPerTrip * shareKmRate);
+  const annualShareUsageCost = monthlyTrips * shareCostPerTrip * 12;
+  const annualShareTotal = (shareMonthlyFee * 12) + annualShareUsageCost;
+
+  const diff = annualCarTotal - annualShareTotal;
+  const isShareCheaper = diff > 0;
+  const absDiff = Math.abs(diff);
+
+  const carFixedAnnual = annualVehicleDepreciation + annualParking + annualFixedCost;
+  const gasPerKm = gasolinePrice / fuelEfficiency;
+  const costDiffPerTrip = shareCostPerTrip - (kmPerTrip * gasPerKm);
+  
+  let breakevenTripsText = '計算不能';
+  if (costDiffPerTrip > 0) {
+    const breakevenAnnualTrips = (carFixedAnnual - (shareMonthlyFee * 12)) / costDiffPerTrip;
+    const breakevenMonthly = breakevenAnnualTrips / 12;
+    breakevenTripsText = breakevenMonthly > 0 ? `月 ${breakevenMonthly.toFixed(1)} 回（同条件利用）` : '常にマイカー有利';
+  } else {
+    breakevenTripsText = '常にカーシェア有利';
+  }
+
+  const resultBox = document.getElementById('calcResult');
+  resultBox.innerHTML = `
+    <div class="result-headline">
+      結論：<strong>${isShareCheaper ? 'カーシェアの方が 年間 ' + Math.round(absDiff).toLocaleString() + ' 円お得！' : 'マイカー購入の方が 年間 ' + Math.round(absDiff).toLocaleString() + ' 円お得！'}</strong>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>マイカー年間費用</span>
+        <strong>約 ${Math.round(annualCarTotal).toLocaleString()} 円</strong>
+        <small>月換算 約 ${Math.round(annualCarTotal / 12).toLocaleString()} 円</small>
+      </div>
+      <div class="metric-card">
+        <span>カーシェア年間費用</span>
+        <strong>約 ${Math.round(annualShareTotal).toLocaleString()} 円</strong>
+        <small>月換算 約 ${Math.round(annualShareTotal / 12).toLocaleString()} 円</small>
+      </div>
+      <div class="metric-card">
+        <span>損益分岐点（利用頻度）</span>
+        <strong>${breakevenTripsText}</strong>
+        <small>現在の条件でコストが逆転する目安</small>
+      </div>
+    </div>
+  `;
+}
+document.addEventListener('DOMContentLoaded', calculateBreakeven);
+  </script>
+</body>
+</html>
