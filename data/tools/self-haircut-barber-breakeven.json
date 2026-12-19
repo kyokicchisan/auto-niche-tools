@@ -1,0 +1,33 @@
+{
+  "slug": "self-haircut-barber-breakeven",
+  "title": "セルフカット・バリカン元取れ計算機【散髪代vsセルフカット道具代】",
+  "category": "暮らし・節約",
+  "summary": "バリカンや散髪ハサミを購入してセルフカットに切り替えた場合、何回のカットで道具代の元が取れるかを瞬時にシミュレーション。1年後・3年後の累積節約金額や、節約できる移動・待ち時間まで一目で分かります。",
+  "targetKeywords": [
+    "セルフカット 節約 元取れ",
+    "バリカン 散髪代 比較",
+    "バリカン 節約 シミュレーション"
+  ],
+  "affiliateSearchQuery": "バリカン 防水 家庭用 ヘアカッター",
+  "affiliateRecommendations": [
+    {
+      "name": "防水・水洗い対応家庭用バリカン",
+      "description": "お風呂場でそのまま使えて毛くずの処理も丸洗いで完了するため、掃除の手間と部屋の汚れを大幅に減らせます。",
+      "searchQuery": "バリカン 防水 ヘアカッター 水洗い"
+    },
+    {
+      "name": "散髪用マント・ケープ（毛くず受け付き）",
+      "description": "切った髪の毛が床に散らばるのを防ぎ、一人でも後片付けを数分で終わらせる必須時短アイテムです。",
+      "searchQuery": "散髪 ケープ マント 後片付け"
+    },
+    {
+      "name": "プロ仕様 セルフカット用ヘアハサミ・すきバサミセット",
+      "description": "切れ味の良いハサミを使うことで毛先の傷みを防ぎ、バリカンと組み合わせることで自然なグラデーションが作れます。",
+      "searchQuery": "散髪 ハサミ すきバサミ セルフカット"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"barberCost\">理美容室・床屋の1回あたりの費用 (円)</label>\n    <input type=\"number\" id=\"barberCost\" value=\"4000\" min=\"500\" step=\"100\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"cutFrequency\">散髪に行く頻度 (ヶ月に1回)</label>\n    <select id=\"cutFrequency\" onchange=\"calculateBreakeven()\">\n      <option value=\"0.5\">半月に1回（月2回）</option>\n      <option value=\"1\" selected>1ヶ月に1回</option>\n      <option value=\"1.5\">1.5ヶ月に1回（年8回）</option>\n      <option value=\"2\">2ヶ月に1回</option>\n      <option value=\"3\">3ヶ月に1回</option>\n    </select>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"gearCost\">道具の初期費用 (バリカン/ハサミ/ケープ等) (円)</label>\n    <input type=\"number\" id=\"gearCost\" value=\"6500\" min=\"0\" step=\"500\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"salonTime\">美容室1回あたりの所要時間 (移動+待ち+施術・分)</label>\n    <input type=\"number\" id=\"salonTime\" value=\"90\" min=\"10\" step=\"10\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"selfTime\">セルフカットの所要時間 (カット+風呂+掃除・分)</label>\n    <input type=\"number\" id=\"selfTime\" value=\"35\" min=\"5\" step=\"5\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div id=\"calcResult\" class=\"result-box\"></div>\n</div>",
+  "calculatorJs": "function calculateBreakeven() {\n  const barberCost = parseFloat(document.getElementById('barberCost').value) || 0;\n  const frequencyMonths = parseFloat(document.getElementById('cutFrequency').value) || 1;\n  const gearCost = parseFloat(document.getElementById('gearCost').value) || 0;\n  const salonTime = parseFloat(document.getElementById('salonTime').value) || 0;\n  const selfTime = parseFloat(document.getElementById('selfTime').value) || 0;\n\n  const annualTimes = 12 / frequencyMonths;\n  const breakevenCuts = barberCost > 0 ? Math.ceil(gearCost / barberCost) : 0;\n  const breakevenMonths = (breakevenCuts * frequencyMonths).toFixed(1);\n\n  const annualBarberCost = annualTimes * barberCost;\n  const netSavingsYear1 = Math.max(0, annualBarberCost - gearCost);\n  const netSavingsYear3 = Math.max(0, (annualBarberCost * 3) - gearCost);\n\n  const timeSavedPerCut = Math.max(0, salonTime - selfTime);\n  const annualTimeSavedHours = ((timeSavedPerCut * annualTimes) / 60).toFixed(1);\n\n  const resultEl = document.getElementById('calcResult');\n  resultEl.innerHTML = `\n    <div class=\"result-headline\">\n      結論：セルフカット <strong>${breakevenCuts}回（約${breakevenMonths}ヶ月）</strong> で道具代の元が取れます！\n    </div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>1年目の純節約額</span>\n        <strong>${netSavingsYear1.toLocaleString()} 円</strong>\n        <small>道具代差し引き後</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>3年間の累計節約額</span>\n        <strong>${netSavingsYear3.toLocaleString()} 円</strong>\n        <small>生涯コストを大幅圧縮</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>年間浮く時間</span>\n        <strong>約 ${annualTimeSavedHours} 時間</strong>\n        <small>移動・待ち時間を削減</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>年間のカット回数</span>\n        <strong>${annualTimes.toFixed(1)} 回</strong>\n        <small>いつでも手入れ可能</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateBreakeven);",
+  "articleHtml": "<h2>セルフカット移行で散髪代はどれくらい浮く？損益分岐点の考え方</h2>\n<p>物価高が続く中、毎月の固定費として見直しやすいのが「散髪代（理美容室代）」です。カット専門店なら1回1,500円〜2,000円、一般的な美容室や理容室なら4,000円〜6,000円程度が相場ですが、家庭用バリカンとハサミ一式を揃えてセルフカットに移行すると、わずか2〜3回のカットで初期費用を回収できます。</p>\n<p>道具代に5,000円〜8,000円程度かけたとしても、月1回美容室に通っていた人なら2ヶ月足らずで「元取れ」となり、それ以降のヘアカット代は実質ゼロ円。年間で4万〜6万円以上の浮いたお金を他の趣味や投資に回すことが可能になります。</p>\n\n<h2>お金だけじゃない！「時間の節約」という大きな隠れメリット</h2>\n<p>セルフカットの恩恵はお金だけに留まりません。美容室に通う場合、予約の手間、店舗への往復移動、待合時間、シャンプーやブローなどを含めると、1回あたり90分〜120分近く消費するのが一般的です。</p>\n<p>一方、自宅でのセルフカットなら「思い立ったその瞬間」にお風呂場ですぐ開始でき、後片付けを含めても30分前後で完了します。年間に換算すると10〜15時間以上の自由時間を生み出せる計算になり、忙しいビジネスパーソンや子育て世代にとって非常に費用対効果の高い選択肢となります。</p>\n\n<h2>失敗しないセルフカット道具選びの3大ポイント</h2>\n<h3>1. 完全防水（丸洗い対応）のコードレスバリカン</h3>\n<p>セルフカットを継続する秘訣は「後片付けの手軽さ」です。風呂場で使える完全防水モデルを選べば、飛び散った髪の毛ごとシャワーで洗い流せます。アタッチメントの長さ調整が細かく（1mm〜20mm以上）できるものを選ぶと、サイドのツーブロックや刈り上げの失敗を防ぎやすくなります。</p>\n\n<h3>2. すきバサミ（セニングシザー）の併用</h3>\n<p>全体を均一に短くするだけでなく、毛量を調整して軽さを出すためには「カット率15〜20%程度のすきバサミ」が欠かせません。すきバサミを少しずつ入れることで、初心者でもパッツン髪にならず自然な仕上がりに整えることができます。</p>\n\n<h3>3. 合わせ鏡（三面鏡）やスマホカメラの活用</h3>\n<p>もっとも難所となる「後頭部・えり足」は、洗面台の鏡と手鏡を合わせるか、吸盤付きの折りたたみ三面鏡を用意すると視界が劇的にクリアになります。慣れるまでは少し長めのアタッチメントから刈り始めるのが失敗を防ぐコツです。</p>",
+  "createdAt": "2026-12-19"
+}
