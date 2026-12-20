@@ -405,5 +405,41 @@
     ],
     "affiliateSearchQuery": "バリカン 防水 家庭用 ヘアカッター",
     "status": "done"
+  },
+  {
+    "slug": "automatic-cat-litter-box-breakeven",
+    "title": "自動猫トイレ損益分岐シミュレーター｜手動掃除の時間価値・猫砂コストから元が取れる期間を逆算",
+    "category": "暮らし・ペット",
+    "targetKeywords": [
+      "自動猫トイレ コスパ",
+      "猫 自動トイレ 費用比較",
+      "自動猫トイレ 損益分岐点"
+    ],
+    "affiliateSearchQuery": "自動猫トイレ",
+    "status": "done"
+  },
+  {
+    "slug": "motorcycle-commute-vs-transit-breakeven",
+    "title": "原付二種（125cc）通勤シミュレーター｜電車定期代との比較・年間維持費と本体回収期間計算",
+    "category": "乗り物・交通",
+    "targetKeywords": [
+      "原付二種 電車通勤 比較",
+      "125cc 通勤 コスパ",
+      "バイク通勤 電車 どっちが安い"
+    ],
+    "affiliateSearchQuery": "バイク ヘルメット 原付二種",
+    "status": "pending"
+  },
+  {
+    "slug": "sous-vide-cooker-savings-breakeven",
+    "title": "低温調理器（サラダチキン自作）損益分岐点シミュレーター｜市販品比較で本体代は何食で元が取れる？",
+    "category": "キッチン・調理家電",
+    "targetKeywords": [
+      "低温調理器 コスパ",
+      "サラダチキン 自作 節約",
+      "低温調理器 損益分岐点"
+    ],
+    "affiliateSearchQuery": "低温調理器 BONIQ",
+    "status": "pending"
   }
 ]

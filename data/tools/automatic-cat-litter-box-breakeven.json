@@ -1,0 +1,28 @@
+{
+  "slug": "automatic-cat-litter-box-breakeven",
+  "title": "自動猫トイレ損益分岐シミュレーター｜手動掃除の時間価値・猫砂コストから元が取れる期間を逆算",
+  "category": "暮らし・ペット",
+  "summary": "高価な自動猫トイレは本当に元が取れる？日々の掃除にかける「自分の時給」と猫砂の節約効果から実質的な損益分岐点を瞬時に算出。購入前のコスパ判定に役立ちます。",
+  "targetKeywords": [
+    "自動猫トイレ コスパ",
+    "猫 自動トイレ 費用比較",
+    "自動猫トイレ 損益分岐点"
+  ],
+  "affiliateSearchQuery": "自動猫トイレ",
+  "affiliateRecommendations": [
+    {
+      "name": "アプリ連携・挟み込み防止機能付き自動猫トイレ",
+      "description": "スマホで排泄回数や体重推移を記録でき、多頭飼いでも掃除の負担を激減させる最新モデル。",
+      "searchQuery": "自動猫トイレ 安全センサー アプリ"
+    },
+    {
+      "name": "固まりやすく飛び散りにくい鉱物系猫砂",
+      "description": "自動トイレのふるい分け効率を高め、無駄な砂の廃棄を最小限に抑えてランニングコストを下げる必須アイテム。",
+      "searchQuery": "猫砂 鉱物系 自動トイレ用"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\"><div class=\"form-group\"><label for=\"catCount\">猫の頭数（匹）</label><input type=\"number\" id=\"catCount\" value=\"1\" min=\"1\" max=\"10\" step=\"1\" oninput=\"calculateBreakeven()\"></div><div class=\"form-group\"><label for=\"manualTimePerDay\">現在の手動掃除時間（1日合計/分）</label><input type=\"number\" id=\"manualTimePerDay\" value=\"10\" min=\"1\" max=\"60\" step=\"1\" oninput=\"calculateBreakeven()\"></div><div class=\"form-group\"><label for=\"hourlyWage\">自分の時間単価・時給換算（円）</label><input type=\"number\" id=\"hourlyWage\" value=\"1200\" min=\"500\" max=\"10000\" step=\"100\" oninput=\"calculateBreakeven()\"></div><div class=\"form-group\"><label for=\"deviceCost\">自動猫トイレの本体価格（円）</label><input type=\"number\" id=\"deviceCost\" value=\"48000\" min=\"10000\" max=\"200000\" step=\"1000\" oninput=\"calculateBreakeven()\"></div><div class=\"form-group\"><label for=\"monthlySupplies\">月間ランニングコスト（専用ゴミ袋・電気代/円）</label><input type=\"number\" id=\"monthlySupplies\" value=\"800\" min=\"0\" max=\"5000\" step=\"50\" oninput=\"calculateBreakeven()\"></div><div class=\"form-group\"><label for=\"sandSavings\">猫砂の月間節約額（円/月）</label><input type=\"number\" id=\"sandSavings\" value=\"400\" min=\"0\" max=\"3000\" step=\"50\" oninput=\"calculateBreakeven()\"><small style=\"color:#666;font-size:0.8rem;\">※汚れた部分のみ除去されるため通常10〜30%節約</small></div><div id=\"calcResult\" class=\"result-box\"></div></div>",
+  "calculatorJs": "function calculateBreakeven() {\n  const catCount = parseFloat(document.getElementById('catCount').value) || 1;\n  const manualTimePerDay = parseFloat(document.getElementById('manualTimePerDay').value) || 10;\n  const hourlyWage = parseFloat(document.getElementById('hourlyWage').value) || 1200;\n  const deviceCost = parseFloat(document.getElementById('deviceCost').value) || 48000;\n  const monthlySupplies = parseFloat(document.getElementById('monthlySupplies').value) || 800;\n  const sandSavings = parseFloat(document.getElementById('sandSavings').value) || 400;\n\n  // 自動トイレ導入後の掃除：週1回・5分程度のゴミ袋交換＆月1丸洗い30分想定\n  // 月間約50分（0.83時間）と仮定\n  const autoTimePerMonthMin = 50;\n  const manualTimePerMonthMin = manualTimePerDay * 30 * catCount;\n  const savedMinutesPerMonth = Math.max(0, manualTimePerMonthMin - autoTimePerMonthMin);\n  const savedHoursPerMonth = savedMinutesPerMonth / 60;\n\n  // 時間的価値の節約額\n  const timeValueSaved = savedHoursPerMonth * hourlyWage;\n\n  // 純キャッシュフロー（猫砂節約 - 消耗品・電気代）\n  const netCashflowChange = sandSavings - monthlySupplies;\n\n  // 実質月間メリット（時間価値含む）\n  const totalMonthlyBenefit = timeValueSaved + netCashflowChange;\n\n  let breakevenMonths = 0;\n  let headlineText = '';\n\n  if (totalMonthlyBenefit <= 0) {\n    headlineText = '時間価値を含めても元を取るのが難しい設定です';\n    breakevenMonths = '回収不可';\n  } else {\n    const months = (deviceCost / totalMonthlyBenefit).toFixed(1);\n    breakevenMonths = months + ' ヶ月';\n    headlineText = '約 ' + months + ' ヶ月（約 ' + (parseFloat(months)/12).toFixed(1) + ' 年）で元が取れます！';\n  }\n\n  const yearlySavedHours = (savedHoursPerMonth * 12).toFixed(1);\n  const monthlyBenefitFormatted = Math.round(totalMonthlyBenefit).toLocaleString();\n\n  const resultDiv = document.getElementById('calcResult');\n  resultDiv.innerHTML = '<div class=\"result-headline\">結論：<strong>' + headlineText + '</strong></div>' +\n    '<div class=\"metrics-row\">' +\n      '<div class=\"metric-card\"><span>投資回収期間</span><strong>' + breakevenMonths + '</strong><small>本体代を回収するまでの期間</small></div>' +\n      '<div class=\"metric-card\"><span>年間創出時間</span><strong>' + yearlySavedHours + ' 時間</strong><small>トイレ掃除から解放される自由時間</small></div>' +\n      '<div class=\"metric-card\"><span>月間実質メリット</span><strong>' + monthlyBenefitFormatted + ' 円</strong><small>時間価値＋猫砂差額－維持費</small></div>' +\n    '</div>';\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateBreakeven);",
+  "articleHtml": "<h2>自動猫トイレは高い？「時間」と「猫砂」から費用対効果を考える</h2><p>自動猫トイレは4万〜8万円前後と高額なため、「贅沢品ではないか」「本当に元が取れるのか」と迷う飼い主さんが少なくありません。しかし、自動猫トイレの価値を正しく判断するには、本体代金だけでなく「飼い主の労働時間削減」と「無駄な猫砂の節約効果」を合算して計算する必要があります。</p><h3>1. トイレ掃除を「自分の時給」で換算してみる</h3><p>手動トイレの掃除には、1回数分とはいえ1日2〜3回、合計で10分〜15分ほど取られます。多頭飼いであればさらに倍増します。仮に時給換算1,200円の人が1日10分の掃除を続けた場合、1ヶ月で約5時間（6,000円相当）、年間で約60時間（72,000円相当）の時間を費やしている計算になります。自動猫トイレを導入すれば、毎日のすくい作業から解放され、週に1〜2回のゴミ袋交換で済むようになります。</p><h3>2. 実は「猫砂代」が安くなる理由</h3><p>手動でスコップを使って掃除すると、汚れていない綺麗な砂まで一緒に捨ててしまいがちです。最新の自動猫トイレはメッシュのふるい機能が最適化されており、固まった汚物だけを最小限の砂で分別してダストボックスへ落とします。これにより、月々の猫砂の消費量が10%〜30%削減され、長期的に見るとランニングコストが圧縮されます。</p><h3>3. 損益分岐点を早めるためのチェックポイント</h3><ul><li><strong>専用ライナー（ゴミ袋）の汎用性：</strong>市販の家庭用消臭ゴミ袋が使える機種を選ぶと、ランニングコストを大幅に抑えられます。</li><li><strong>多頭飼い環境：</strong>頭数が多い家庭ほど、手動掃除の手間と猫砂の無駄が減るため、わずか数ヶ月〜1年程度で本体代の回収が可能になります。</li><li><strong>外出時の安心感：</strong>不在時の排泄詰まりやニオイ問題が解消されるストレス軽減効果は、金額以上のメリットをもたらします。</li></ul>",
+  "createdAt": "2026-12-20"
+}
