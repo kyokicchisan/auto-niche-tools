@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原付二種（125cc）通勤シミュレーター｜電車定期代との比較・年間維持費と本体回収期間計算 | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="電車定期代と125cc（原付二種）通勤の総コストを徹底比較！ガソリン代・駐輪場・任意保険・税金を含めた年間維持費の差額と、車両購入費用を何ヶ月で回収できるかを即座に自動計算します。">
+  <meta name="keywords" content="原付二種 電車通勤 比較, 125cc 通勤 コスパ, バイク通勤 電車 どっちが安い">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">乗り物・交通</span>
+      <h1>原付二種（125cc）通勤シミュレーター｜電車定期代との比較・年間維持費と本体回収期間計算</h1>
+      <p class="summary">電車定期代と125cc（原付二種）通勤の総コストを徹底比較！ガソリン代・駐輪場・任意保険・税金を含めた年間維持費の差額と、車両購入費用を何ヶ月で回収できるかを即座に自動計算します。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="transitMonthlyPass">電車等の定期代（1ヶ月）：円</label>
+    <input type="number" id="transitMonthlyPass" value="12000" min="0" step="500" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="oneWayDistance">片道の通勤距離：km</label>
+    <input type="number" id="oneWayDistance" value="12" min="1" max="100" step="0.5" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="workDaysPerMonth">毎月の出勤日数：日</label>
+    <input type="number" id="workDaysPerMonth" value="20" min="1" max="31" step="1" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="bikePrice">バイク車両購入費用（乗り出し総額）：円</label>
+    <input type="number" id="bikePrice" value="320000" min="0" step="10000" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="fuelEfficiency">バイク実燃費：km/L</label>
+    <input type="number" id="fuelEfficiency" value="45" min="10" max="80" step="1" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="gasolinePrice">ガソリン単価：円/L</label>
+    <input type="number" id="gasolinePrice" value="175" min="100" max="300" step="1" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="parkingCost">駅・職場等の駐輪場代（月額）：円</label>
+    <input type="number" id="parkingCost" value="2000" min="0" step="500" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="annualMaintenanceCost">年間保険・税・メンテ費：円</label>
+    <input type="number" id="annualMaintenanceCost" value="38000" min="0" step="1000" oninput="calculateBreakeven()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">通勤向け軽量ジェットヘルメット</div>
+        <p class="aff-item-desc">毎日の脱着がスムーズで視界が広く、125ccスクーターのメットインスペースにも収まりやすい定番モデルです。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%90%E3%82%A4%E3%82%AF%20%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%83%98%E3%83%AB%E3%83%A1%E3%83%83%E3%83%88%20%E8%BB%BD%E9%87%8F%20%E9%80%9A%E5%8B%A4&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">高透湿・高耐久バイク用レインウェア</div>
+        <p class="aff-item-desc">雨天の原付二種通勤を快適かつ安全にこなすための必須防護アイテム。スーツの上からも着やすい設計です。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%90%E3%82%A4%E3%82%AF%20%E3%83%AC%E3%82%A4%E3%83%B3%E3%82%A6%E3%82%A7%E3%82%A2%20%E9%80%8F%E6%B9%BF%20%E9%98%B2%E6%B0%B4&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">振動吸収付きスマートフォンホルダー</div>
+        <p class="aff-item-desc">スマホのカメラセンサーを守りつつ、通勤ルートの渋滞状況や雨雲レーダーを安全に確認できます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%90%E3%82%A4%E3%82%AF%20%E3%82%B9%E3%83%9E%E3%83%9B%E3%83%9B%E3%83%AB%E3%83%80%E3%83%BC%20%E6%8C%AF%E5%8B%95%E5%90%B8%E5%8F%8E&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>原付二種（125cc）通勤は電車より本当に安い？コスパの真実</h2>
+<p>満員電車のストレスから解放され、ドアツードアで通勤時間を短縮できる手段として人気を集めているのが「原付二種（51cc〜125ccの小型自動二輪・スクーター）」です。PCXやアドレス、シグナスなどの人気車種は実燃費が40〜50km/Lと極めて高く、毎月の運行コストを抑えられます。</p>
+<p>しかし、実際に「電車通勤から乗り換えて得をするか」を判断するには、ガソリン代だけでなく、車両本体価格、自賠責・任意保険、税金、駐輪場代を含めたトータルコストの損益分岐点（ブレークイーブン）を計算する必要があります。</p>
+
+<h2>125ccバイク通勤で発生する維持費の内訳</h2>
+<p>原付二種の年間固定費は、他の排気量や四輪車と比べて非常に安価に抑えられる点が最大のメリットです。</p>
+<ul>
+  <li><strong>軽自動車税：</strong>年額2,400円（90cc超〜125cc以下の場合）</li>
+  <li><strong>自賠責保険：</strong>長期契約（3〜5年）で月換算約600〜700円程度</li>
+  <li><strong>任意保険（ファミリーバイク特約）：</strong>自動車保険の特約を利用すれば年額約1.5万〜2.5万円程度で加入可能</li>
+  <li><strong>消耗品・メンテ費：</strong>年1〜2回のオイル交換、タイヤ交換等で年間約1万〜1.5万円</li>
+</ul>
+<p>これらを合計しても年間維持費は3.5万〜4.5万円程度（月額3,000円台）であり、毎日のガソリン代と駐輪場代を足した額がバイク通勤の実質ランニングコストになります。</p>
+
+<h2>電車定期代との比較：元が取れる走行距離・定期代の目安</h2>
+<p>片道10〜15km圏内の通勤であれば、月間のガソリン代は2,000〜3,500円程度で済みます。電車の定期代が月1.2万円以上かかっている場合、駐輪場代を考慮しても毎月5,000〜8,000円前後のランニングコスト差額が生まれます。</p>
+<p>仮に月7,000円浮く場合、乗り出し30万円前後の新車・中古バイクであれば、およそ3年半〜4年で車体代金の元が取れる計算です。さらに「満員電車の回避」「乗り換え待ち時間の解消」「休日のツーリング利用」といった金銭以外のQOL向上を加味すれば、回収期間以上の価値を実感できるケースが多いと言えます。</p>
+
+<h2>バイク通勤を始める際の注意点と安全装備への投資</h2>
+<p>コスト面で優秀な原付二種通勤ですが、雨天時の走行や万一の転倒リスクには十分配慮しなければなりません。初期費用としてヘルメット、防風防水性に優れたレインウェア、プロテクター入りジャケットの購入予算（3万〜5万円程度）をあらかじめ確保しておくことが、長く快適にバイク通勤を続けるための秘訣です。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/automatic-cat-litter-box-breakeven.html">
+        <span class="category-badge">暮らし・ペット</span>
+        <h3>自動猫トイレ損益分岐シミュレーター｜手動掃除の時間価値・猫砂コストから元が取れる期間を逆算</h3>
+        <p>高価な自動猫トイレは本当に元が取れる？日々の掃除にかける「自分の時給」と猫砂の節約効果から実質的な損益分岐点を瞬時に算出。購入前のコスパ判定に役立ちます。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/self-haircut-barber-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>セルフカット・バリカン元取れ計算機【散髪代vsセルフカット道具代】</h3>
+        <p>バリカンや散髪ハサミを購入してセルフカットに切り替えた場合、何回のカットで道具代の元が取れるかを瞬時にシミュレーション。1年後・3年後の累積節約金額や、節約できる移動・待ち時間まで一目で分かります。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/car-share-vs-ownership-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>マイカー購入vsカーシェア損益分岐点シミュレーター【年間維持費徹底比較】</h3>
+        <p>車を買うべきかカーシェアで済ませるべきか迷っていませんか？駐車場代・保険・車両代・利用頻度から、どちらがお得になるかの「損益分岐点」をリアルタイムでシミュレーション比較できます。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/second-freezer-grocery-savings-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>セカンド冷凍庫導入シミュレーター【電気代込みで何ヶ月で元が取れる？】</h3>
+        <p>セカンド冷凍庫の本体代と電気代はまとめ買いで元が取れる？本体価格・月々の節約見込み額を入力するだけで、回収にかかる月数と損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/gas-clothes-dryer-laundromat-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ガス衣類乾燥機（乾太くん等）導入vsコインランドリー利用の損益分岐点計算機</h3>
+        <p>乾太くんなどのガス衣類乾燥機導入とコインランドリー通い、どちらがお得？初期費用やランニングコストから損益分岐点（何年で元が取れるか）を即座にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/gel-nail-kit-salon-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>セルフジェルネイルキットvsネイルサロン代の元取れ・節約額計算機</h3>
+        <p>ネイルサロンからセルフジェルネイルキットに乗り換えると何回・何ヶ月で元が取れる？サロン施術代とキット購入費用・消耗品代から、損益分岐点と年間節約額を瞬時にシミュレーションします。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateBreakeven() {
+  const transitPass = parseFloat(document.getElementById('transitMonthlyPass').value) || 0;
+  const oneWay = parseFloat(document.getElementById('oneWayDistance').value) || 0;
+  const workDays = parseFloat(document.getElementById('workDaysPerMonth').value) || 0;
+  const bikePrice = parseFloat(document.getElementById('bikePrice').value) || 0;
+  const fuelEff = parseFloat(document.getElementById('fuelEfficiency').value) || 1;
+  const gasPrice = parseFloat(document.getElementById('gasolinePrice').value) || 0;
+  const parkingMonthly = parseFloat(document.getElementById('parkingCost').value) || 0;
+  const annualFixed = parseFloat(document.getElementById('annualMaintenanceCost').value) || 0;
+
+  const monthlyKm = oneWay * 2 * workDays;
+  const monthlyGasCost = Math.round((monthlyKm / fuelEff) * gasPrice);
+  const monthlyFixedCost = Math.round(annualFixed / 12);
+  const monthlyBikeCost = monthlyGasCost + parkingMonthly + monthlyFixedCost;
+  const monthlySavings = transitPass - monthlyBikeCost;
+  const annualSavings = monthlySavings * 12;
+
+  let breakevenMonths = 0;
+  let headlineHtml = '';
+
+  if (monthlySavings > 0) {
+    breakevenMonths = Math.ceil(bikePrice / monthlySavings);
+    const years = (breakevenMonths / 12).toFixed(1);
+    headlineHtml = `バイク通勤で月あたり <strong>${monthlySavings.toLocaleString()}円</strong> お得！車体代は <strong>約${breakevenMonths}ヶ月（${years}年）</strong> で回収可能`;
+  } else if (monthlySavings === 0) {
+    headlineHtml = '維持費と電車代が同等です。車体代の回収は見込めません。';
+  } else {
+    const deficit = Math.abs(monthlySavings);
+    headlineHtml = `電車通勤の方が月あたり <strong>${deficit.toLocaleString()}円</strong> 安い試算です（走行距離・駐輪代等を見直してください）`;
+  }
+
+  const resultBox = document.getElementById('calcResult');
+  resultBox.innerHTML = `
+    <div class="result-headline">結論：${headlineHtml}</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>バイク月間維持費</span>
+        <strong>${monthlyBikeCost.toLocaleString()}円</strong>
+        <small>ガソリン代: ${monthlyGasCost.toLocaleString()}円含む</small>
+      </div>
+      <div class="metric-card">
+        <span>電車代との月間差額</span>
+        <strong>${monthlySavings >= 0 ? '+' : ''}${monthlySavings.toLocaleString()}円</strong>
+        <small>年間差額: ${(annualSavings).toLocaleString()}円</small>
+      </div>
+      <div class="metric-card">
+        <span>本体代回収目安</span>
+        <strong>${monthlySavings > 0 ? breakevenMonths + 'ヶ月' : '回収不能'}</strong>
+        <small>${bikePrice.toLocaleString()}円の初期投資</small>
+      </div>
+      <div class="metric-card">
+        <span>月間想定走行距離</span>
+        <strong>${Math.round(monthlyKm)} km</strong>
+        <small>ガソリン消費: ${(monthlyKm / fuelEff).toFixed(1)} L</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateBreakeven);
+  </script>
+</body>
+</html>
