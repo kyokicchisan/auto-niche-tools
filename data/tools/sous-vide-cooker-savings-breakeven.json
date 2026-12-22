@@ -1,0 +1,28 @@
+{
+  "slug": "sous-vide-cooker-savings-breakeven",
+  "title": "低温調理器（サラダチキン自作）損益分岐点シミュレーター｜市販品比較で本体代は何食で元が取れる？",
+  "category": "キッチン・調理家電",
+  "summary": "コンビニのサラダチキンを低温調理器での自作に切り替えると本体代は何食・何ヶ月で回収できる？電気代や耐熱ポリ袋代も含めたリアルな差額と損益分岐点を瞬時に逆算します。",
+  "targetKeywords": [
+    "低温調理器 コスパ",
+    "サラダチキン 自作 節約",
+    "低温調理器 損益分岐点"
+  ],
+  "affiliateSearchQuery": "低温調理器 BONIQ",
+  "affiliateRecommendations": [
+    {
+      "name": "低温調理器 BONIQ 2.0 / Pro",
+      "description": "温度ブレが極めて少なく、パサつきがちな鶏むね肉を劇的にしっとり仕上げられる定番モデル。毎日の仕込みもストレスフリーです。",
+      "searchQuery": "低温調理器 BONIQ"
+    },
+    {
+      "name": "アイラップ（高密度ポリエチレン耐熱袋）",
+      "description": "低温調理に使える食品衛生法適合の耐熱ポリ袋。1枚あたり数円と高コスパで、下味冷凍から湯せん調理まで完結します。",
+      "searchQuery": "アイラップ 耐熱ポリ袋"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"devicePrice\">低温調理器の購入価格（円）</label>\n    <input type=\"number\" id=\"devicePrice\" value=\"14800\" step=\"500\" min=\"3000\" oninput=\"calculateSousVideSavings()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"storePrice\">市販サラダチキン1個の価格（円）</label>\n    <input type=\"number\" id=\"storePrice\" value=\"248\" step=\"5\" min=\"100\" oninput=\"calculateSousVideSavings()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"meatPricePer100g\">生鶏むね肉 100gあたりの価格（円）</label>\n    <input type=\"number\" id=\"meatPricePer100g\" value=\"78\" step=\"1\" min=\"30\" oninput=\"calculateSousVideSavings()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"portionSize\">1食あたりの肉重量（g）</label>\n    <input type=\"number\" id=\"portionSize\" value=\"115\" step=\"5\" min=\"50\" max=\"300\" oninput=\"calculateSousVideSavings()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"extraCostPerBatch\">光熱費・調味料・袋代（1食あたり概算円）</label>\n    <input type=\"number\" id=\"extraCostPerBatch\" value=\"18\" step=\"1\" min=\"5\" oninput=\"calculateSousVideSavings()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"frequencyWeekly\">食べる頻度（週に何食）</label>\n    <input type=\"number\" id=\"frequencyWeekly\" value=\"4\" step=\"1\" min=\"1\" max=\"21\" oninput=\"calculateSousVideSavings()\">\n  </div>\n</div>\n<div id=\"calcResult\" class=\"result-box\"></div>",
+  "calculatorJs": "function calculateSousVideSavings() {\n  const devicePrice = parseFloat(document.getElementById('devicePrice').value) || 0;\n  const storePrice = parseFloat(document.getElementById('storePrice').value) || 0;\n  const meatPricePer100g = parseFloat(document.getElementById('meatPricePer100g').value) || 0;\n  const portionSize = parseFloat(document.getElementById('portionSize').value) || 0;\n  const extraCost = parseFloat(document.getElementById('extraCostPerBatch').value) || 0;\n  const frequencyWeekly = parseFloat(document.getElementById('frequencyWeekly').value) || 0;\n\n  const rawMeatCost = (portionSize / 100) * meatPricePer100g;\n  const homeMadeCost = rawMeatCost + extraCost;\n  const diffPerMeal = storePrice - homeMadeCost;\n\n  const resultBox = document.getElementById('calcResult');\n\n  if (diffPerMeal <= 0) {\n    resultBox.innerHTML = '<div class=\"result-headline\">市販品と同等以上の原価になっています。鶏むね肉の仕入れ価格を見直してみてください。</div>';\n    return;\n  }\n\n  const mealsToBreakeven = Math.ceil(devicePrice / diffPerMeal);\n  const mealsPerMonth = frequencyWeekly * (52 / 12);\n  const monthsToBreakeven = (mealsToBreakeven / mealsPerMonth).toFixed(1);\n  const annualSavings = Math.round(diffPerMeal * frequencyWeekly * 52 - (mealsToBreakeven <= frequencyWeekly * 52 ? devicePrice : 0));\n  const netAnnualSavingsExcludingDevice = Math.round(diffPerMeal * frequencyWeekly * 52);\n\n  resultBox.innerHTML = `\n    <div class=\"result-headline\">結論：<strong>${mealsToBreakeven} 食（約 ${monthsToBreakeven} ヶ月）</strong>で元が取れます！</div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>自作1食のコスト</span>\n        <strong>約 ${Math.round(homeMadeCost)} 円</strong>\n        <small>市販比 -${Math.round(diffPerMeal)}円/食</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>損益分岐点</span>\n        <strong>${mealsToBreakeven} 食</strong>\n        <small>週${frequencyWeekly}食なら約${monthsToBreakeven}ヶ月</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>年間浮く食費</span>\n        <strong>約 ${netAnnualSavingsExcludingDevice.toLocaleString()} 円</strong>\n        <small>※本体代金差引前</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateSousVideSavings);",
+  "articleHtml": "<h2>低温調理器でサラダチキンを自作するとどれくらい浮く？</h2><p>コンビニやスーパーで定番のサラダチキンは手軽で高タンパクですが、1パックあたり230円〜260円ほどします。筋トレやダイエットで「ほぼ毎日1食食べる」という生活を続けていると、サラダチキン代だけで月7,000円〜8,000円近く出費している計算になります。</p><p>一方、スーパーの特売で買える生の鶏むね肉は100gあたり60円〜90円程度。1食分（約110g〜120g）に換算すると肉代は約80円〜100円、ジッパー袋や耐熱ポリ袋、電気代、調味料を足しても<strong>1食あたり約100円〜120円</strong>で作ることができます。</p><h3>市販品と自作の差額は1食あたり約130円〜150円</h3><p>差額は1回あたり約140円前後。1万円台半ばの人気低温調理器（BONIQなど）を購入した場合でも、週4食ペースで消費する人なら<strong>約3〜4ヶ月（100食前後）</strong>で機器の初期投資を完全に回収できる計算になります。</p><h2>低温調理器の自作が続けやすい3つの理由</h2><h3>1. パサつきゼロで圧倒的に美味しい</h3><p>炊飯器の保温機能や鍋の余熱調理では温度管理が難しく、火が通り過ぎて固くなったり、逆に加熱不足で衛生リスクが生じたりします。温度を1度単位・時間単位で精密に制御できる低温調理器なら、60〜63℃の最適温度で加熱でき、市販品以上にジューシーで柔らかな仕上がりになります。</p><h3>2. 味付け・添加物のコントロールが自由</h3><p>塩分濃度を控えめにしたり、ハーブ、カレー粉、醤油麹など好みのフレーバーを日替わりで楽しめます。市販品に含まれる増粘剤や過剰な食品添加物を避けたい方にも安心です。</p><h3>3. まとめて仕込んで冷凍ストックが可能</h3><p>耐熱ポリ袋に味付けした鶏むね肉を入れて同時に4〜5枚投入すれば、1回あたりの光熱費（電気代・ガス代）をさらに圧縮できます。火が通った後は氷水で急冷し、そのまま冷蔵（2〜3日）または冷凍ストックすれば、平日の食事準備が格段にラクになります。</p>",
+  "createdAt": "2026-12-22"
+}

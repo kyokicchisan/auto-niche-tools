@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>低温調理器（サラダチキン自作）損益分岐点シミュレーター｜市販品比較で本体代は何食で元が取れる？ | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="コンビニのサラダチキンを低温調理器での自作に切り替えると本体代は何食・何ヶ月で回収できる？電気代や耐熱ポリ袋代も含めたリアルな差額と損益分岐点を瞬時に逆算します。">
+  <meta name="keywords" content="低温調理器 コスパ, サラダチキン 自作 節約, 低温調理器 損益分岐点">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">キッチン・調理家電</span>
+      <h1>低温調理器（サラダチキン自作）損益分岐点シミュレーター｜市販品比較で本体代は何食で元が取れる？</h1>
+      <p class="summary">コンビニのサラダチキンを低温調理器での自作に切り替えると本体代は何食・何ヶ月で回収できる？電気代や耐熱ポリ袋代も含めたリアルな差額と損益分岐点を瞬時に逆算します。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="devicePrice">低温調理器の購入価格（円）</label>
+    <input type="number" id="devicePrice" value="14800" step="500" min="3000" oninput="calculateSousVideSavings()">
+  </div>
+  <div class="form-group">
+    <label for="storePrice">市販サラダチキン1個の価格（円）</label>
+    <input type="number" id="storePrice" value="248" step="5" min="100" oninput="calculateSousVideSavings()">
+  </div>
+  <div class="form-group">
+    <label for="meatPricePer100g">生鶏むね肉 100gあたりの価格（円）</label>
+    <input type="number" id="meatPricePer100g" value="78" step="1" min="30" oninput="calculateSousVideSavings()">
+  </div>
+  <div class="form-group">
+    <label for="portionSize">1食あたりの肉重量（g）</label>
+    <input type="number" id="portionSize" value="115" step="5" min="50" max="300" oninput="calculateSousVideSavings()">
+  </div>
+  <div class="form-group">
+    <label for="extraCostPerBatch">光熱費・調味料・袋代（1食あたり概算円）</label>
+    <input type="number" id="extraCostPerBatch" value="18" step="1" min="5" oninput="calculateSousVideSavings()">
+  </div>
+  <div class="form-group">
+    <label for="frequencyWeekly">食べる頻度（週に何食）</label>
+    <input type="number" id="frequencyWeekly" value="4" step="1" min="1" max="21" oninput="calculateSousVideSavings()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">低温調理器 BONIQ 2.0 / Pro</div>
+        <p class="aff-item-desc">温度ブレが極めて少なく、パサつきがちな鶏むね肉を劇的にしっとり仕上げられる定番モデル。毎日の仕込みもストレスフリーです。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E4%BD%8E%E6%B8%A9%E8%AA%BF%E7%90%86%E5%99%A8%20BONIQ&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">アイラップ（高密度ポリエチレン耐熱袋）</div>
+        <p class="aff-item-desc">低温調理に使える食品衛生法適合の耐熱ポリ袋。1枚あたり数円と高コスパで、下味冷凍から湯せん調理まで完結します。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%A2%E3%82%A4%E3%83%A9%E3%83%83%E3%83%97%20%E8%80%90%E7%86%B1%E3%83%9D%E3%83%AA%E8%A2%8B&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>低温調理器でサラダチキンを自作するとどれくらい浮く？</h2><p>コンビニやスーパーで定番のサラダチキンは手軽で高タンパクですが、1パックあたり230円〜260円ほどします。筋トレやダイエットで「ほぼ毎日1食食べる」という生活を続けていると、サラダチキン代だけで月7,000円〜8,000円近く出費している計算になります。</p><p>一方、スーパーの特売で買える生の鶏むね肉は100gあたり60円〜90円程度。1食分（約110g〜120g）に換算すると肉代は約80円〜100円、ジッパー袋や耐熱ポリ袋、電気代、調味料を足しても<strong>1食あたり約100円〜120円</strong>で作ることができます。</p><h3>市販品と自作の差額は1食あたり約130円〜150円</h3><p>差額は1回あたり約140円前後。1万円台半ばの人気低温調理器（BONIQなど）を購入した場合でも、週4食ペースで消費する人なら<strong>約3〜4ヶ月（100食前後）</strong>で機器の初期投資を完全に回収できる計算になります。</p><h2>低温調理器の自作が続けやすい3つの理由</h2><h3>1. パサつきゼロで圧倒的に美味しい</h3><p>炊飯器の保温機能や鍋の余熱調理では温度管理が難しく、火が通り過ぎて固くなったり、逆に加熱不足で衛生リスクが生じたりします。温度を1度単位・時間単位で精密に制御できる低温調理器なら、60〜63℃の最適温度で加熱でき、市販品以上にジューシーで柔らかな仕上がりになります。</p><h3>2. 味付け・添加物のコントロールが自由</h3><p>塩分濃度を控えめにしたり、ハーブ、カレー粉、醤油麹など好みのフレーバーを日替わりで楽しめます。市販品に含まれる増粘剤や過剰な食品添加物を避けたい方にも安心です。</p><h3>3. まとめて仕込んで冷凍ストックが可能</h3><p>耐熱ポリ袋に味付けした鶏むね肉を入れて同時に4〜5枚投入すれば、1回あたりの光熱費（電気代・ガス代）をさらに圧縮できます。火が通った後は氷水で急冷し、そのまま冷蔵（2〜3日）または冷凍ストックすれば、平日の食事準備が格段にラクになります。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/motorcycle-commute-vs-transit-breakeven.html">
+        <span class="category-badge">乗り物・交通</span>
+        <h3>原付二種（125cc）通勤シミュレーター｜電車定期代との比較・年間維持費と本体回収期間計算</h3>
+        <p>電車定期代と125cc（原付二種）通勤の総コストを徹底比較！ガソリン代・駐輪場・任意保険・税金を含めた年間維持費の差額と、車両購入費用を何ヶ月で回収できるかを即座に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/automatic-cat-litter-box-breakeven.html">
+        <span class="category-badge">暮らし・ペット</span>
+        <h3>自動猫トイレ損益分岐シミュレーター｜手動掃除の時間価値・猫砂コストから元が取れる期間を逆算</h3>
+        <p>高価な自動猫トイレは本当に元が取れる？日々の掃除にかける「自分の時給」と猫砂の節約効果から実質的な損益分岐点を瞬時に算出。購入前のコスパ判定に役立ちます。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/self-haircut-barber-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>セルフカット・バリカン元取れ計算機【散髪代vsセルフカット道具代】</h3>
+        <p>バリカンや散髪ハサミを購入してセルフカットに切り替えた場合、何回のカットで道具代の元が取れるかを瞬時にシミュレーション。1年後・3年後の累積節約金額や、節約できる移動・待ち時間まで一目で分かります。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/car-share-vs-ownership-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>マイカー購入vsカーシェア損益分岐点シミュレーター【年間維持費徹底比較】</h3>
+        <p>車を買うべきかカーシェアで済ませるべきか迷っていませんか？駐車場代・保険・車両代・利用頻度から、どちらがお得になるかの「損益分岐点」をリアルタイムでシミュレーション比較できます。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/second-freezer-grocery-savings-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>セカンド冷凍庫導入シミュレーター【電気代込みで何ヶ月で元が取れる？】</h3>
+        <p>セカンド冷凍庫の本体代と電気代はまとめ買いで元が取れる？本体価格・月々の節約見込み額を入力するだけで、回収にかかる月数と損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/gas-clothes-dryer-laundromat-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>ガス衣類乾燥機（乾太くん等）導入vsコインランドリー利用の損益分岐点計算機</h3>
+        <p>乾太くんなどのガス衣類乾燥機導入とコインランドリー通い、どちらがお得？初期費用やランニングコストから損益分岐点（何年で元が取れるか）を即座にシミュレーションします。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateSousVideSavings() {
+  const devicePrice = parseFloat(document.getElementById('devicePrice').value) || 0;
+  const storePrice = parseFloat(document.getElementById('storePrice').value) || 0;
+  const meatPricePer100g = parseFloat(document.getElementById('meatPricePer100g').value) || 0;
+  const portionSize = parseFloat(document.getElementById('portionSize').value) || 0;
+  const extraCost = parseFloat(document.getElementById('extraCostPerBatch').value) || 0;
+  const frequencyWeekly = parseFloat(document.getElementById('frequencyWeekly').value) || 0;
+
+  const rawMeatCost = (portionSize / 100) * meatPricePer100g;
+  const homeMadeCost = rawMeatCost + extraCost;
+  const diffPerMeal = storePrice - homeMadeCost;
+
+  const resultBox = document.getElementById('calcResult');
+
+  if (diffPerMeal <= 0) {
+    resultBox.innerHTML = '<div class="result-headline">市販品と同等以上の原価になっています。鶏むね肉の仕入れ価格を見直してみてください。</div>';
+    return;
+  }
+
+  const mealsToBreakeven = Math.ceil(devicePrice / diffPerMeal);
+  const mealsPerMonth = frequencyWeekly * (52 / 12);
+  const monthsToBreakeven = (mealsToBreakeven / mealsPerMonth).toFixed(1);
+  const annualSavings = Math.round(diffPerMeal * frequencyWeekly * 52 - (mealsToBreakeven <= frequencyWeekly * 52 ? devicePrice : 0));
+  const netAnnualSavingsExcludingDevice = Math.round(diffPerMeal * frequencyWeekly * 52);
+
+  resultBox.innerHTML = `
+    <div class="result-headline">結論：<strong>${mealsToBreakeven} 食（約 ${monthsToBreakeven} ヶ月）</strong>で元が取れます！</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>自作1食のコスト</span>
+        <strong>約 ${Math.round(homeMadeCost)} 円</strong>
+        <small>市販比 -${Math.round(diffPerMeal)}円/食</small>
+      </div>
+      <div class="metric-card">
+        <span>損益分岐点</span>
+        <strong>${mealsToBreakeven} 食</strong>
+        <small>週${frequencyWeekly}食なら約${monthsToBreakeven}ヶ月</small>
+      </div>
+      <div class="metric-card">
+        <span>年間浮く食費</span>
+        <strong>約 ${netAnnualSavingsExcludingDevice.toLocaleString()} 円</strong>
+        <small>※本体代金差引前</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateSousVideSavings);
+  </script>
+</body>
+</html>
