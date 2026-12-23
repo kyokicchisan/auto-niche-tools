@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>真空パック機は何ヶ月で元が取れる？食材まとめ買い＆フードロス削減シミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="真空パック機（フードセーバー等）の本体代や袋のコストと、まとめ買い・フードロス削減による節約額を比較。何ヶ月で元が取れて年間いくら食費が浮くのかを瞬時に試算します。">
+  <meta name="keywords" content="真空パック機 元取れる, フードセーバー 節約, 真空パック機 コスパ 食費">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">暮らし・節約</span>
+      <h1>真空パック機は何ヶ月で元が取れる？食材まとめ買い＆フードロス削減シミュレーター</h1>
+      <p class="summary">真空パック機（フードセーバー等）の本体代や袋のコストと、まとめ買い・フードロス削減による節約額を比較。何ヶ月で元が取れて年間いくら食費が浮くのかを瞬時に試算します。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="devicePrice">本体購入価格（円）</label>
+    <input type="number" id="devicePrice" value="8980" min="0" step="100" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="monthlyPacks">月間の使用回数（パック数）</label>
+    <input type="number" id="monthlyPacks" value="25" min="1" max="200" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="bagCost">専用袋・ロール1枚あたりのコスト（円）</label>
+    <select id="bagCost" onchange="calculateBreakeven()">
+      <option value="12">約12円（互換・汎用ロール）</option>
+      <option value="25" selected>約25円（標準的パック袋）</option>
+      <option value="45">約45円（純正プレミアム袋）</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="bulkSavings">まとめ買いによる月間割引節約額（円）</label>
+    <input type="number" id="bulkSavings" value="2500" min="0" step="100" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="lossSavings">廃棄ロス削減による月間節約額（円）</label>
+    <input type="number" id="lossSavings" value="1500" min="0" step="100" oninput="calculateBreakeven()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">真空パック機 本体（自動脱気・液体対応モデル）</div>
+        <p class="aff-item-desc">肉・魚のまとめ買い冷凍だけでなく、作り置きや汁気の多いおかずの長期保存にも対応する必須アイテムです。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E7%9C%9F%E7%A9%BA%E3%83%91%E3%83%83%E3%82%AF%E6%A9%9F%20%E8%87%AA%E5%8B%95%20%E6%B6%B2%E4%BD%93%E5%AF%BE%E5%BF%9C&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">汎用・業務用真空パックロール（カット自由タイプ）</div>
+        <p class="aff-item-desc">専用袋よりも1枚あたりのランニングコストを半額近くに抑えられ、損益分岐月数を大幅に短縮できます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E7%9C%9F%E7%A9%BA%E3%83%91%E3%83%83%E3%82%AF%20%E3%83%AD%E3%83%BC%E3%83%AB%20%E3%82%A8%E3%83%B3%E3%83%9C%E3%82%B9%20%E6%B1%8E%E7%94%A8&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>真空パック機は本当に食費節約になる？損益分岐点の見極め方</h2><p>コストコや業務用スーパーでの大容量パック購入、ふるさと納税の返礼肉、野菜のまとめ買いなどで注目される「家庭用真空パック機（フードセーバー等）」。しかし、「本体代や専用フィルムロールのコストが高くて、結局損をするのではないか」と導入を迷う方も少なくありません。</p><p>結論から言うと、<strong>月20〜30パック程度の小分け保存を行い、食材の廃棄ロスを減らせる家庭であれば、3〜5ヶ月前後で本体代金の元が取れる</strong>ケースが大半です。ただし、専用袋の単価選びを誤るとランニングコストが膨らむため、仕組みを正しく理解しておく必要があります。</p><h3>節約効果を生み出す2つの軸</h3><p>真空パック機による経済的メリットは、主に以下の2点から生まれます。</p><ul><li><strong>まとめ買いによる単価引き下げ（キロ単価の差）：</strong>例えば鶏むね肉や豚こま切れ肉を100gあたり30〜50円安いメガ盛りパックで購入し、小分け冷凍することで、1回の買い物あたり数百円〜千円以上の差が出ます。</li><li><strong>フードロス（冷凍焼け・変色）の防止：</strong>通常のジッパー付き保存袋では1ヶ月程度で冷凍焼けや霜がつき、味が落ちて廃棄につながりがちです。脱気パックなら空気に触れないため、2〜3ヶ月以上鮮度と食感をキープできます。</li></ul><h3>損益分岐点を早めるためのコツ</h3><p>シミュレーターで分かる通り、最も影響が大きい変数は<strong>「袋1枚あたりの単価」</strong>です。メーカー純正の専用カット袋（1枚40〜50円）を使い続けると、小まめなパックほどランニングコストが嵩みます。</p><p>元を取る期間をグッと縮めたい場合は、エンボス加工（片面ドット加工）が施された汎用ロールフィルムを活用するのがおすすめです。食材のサイズに合わせてハサミで切って使えるため、1回あたりのコストを10〜15円前後に抑えることができます。また、肉・魚だけでなく、使い切れずに傷みやすい香味野菜やチーズ、乾物の保存にもフル活用することで、月間のロス削減額をさらに高められます。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/sous-vide-cooker-savings-breakeven.html">
+        <span class="category-badge">キッチン・調理家電</span>
+        <h3>低温調理器（サラダチキン自作）損益分岐点シミュレーター｜市販品比較で本体代は何食で元が取れる？</h3>
+        <p>コンビニのサラダチキンを低温調理器での自作に切り替えると本体代は何食・何ヶ月で回収できる？電気代や耐熱ポリ袋代も含めたリアルな差額と損益分岐点を瞬時に逆算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/motorcycle-commute-vs-transit-breakeven.html">
+        <span class="category-badge">乗り物・交通</span>
+        <h3>原付二種（125cc）通勤シミュレーター｜電車定期代との比較・年間維持費と本体回収期間計算</h3>
+        <p>電車定期代と125cc（原付二種）通勤の総コストを徹底比較！ガソリン代・駐輪場・任意保険・税金を含めた年間維持費の差額と、車両購入費用を何ヶ月で回収できるかを即座に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/automatic-cat-litter-box-breakeven.html">
+        <span class="category-badge">暮らし・ペット</span>
+        <h3>自動猫トイレ損益分岐シミュレーター｜手動掃除の時間価値・猫砂コストから元が取れる期間を逆算</h3>
+        <p>高価な自動猫トイレは本当に元が取れる？日々の掃除にかける「自分の時給」と猫砂の節約効果から実質的な損益分岐点を瞬時に算出。購入前のコスパ判定に役立ちます。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/self-haircut-barber-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>セルフカット・バリカン元取れ計算機【散髪代vsセルフカット道具代】</h3>
+        <p>バリカンや散髪ハサミを購入してセルフカットに切り替えた場合、何回のカットで道具代の元が取れるかを瞬時にシミュレーション。1年後・3年後の累積節約金額や、節約できる移動・待ち時間まで一目で分かります。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/car-share-vs-ownership-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>マイカー購入vsカーシェア損益分岐点シミュレーター【年間維持費徹底比較】</h3>
+        <p>車を買うべきかカーシェアで済ませるべきか迷っていませんか？駐車場代・保険・車両代・利用頻度から、どちらがお得になるかの「損益分岐点」をリアルタイムでシミュレーション比較できます。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/second-freezer-grocery-savings-breakeven.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>セカンド冷凍庫導入シミュレーター【電気代込みで何ヶ月で元が取れる？】</h3>
+        <p>セカンド冷凍庫の本体代と電気代はまとめ買いで元が取れる？本体価格・月々の節約見込み額を入力するだけで、回収にかかる月数と損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateBreakeven() {
+  const devicePrice = parseFloat(document.getElementById('devicePrice').value) || 0;
+  const monthlyPacks = parseFloat(document.getElementById('monthlyPacks').value) || 0;
+  const bagCost = parseFloat(document.getElementById('bagCost').value) || 0;
+  const bulkSavings = parseFloat(document.getElementById('bulkSavings').value) || 0;
+  const lossSavings = parseFloat(document.getElementById('lossSavings').value) || 0;
+
+  const monthlyBagCost = monthlyPacks * bagCost;
+  const grossMonthlySavings = bulkSavings + lossSavings;
+  const netMonthlySavings = grossMonthlySavings - monthlyBagCost;
+
+  const resultEl = document.getElementById('calcResult');
+
+  if (netMonthlySavings <= 0) {
+    resultEl.innerHTML = `
+      <div class="result-headline">結論：<strong>元を取るのが難しい設定です</strong></div>
+      <p style="color: #e53e3e; margin-top: 8px; font-size: 0.95rem;">
+        専用袋のコスト（月 ${monthlyBagCost.toLocaleString()}円）が節約効果（月 ${grossMonthlySavings.toLocaleString()}円）を上回っています。袋のコストを下げるか、まとめ買い・ロス削減の対象を増やしましょう。
+      </p>
+    `;
+    return;
+  }
+
+  const monthsToBreakeven = (devicePrice / netMonthlySavings).toFixed(1);
+  const annualNetSavings = Math.round(netMonthlySavings * 12 - devicePrice);
+  const secondYearAnnualSavings = Math.round(netMonthlySavings * 12);
+
+  resultEl.innerHTML = `
+    <div class="result-headline">結論：約<strong>${monthsToBreakeven}ヶ月</strong>で本体代金の元が取れます</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>月間純節約額</span>
+        <strong>+${Math.round(netMonthlySavings).toLocaleString()}円</strong>
+        <small>袋代控除後の実質浮く食費</small>
+      </div>
+      <div class="metric-card">
+        <span>1年目の純利益</span>
+        <strong>${annualNetSavings >= 0 ? '+' : ''}${annualNetSavings.toLocaleString()}円</strong>
+        <small>本体代を差し引いた差引額</small>
+      </div>
+      <div class="metric-card">
+        <span>2年目以降の年節約額</span>
+        <strong>+${secondYearAnnualSavings.toLocaleString()}円</strong>
+        <small>本体代償却後の年間浮く金額</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateBreakeven);
+  </script>
+</body>
+</html>

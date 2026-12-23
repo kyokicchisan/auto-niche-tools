@@ -441,5 +441,41 @@
     ],
     "affiliateSearchQuery": "低温調理器 BONIQ",
     "status": "done"
+  },
+  {
+    "slug": "vacuum-sealer-food-savings-breakeven",
+    "title": "真空パック機は何ヶ月で元が取れる？食材まとめ買い＆フードロス削減シミュレーター",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "真空パック機 元取れる",
+      "フードセーバー 節約",
+      "真空パック機 コスパ 食費"
+    ],
+    "affiliateSearchQuery": "真空パック機 フードセーバー",
+    "status": "done"
+  },
+  {
+    "slug": "smart-remote-standby-power-savings",
+    "title": "スマートリモコンは何年で元が取れる？エアコン消し忘れ防止＆節電シミュレーター",
+    "category": "家電・エネルギー",
+    "targetKeywords": [
+      "スマートリモコン 電気代 節約",
+      "SwitchBot 元取れる",
+      "スマートプラグ 節電 効果"
+    ],
+    "affiliateSearchQuery": "スマートリモコン SwitchBot Hub",
+    "status": "pending"
+  },
+  {
+    "slug": "car-refrigerator-road-trip-breakeven",
+    "title": "車載冷蔵庫は車中泊・キャンプ何回で元が取れる？コンビニ代＆氷代節約シミュレーター",
+    "category": "ガジェット・PC",
+    "targetKeywords": [
+      "車載冷蔵庫 元が取れる",
+      "ポータブル冷蔵庫 車中泊 コスパ",
+      "車載冷蔵庫 氷代 比較"
+    ],
+    "affiliateSearchQuery": "車載冷蔵庫 ポータブル コンプレッサー式",
+    "status": "pending"
   }
 ]

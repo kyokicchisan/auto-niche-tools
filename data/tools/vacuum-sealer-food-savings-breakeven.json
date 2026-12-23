@@ -1,0 +1,28 @@
+{
+  "slug": "vacuum-sealer-food-savings-breakeven",
+  "title": "真空パック機は何ヶ月で元が取れる？食材まとめ買い＆フードロス削減シミュレーター",
+  "category": "暮らし・節約",
+  "summary": "真空パック機（フードセーバー等）の本体代や袋のコストと、まとめ買い・フードロス削減による節約額を比較。何ヶ月で元が取れて年間いくら食費が浮くのかを瞬時に試算します。",
+  "targetKeywords": [
+    "真空パック機 元取れる",
+    "フードセーバー 節約",
+    "真空パック機 コスパ 食費"
+  ],
+  "affiliateSearchQuery": "真空パック機 フードセーバー",
+  "affiliateRecommendations": [
+    {
+      "name": "真空パック機 本体（自動脱気・液体対応モデル）",
+      "description": "肉・魚のまとめ買い冷凍だけでなく、作り置きや汁気の多いおかずの長期保存にも対応する必須アイテムです。",
+      "searchQuery": "真空パック機 自動 液体対応"
+    },
+    {
+      "name": "汎用・業務用真空パックロール（カット自由タイプ）",
+      "description": "専用袋よりも1枚あたりのランニングコストを半額近くに抑えられ、損益分岐月数を大幅に短縮できます。",
+      "searchQuery": "真空パック ロール エンボス 汎用"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"devicePrice\">本体購入価格（円）</label>\n    <input type=\"number\" id=\"devicePrice\" value=\"8980\" min=\"0\" step=\"100\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"monthlyPacks\">月間の使用回数（パック数）</label>\n    <input type=\"number\" id=\"monthlyPacks\" value=\"25\" min=\"1\" max=\"200\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"bagCost\">専用袋・ロール1枚あたりのコスト（円）</label>\n    <select id=\"bagCost\" onchange=\"calculateBreakeven()\">\n      <option value=\"12\">約12円（互換・汎用ロール）</option>\n      <option value=\"25\" selected>約25円（標準的パック袋）</option>\n      <option value=\"45\">約45円（純正プレミアム袋）</option>\n    </select>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"bulkSavings\">まとめ買いによる月間割引節約額（円）</label>\n    <input type=\"number\" id=\"bulkSavings\" value=\"2500\" min=\"0\" step=\"100\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"lossSavings\">廃棄ロス削減による月間節約額（円）</label>\n    <input type=\"number\" id=\"lossSavings\" value=\"1500\" min=\"0\" step=\"100\" oninput=\"calculateBreakeven()\">\n  </div>\n</div>\n<div id=\"calcResult\" class=\"result-box\"></div>",
+  "calculatorJs": "function calculateBreakeven() {\n  const devicePrice = parseFloat(document.getElementById('devicePrice').value) || 0;\n  const monthlyPacks = parseFloat(document.getElementById('monthlyPacks').value) || 0;\n  const bagCost = parseFloat(document.getElementById('bagCost').value) || 0;\n  const bulkSavings = parseFloat(document.getElementById('bulkSavings').value) || 0;\n  const lossSavings = parseFloat(document.getElementById('lossSavings').value) || 0;\n\n  const monthlyBagCost = monthlyPacks * bagCost;\n  const grossMonthlySavings = bulkSavings + lossSavings;\n  const netMonthlySavings = grossMonthlySavings - monthlyBagCost;\n\n  const resultEl = document.getElementById('calcResult');\n\n  if (netMonthlySavings <= 0) {\n    resultEl.innerHTML = `\n      <div class=\"result-headline\">結論：<strong>元を取るのが難しい設定です</strong></div>\n      <p style=\"color: #e53e3e; margin-top: 8px; font-size: 0.95rem;\">\n        専用袋のコスト（月 ${monthlyBagCost.toLocaleString()}円）が節約効果（月 ${grossMonthlySavings.toLocaleString()}円）を上回っています。袋のコストを下げるか、まとめ買い・ロス削減の対象を増やしましょう。\n      </p>\n    `;\n    return;\n  }\n\n  const monthsToBreakeven = (devicePrice / netMonthlySavings).toFixed(1);\n  const annualNetSavings = Math.round(netMonthlySavings * 12 - devicePrice);\n  const secondYearAnnualSavings = Math.round(netMonthlySavings * 12);\n\n  resultEl.innerHTML = `\n    <div class=\"result-headline\">結論：約<strong>${monthsToBreakeven}ヶ月</strong>で本体代金の元が取れます</div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>月間純節約額</span>\n        <strong>+${Math.round(netMonthlySavings).toLocaleString()}円</strong>\n        <small>袋代控除後の実質浮く食費</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>1年目の純利益</span>\n        <strong>${annualNetSavings >= 0 ? '+' : ''}${annualNetSavings.toLocaleString()}円</strong>\n        <small>本体代を差し引いた差引額</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>2年目以降の年節約額</span>\n        <strong>+${secondYearAnnualSavings.toLocaleString()}円</strong>\n        <small>本体代償却後の年間浮く金額</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateBreakeven);",
+  "articleHtml": "<h2>真空パック機は本当に食費節約になる？損益分岐点の見極め方</h2><p>コストコや業務用スーパーでの大容量パック購入、ふるさと納税の返礼肉、野菜のまとめ買いなどで注目される「家庭用真空パック機（フードセーバー等）」。しかし、「本体代や専用フィルムロールのコストが高くて、結局損をするのではないか」と導入を迷う方も少なくありません。</p><p>結論から言うと、<strong>月20〜30パック程度の小分け保存を行い、食材の廃棄ロスを減らせる家庭であれば、3〜5ヶ月前後で本体代金の元が取れる</strong>ケースが大半です。ただし、専用袋の単価選びを誤るとランニングコストが膨らむため、仕組みを正しく理解しておく必要があります。</p><h3>節約効果を生み出す2つの軸</h3><p>真空パック機による経済的メリットは、主に以下の2点から生まれます。</p><ul><li><strong>まとめ買いによる単価引き下げ（キロ単価の差）：</strong>例えば鶏むね肉や豚こま切れ肉を100gあたり30〜50円安いメガ盛りパックで購入し、小分け冷凍することで、1回の買い物あたり数百円〜千円以上の差が出ます。</li><li><strong>フードロス（冷凍焼け・変色）の防止：</strong>通常のジッパー付き保存袋では1ヶ月程度で冷凍焼けや霜がつき、味が落ちて廃棄につながりがちです。脱気パックなら空気に触れないため、2〜3ヶ月以上鮮度と食感をキープできます。</li></ul><h3>損益分岐点を早めるためのコツ</h3><p>シミュレーターで分かる通り、最も影響が大きい変数は<strong>「袋1枚あたりの単価」</strong>です。メーカー純正の専用カット袋（1枚40〜50円）を使い続けると、小まめなパックほどランニングコストが嵩みます。</p><p>元を取る期間をグッと縮めたい場合は、エンボス加工（片面ドット加工）が施された汎用ロールフィルムを活用するのがおすすめです。食材のサイズに合わせてハサミで切って使えるため、1回あたりのコストを10〜15円前後に抑えることができます。また、肉・魚だけでなく、使い切れずに傷みやすい香味野菜やチーズ、乾物の保存にもフル活用することで、月間のロス削減額をさらに高められます。</p>",
+  "createdAt": "2026-12-23"
+}
