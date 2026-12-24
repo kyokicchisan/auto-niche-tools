@@ -1,0 +1,28 @@
+{
+  "slug": "smart-remote-standby-power-savings",
+  "title": "スマートリモコンは何年で元が取れる？エアコン消し忘れ防止＆節電シミュレーター",
+  "category": "家電・エネルギー",
+  "summary": "スマートリモコン（SwitchBot等）の導入費用は何年で回収できる？エアコンの消し忘れ防止やタイマー制御による年間節約額と、投資回収期間（損益分岐点）を瞬時に試算します。",
+  "targetKeywords": [
+    "スマートリモコン 電気代 節約",
+    "SwitchBot 元取れる",
+    "スマートプラグ 節電 効果"
+  ],
+  "affiliateSearchQuery": "スマートリモコン SwitchBot Hub",
+  "affiliateRecommendations": [
+    {
+      "name": "SwitchBot ハブ2 (温湿度計・スマートリモコン一体型)",
+      "description": "温湿度センサー連動で『28℃を超えたら自動で冷房ON/OFF』などの自動化が可能になり、無駄な冷暖房費を確実に削れます。",
+      "searchQuery": "SwitchBot ハブ2"
+    },
+    {
+      "name": "SwitchBot プラグミニ (電力モニタリング機能付き)",
+      "description": "サーキュレーターやテレビの待機電力を可視化＆タイマー切断。消費電力を見える化してさらなる節電を狙えます。",
+      "searchQuery": "SwitchBot プラグミニ"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"deviceCost\">スマートリモコン本体の購入費用 (円)</label>\n    <input type=\"number\" id=\"deviceCost\" value=\"5480\" step=\"100\" min=\"0\" oninput=\"calculateSavings()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"forgetHours\">月間のエアコン消し忘れ放置時間 (合計時間)</label>\n    <input type=\"number\" id=\"forgetHours\" value=\"16\" step=\"1\" min=\"0\" oninput=\"calculateSavings()\">\n    <small style=\"color:#666;font-size:0.8rem;\">※月2回・各8時間消し忘れの場合＝16時間</small>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"hourlyCost\">エアコン1時間あたりの電気代 (円)</label>\n    <input type=\"number\" id=\"hourlyCost\" value=\"25\" step=\"1\" min=\"5\" oninput=\"calculateSavings()\">\n    <small style=\"color:#666;font-size:0.8rem;\">※冷房約15〜25円、暖房約20〜35円目安</small>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"ecoScheduleSavings\">温度自動管理・切り忘れタイマーによる月間削減額 (円)</label>\n    <input type=\"number\" id=\"ecoScheduleSavings\" value=\"400\" step=\"50\" min=\"0\" oninput=\"calculateSavings()\">\n    <small style=\"color:#666;font-size:0.8rem;\">※就寝時自動OFFや温度連動制御の節電効果</small>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"plugStandbySavings\">スマートプラグ併用等の待機電力削減 (月額/円)</label>\n    <input type=\"number\" id=\"plugStandbySavings\" value=\"100\" step=\"10\" min=\"0\" oninput=\"calculateSavings()\">\n  </div>\n</div>\n<div id=\"calcResult\" class=\"result-box\"></div>",
+  "calculatorJs": "function calculateSavings() {\n  const deviceCost = parseFloat(document.getElementById('deviceCost').value) || 0;\n  const forgetHours = parseFloat(document.getElementById('forgetHours').value) || 0;\n  const hourlyCost = parseFloat(document.getElementById('hourlyCost').value) || 0;\n  const ecoSavings = parseFloat(document.getElementById('ecoScheduleSavings').value) || 0;\n  const plugSavings = parseFloat(document.getElementById('plugStandbySavings').value) || 0;\n\n  const monthlyForgetWaste = forgetHours * hourlyCost;\n  const monthlyTotalSavings = monthlyForgetWaste + ecoSavings + plugSavings;\n  const annualTotalSavings = monthlyTotalSavings * 12;\n\n  let paybackText = '';\n  let paybackMonths = 0;\n\n  if (annualTotalSavings <= 0) {\n    paybackText = '回収不可（節約効果なし）';\n  } else {\n    paybackMonths = (deviceCost / (monthlyTotalSavings)).toFixed(1);\n    const years = Math.floor(paybackMonths / 12);\n    const months = Math.round(paybackMonths % 12);\n    if (years > 0) {\n      paybackText = `約${years}年${months > 0 ? months + 'ヶ月' : ''}`;\n    } else {\n      paybackText = `約${paybackMonths}ヶ月`;\n    }\n  }\n\n  const threeYearNetProfit = Math.round((annualTotalSavings * 3) - deviceCost);\n  const netProfitSign = threeYearNetProfit >= 0 ? '+' : '';\n\n  const resultDiv = document.getElementById('calcResult');\n  resultDiv.innerHTML = `\n    <div class=\"result-headline\">\n      結論：<strong>${annualTotalSavings > 0 ? paybackText + 'で元が取れる' : '節約設定を見直してください'}</strong>\n    </div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>月間節約額</span>\n        <strong>¥${monthlyTotalSavings.toLocaleString()}</strong>\n        <small>消し忘れ防止: ¥${Math.round(monthlyForgetWaste).toLocaleString()}/月</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>年間節約額</span>\n        <strong>¥${annualTotalSavings.toLocaleString()}</strong>\n        <small>年間の電気代削減見込み</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>3年間の実質収支</span>\n        <strong>${netProfitSign}¥${threeYearNetProfit.toLocaleString()}</strong>\n        <small>本体代を差し引いた純利益</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateSavings);",
+  "articleHtml": "<h2>スマートリモコン導入で電気代は本当に元が取れるのか？</h2><p>外出先からスマホで家電を操作できるスマートリモコン（SwitchBot HubやNature Remoなど）。利便性に注目が集まりがちですが、実は<strong>「電気代の節電投資」として非常に投資対効果が高いガジェット</strong>です。本体価格は5,000円前後が主流ですが、多くの世帯で1年前後、消し忘れが多い家庭なら半年未満で本体代の元が取れます。</p><h3>主な節約ポイント1：外出時の「エアコン消し忘れ」完全防止</h3><p>エアコンをつけたまま出勤や外出をしてしまい、8時間放置した場合の電気代は1回あたり約160円〜280円（1時間あたり20〜35円換算）。月2回やらかすだけで年間約4,000〜6,500円の無駄金が発生します。スマートリモコンのGPS連動（ジオフェンス機能）を使えば、自宅から一定距離離れたら自動でOFFにしてくれるため、この損失を完全にゼロにできます。</p><h3>主な節約ポイント2：温度センサーによる過剰冷暖房の自動抑制</h3><p>温湿度センサー内蔵モデルを使えば、「室温が28℃を超えたら冷房ON、26℃を下回ったら自動で微弱運転または停止」といった自動制御が可能です。冷えすぎ・暖めすぎを防ぎ、就寝中の無駄な稼働をタイマーで減らすことで、月あたり300〜800円程度の電力消費を無理なく抑えられます。</p><h3>スマートプラグの併用で待機電力も徹底カット</h3><p>テレビ周辺機器やサーキュレーター、ヒーターなどの待機電力や切り忘れにはスマートプラグ（電力測定機能付き）が有効です。消費電力をスマホで可視化しながら、使わない時間帯に給電を遮断することで、月間数十円〜数百円の地味なロスを確実に削減できます。</p><h2>シミュレーション結果を活かした導入判断の目安</h2><p>シミュレーターで算出した「回収期間が1年以内」であれば、迷わず即導入すべき水準です。快適性が劇的に向上するだけでなく、2年目以降は年間数千円〜1万円以上の純粋な固定費削減効果が手元に残り続けます。</p>",
+  "createdAt": "2026-12-24"
+}
