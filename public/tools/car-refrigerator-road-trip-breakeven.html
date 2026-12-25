@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>車載冷蔵庫は車中泊・キャンプ何回で元が取れる？コンビニ代＆氷代節約シミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="車載冷蔵庫（ポータブル冷蔵庫）の導入コストは、キャンプや車中泊で何回使えば回収できる？氷代・コンビニ食材代の節約額から損益分岐点を瞬時に自動計算します。">
+  <meta name="keywords" content="車載冷蔵庫 元が取れる, ポータブル冷蔵庫 車中泊 コスパ, 車載冷蔵庫 氷代 比較">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">ガジェット・PC</span>
+      <h1>車載冷蔵庫は車中泊・キャンプ何回で元が取れる？コンビニ代＆氷代節約シミュレーター</h1>
+      <p class="summary">車載冷蔵庫（ポータブル冷蔵庫）の導入コストは、キャンプや車中泊で何回使えば回収できる？氷代・コンビニ食材代の節約額から損益分岐点を瞬時に自動計算します。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="fridgePrice">車載冷蔵庫の購入価格（円）</label>
+    <input type="number" id="fridgePrice" value="23000" step="1000" min="5000" max="150000" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="iceCostPerTrip">1回（1泊）あたりの氷・保冷剤代（円）</label>
+    <input type="number" id="iceCostPerTrip" value="600" step="100" min="0" max="3000" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="grocerySavingPerTrip">スーパー事前購入による飲食代差額（円/回）</label>
+    <input type="number" id="grocerySavingPerTrip" value="1400" step="100" min="0" max="10000" oninput="calculateBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="tripFrequencyPerYear">年間の車中泊・キャンプ・遠出回数（回/年）</label>
+    <input type="number" id="tripFrequencyPerYear" value="8" step="1" min="1" max="100" oninput="calculateBreakeven()">
+  </div>
+  <div id="calcResult" class="result-box"></div>
+</div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">省エネコンプレッサー式 車載冷蔵庫（15L〜25L）</div>
+        <p class="aff-item-desc">スマホアプリ連携や急速冷凍に対応し、車内やキャンプ場で氷代ゼロ生活を実現する定番モデル。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E8%BB%8A%E8%BC%89%E5%86%B7%E8%94%B5%E5%BA%AB%20%E3%82%B3%E3%83%B3%E3%83%97%E3%83%AC%E3%83%83%E3%82%B5%E3%83%BC%E5%BC%8F%20%E6%80%A5%E9%80%9F%E5%86%B7%E5%87%8D&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">車中泊用ポータブル電源（300Wh〜500Wh）</div>
+        <p class="aff-item-desc">エンジン停止中も冷蔵庫を一晩中稼働させられる、コスパに優れた小型〜中型ポータブル電源。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%96%E3%83%AB%E9%9B%BB%E6%BA%90%20300Wh%20%E8%BB%8A%E4%B8%AD%E6%B3%8A&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>車載冷蔵庫は贅沢品？実はクーラーボックスより圧倒的にコスパが高い理由</h2>
+<p>車中泊やキャンプ、長距離ドライブで「冷たい飲み物や食材」をキープする際、従来のクーラーボックスでは毎回板氷やロックアイスを購入する必要があります。しかし、車載冷蔵庫（コンプレッサー式）を導入すれば、氷代が完全にゼロになるだけでなく、旅行中の飲食コストを劇的に圧縮できます。</p>
+
+<h3>1. 毎回の「氷代」は年間で見るとバカにならない</h3>
+<p>クーラーボックスを使う場合、1泊2日の行程でコンビニの板氷やクラッシュアイスを2袋〜3袋購入するのが一般的です。1回あたり500〜800円の出費となり、月に1〜2回出かける人なら年間で1万円前後の「溶けて消える氷」にお金を払っている計算になります。車載冷蔵庫ならシガーソケットやポータブル電源から給電するだけで、このランニングコストが永続的にゼロになります。</p>
+
+<h3>2. 「道の駅・スーパー」活用で外食・コンビニ代が激減</h3>
+<p>クーラーボックスでは保冷力や水濡れが心配で買い控えがちな精肉・鮮魚・乳製品・要冷蔵のご当地スイーツも、冷蔵・冷凍設定ができる車載冷蔵庫があれば気兼ねなく購入できます。コンビニで割高なドリンクや弁当を買い足す回数が減り、現地の大型スーパーや直売所で安く美味しい食材を買い込めるため、1回の旅行あたり1,000円〜2,000円以上の節約効果が自然と生まれます。</p>
+
+<h3>3. 損益分岐点は何回？元を取るための選び方</h3>
+<p>現在主流の20L前後のコンプレッサー式車載冷蔵庫は、2万円前後から購入可能です。シミュレーターの通り、氷代と飲食代の節約を合わせれば1回あたり約2,000円浮くため、<strong>およそ10〜12回の利用で本体代金の元が取れる</strong>計算になります。月に1回程度のアウトドアやドライブを楽しむ方なら、約1年で投資回収が完了し、それ以降は使い続けるほど家計がお得になります。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/smart-remote-standby-power-savings.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>スマートリモコンは何年で元が取れる？エアコン消し忘れ防止＆節電シミュレーター</h3>
+        <p>スマートリモコン（SwitchBot等）の導入費用は何年で回収できる？エアコンの消し忘れ防止やタイマー制御による年間節約額と、投資回収期間（損益分岐点）を瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/vacuum-sealer-food-savings-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>真空パック機は何ヶ月で元が取れる？食材まとめ買い＆フードロス削減シミュレーター</h3>
+        <p>真空パック機（フードセーバー等）の本体代や袋のコストと、まとめ買い・フードロス削減による節約額を比較。何ヶ月で元が取れて年間いくら食費が浮くのかを瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/sous-vide-cooker-savings-breakeven.html">
+        <span class="category-badge">キッチン・調理家電</span>
+        <h3>低温調理器（サラダチキン自作）損益分岐点シミュレーター｜市販品比較で本体代は何食で元が取れる？</h3>
+        <p>コンビニのサラダチキンを低温調理器での自作に切り替えると本体代は何食・何ヶ月で回収できる？電気代や耐熱ポリ袋代も含めたリアルな差額と損益分岐点を瞬時に逆算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/motorcycle-commute-vs-transit-breakeven.html">
+        <span class="category-badge">乗り物・交通</span>
+        <h3>原付二種（125cc）通勤シミュレーター｜電車定期代との比較・年間維持費と本体回収期間計算</h3>
+        <p>電車定期代と125cc（原付二種）通勤の総コストを徹底比較！ガソリン代・駐輪場・任意保険・税金を含めた年間維持費の差額と、車両購入費用を何ヶ月で回収できるかを即座に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/automatic-cat-litter-box-breakeven.html">
+        <span class="category-badge">暮らし・ペット</span>
+        <h3>自動猫トイレ損益分岐シミュレーター｜手動掃除の時間価値・猫砂コストから元が取れる期間を逆算</h3>
+        <p>高価な自動猫トイレは本当に元が取れる？日々の掃除にかける「自分の時給」と猫砂の節約効果から実質的な損益分岐点を瞬時に算出。購入前のコスパ判定に役立ちます。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/self-haircut-barber-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>セルフカット・バリカン元取れ計算機【散髪代vsセルフカット道具代】</h3>
+        <p>バリカンや散髪ハサミを購入してセルフカットに切り替えた場合、何回のカットで道具代の元が取れるかを瞬時にシミュレーション。1年後・3年後の累積節約金額や、節約できる移動・待ち時間まで一目で分かります。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateBreakeven() {
+  const price = parseFloat(document.getElementById('fridgePrice').value) || 0;
+  const iceCost = parseFloat(document.getElementById('iceCostPerTrip').value) || 0;
+  const grocerySaving = parseFloat(document.getElementById('grocerySavingPerTrip').value) || 0;
+  const frequency = parseFloat(document.getElementById('tripFrequencyPerYear').value) || 1;
+
+  const savingPerTrip = iceCost + grocerySaving;
+  const breakevenTrips = savingPerTrip > 0 ? Math.ceil(price / savingPerTrip) : 0;
+  const yearsToBreakeven = frequency > 0 && breakevenTrips > 0 ? (breakevenTrips / frequency).toFixed(1) : 0;
+  const threeYearNetSavings = (savingPerTrip * frequency * 3) - price;
+
+  const resultBox = document.getElementById('calcResult');
+  if (savingPerTrip <= 0) {
+    resultBox.innerHTML = '<div class="result-headline">1回あたりの節約額を設定してください</div>';
+    return;
+  }
+
+  resultBox.innerHTML = `
+    <div class="result-headline">
+      結論：<strong>約${breakevenTrips}回（約${yearsToBreakeven}年）</strong>の出動で元が取れます！
+    </div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>1回の合計節約額</span>
+        <strong>${savingPerTrip.toLocaleString()}円</strong>
+        <small>氷代 + 飲食調達差額</small>
+      </div>
+      <div class="metric-card">
+        <span>損益分岐点</span>
+        <strong>${breakevenTrips}回</strong>
+        <small>必要なお出かけ回数</small>
+      </div>
+      <div class="metric-card">
+        <span>3年間の実質トク額</span>
+        <strong style="color: ${threeYearNetSavings >= 0 ? '#10b981' : '#ef4444'}">${threeYearNetSavings >= 0 ? '+' : ''}${threeYearNetSavings.toLocaleString()}円</strong>
+        <small>本体代償却後の純節約</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateBreakeven);
+  </script>
+</body>
+</html>

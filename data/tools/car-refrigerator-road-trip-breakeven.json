@@ -1,0 +1,28 @@
+{
+  "slug": "car-refrigerator-road-trip-breakeven",
+  "title": "車載冷蔵庫は車中泊・キャンプ何回で元が取れる？コンビニ代＆氷代節約シミュレーター",
+  "category": "ガジェット・PC",
+  "summary": "車載冷蔵庫（ポータブル冷蔵庫）の導入コストは、キャンプや車中泊で何回使えば回収できる？氷代・コンビニ食材代の節約額から損益分岐点を瞬時に自動計算します。",
+  "targetKeywords": [
+    "車載冷蔵庫 元が取れる",
+    "ポータブル冷蔵庫 車中泊 コスパ",
+    "車載冷蔵庫 氷代 比較"
+  ],
+  "affiliateSearchQuery": "車載冷蔵庫 ポータブル コンプレッサー式",
+  "affiliateRecommendations": [
+    {
+      "name": "省エネコンプレッサー式 車載冷蔵庫（15L〜25L）",
+      "description": "スマホアプリ連携や急速冷凍に対応し、車内やキャンプ場で氷代ゼロ生活を実現する定番モデル。",
+      "searchQuery": "車載冷蔵庫 コンプレッサー式 急速冷凍"
+    },
+    {
+      "name": "車中泊用ポータブル電源（300Wh〜500Wh）",
+      "description": "エンジン停止中も冷蔵庫を一晩中稼働させられる、コスパに優れた小型〜中型ポータブル電源。",
+      "searchQuery": "ポータブル電源 300Wh 車中泊"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"fridgePrice\">車載冷蔵庫の購入価格（円）</label>\n    <input type=\"number\" id=\"fridgePrice\" value=\"23000\" step=\"1000\" min=\"5000\" max=\"150000\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"iceCostPerTrip\">1回（1泊）あたりの氷・保冷剤代（円）</label>\n    <input type=\"number\" id=\"iceCostPerTrip\" value=\"600\" step=\"100\" min=\"0\" max=\"3000\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"grocerySavingPerTrip\">スーパー事前購入による飲食代差額（円/回）</label>\n    <input type=\"number\" id=\"grocerySavingPerTrip\" value=\"1400\" step=\"100\" min=\"0\" max=\"10000\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"tripFrequencyPerYear\">年間の車中泊・キャンプ・遠出回数（回/年）</label>\n    <input type=\"number\" id=\"tripFrequencyPerYear\" value=\"8\" step=\"1\" min=\"1\" max=\"100\" oninput=\"calculateBreakeven()\">\n  </div>\n  <div id=\"calcResult\" class=\"result-box\"></div>\n</div>",
+  "calculatorJs": "function calculateBreakeven() {\n  const price = parseFloat(document.getElementById('fridgePrice').value) || 0;\n  const iceCost = parseFloat(document.getElementById('iceCostPerTrip').value) || 0;\n  const grocerySaving = parseFloat(document.getElementById('grocerySavingPerTrip').value) || 0;\n  const frequency = parseFloat(document.getElementById('tripFrequencyPerYear').value) || 1;\n\n  const savingPerTrip = iceCost + grocerySaving;\n  const breakevenTrips = savingPerTrip > 0 ? Math.ceil(price / savingPerTrip) : 0;\n  const yearsToBreakeven = frequency > 0 && breakevenTrips > 0 ? (breakevenTrips / frequency).toFixed(1) : 0;\n  const threeYearNetSavings = (savingPerTrip * frequency * 3) - price;\n\n  const resultBox = document.getElementById('calcResult');\n  if (savingPerTrip <= 0) {\n    resultBox.innerHTML = '<div class=\"result-headline\">1回あたりの節約額を設定してください</div>';\n    return;\n  }\n\n  resultBox.innerHTML = `\n    <div class=\"result-headline\">\n      結論：<strong>約${breakevenTrips}回（約${yearsToBreakeven}年）</strong>の出動で元が取れます！\n    </div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>1回の合計節約額</span>\n        <strong>${savingPerTrip.toLocaleString()}円</strong>\n        <small>氷代 + 飲食調達差額</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>損益分岐点</span>\n        <strong>${breakevenTrips}回</strong>\n        <small>必要なお出かけ回数</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>3年間の実質トク額</span>\n        <strong style=\"color: ${threeYearNetSavings >= 0 ? '#10b981' : '#ef4444'}\">${threeYearNetSavings >= 0 ? '+' : ''}${threeYearNetSavings.toLocaleString()}円</strong>\n        <small>本体代償却後の純節約</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateBreakeven);",
+  "articleHtml": "<h2>車載冷蔵庫は贅沢品？実はクーラーボックスより圧倒的にコスパが高い理由</h2>\n<p>車中泊やキャンプ、長距離ドライブで「冷たい飲み物や食材」をキープする際、従来のクーラーボックスでは毎回板氷やロックアイスを購入する必要があります。しかし、車載冷蔵庫（コンプレッサー式）を導入すれば、氷代が完全にゼロになるだけでなく、旅行中の飲食コストを劇的に圧縮できます。</p>\n\n<h3>1. 毎回の「氷代」は年間で見るとバカにならない</h3>\n<p>クーラーボックスを使う場合、1泊2日の行程でコンビニの板氷やクラッシュアイスを2袋〜3袋購入するのが一般的です。1回あたり500〜800円の出費となり、月に1〜2回出かける人なら年間で1万円前後の「溶けて消える氷」にお金を払っている計算になります。車載冷蔵庫ならシガーソケットやポータブル電源から給電するだけで、このランニングコストが永続的にゼロになります。</p>\n\n<h3>2. 「道の駅・スーパー」活用で外食・コンビニ代が激減</h3>\n<p>クーラーボックスでは保冷力や水濡れが心配で買い控えがちな精肉・鮮魚・乳製品・要冷蔵のご当地スイーツも、冷蔵・冷凍設定ができる車載冷蔵庫があれば気兼ねなく購入できます。コンビニで割高なドリンクや弁当を買い足す回数が減り、現地の大型スーパーや直売所で安く美味しい食材を買い込めるため、1回の旅行あたり1,000円〜2,000円以上の節約効果が自然と生まれます。</p>\n\n<h3>3. 損益分岐点は何回？元を取るための選び方</h3>\n<p>現在主流の20L前後のコンプレッサー式車載冷蔵庫は、2万円前後から購入可能です。シミュレーターの通り、氷代と飲食代の節約を合わせれば1回あたり約2,000円浮くため、<strong>およそ10〜12回の利用で本体代金の元が取れる</strong>計算になります。月に1回程度のアウトドアやドライブを楽しむ方なら、約1年で投資回収が完了し、それ以降は使い続けるほど家計がお得になります。</p>",
+  "createdAt": "2026-12-25"
+}
