@@ -477,5 +477,41 @@
     ],
     "affiliateSearchQuery": "車載冷蔵庫 ポータブル コンプレッサー式",
     "status": "done"
+  },
+  {
+    "slug": "contact-lens-1day-vs-2week-cost-calc",
+    "title": "「1Day vs 2Week＋洗浄液」コンタクトレンズ維持費＆乗り換え損益分岐点シミュレーター",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "コンタクト 1day 2week コスト比較",
+      "コンタクトレンズ 維持費 計算",
+      "コンタクト 1day 2week どっちが安い"
+    ],
+    "affiliateSearchQuery": "コンタクトレンズ 洗浄液 ケア用品 まとめ買い",
+    "status": "done"
+  },
+  {
+    "slug": "cloth-diaper-vs-disposable-savings-calc",
+    "title": "布おむつ vs 紙おむつ 節約額＆初期費用・洗濯代ペイライン計算機",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "布おむつ 紙おむつ コスト比較",
+      "布おむつ 節約 計算",
+      "紙おむつ 年間費用"
+    ],
+    "affiliateSearchQuery": "布おむつ カバー 成形おむつ セット",
+    "status": "pending"
+  },
+  {
+    "slug": "kindle-ereader-payback-calculator",
+    "title": "電子書籍リーダー（Kindle等）は何冊読めば端末代の元が取れる？損益分岐点シミュレーター",
+    "category": "ガジェット・PC",
+    "targetKeywords": [
+      "Kindle 元が取れる 何冊",
+      "電子書籍リーダー 紙の本 コスト比較",
+      "Kindle 損益分岐点"
+    ],
+    "affiliateSearchQuery": "Kindle Paperwhite 電子書籍リーダー",
+    "status": "pending"
   }
 ]

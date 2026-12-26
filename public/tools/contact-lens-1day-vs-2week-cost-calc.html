@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>「1Day vs 2Week＋洗浄液」コンタクトレンズ維持費＆乗り換え損益分岐点シミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="1Dayと2Weekコンタクトレンズの年間維持費を徹底比較！洗浄液代や週の着用日数から、あなたにとってどちらが安いか・乗り換えるべき損益分岐点を瞬時にシミュレーションします。">
+  <meta name="keywords" content="コンタクト 1day 2week コスト比較, コンタクトレンズ 維持費 計算, コンタクト 1day 2week どっちが安い">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">暮らし・節約</span>
+      <h1>「1Day vs 2Week＋洗浄液」コンタクトレンズ維持費＆乗り換え損益分岐点シミュレーター</h1>
+      <p class="summary">1Dayと2Weekコンタクトレンズの年間維持費を徹底比較！洗浄液代や週の着用日数から、あなたにとってどちらが安いか・乗り換えるべき損益分岐点を瞬時にシミュレーションします。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="day1BoxPrice">1Dayレンズ 1箱(30枚入)の価格 (円)</label>
+    <input type="number" id="day1BoxPrice" value="2800" min="0" step="100" oninput="calculateLensCost()">
+  </div>
+  <div class="form-group">
+    <label for="week2BoxPrice">2Weekレンズ 1箱(6枚入)の価格 (円)</label>
+    <input type="number" id="week2BoxPrice" value="2200" min="0" step="100" oninput="calculateLensCost()">
+  </div>
+  <div class="form-group">
+    <label for="careCostMonthly">2Week用 洗浄液・ケア用品代 (1ヶ月分/円)</label>
+    <input type="number" id="careCostMonthly" value="700" min="0" step="50" oninput="calculateLensCost()">
+  </div>
+  <div class="form-group">
+    <label for="daysPerWeek">1週間あたりのコンタクト着用日数</label>
+    <select id="daysPerWeek" onchange="calculateLensCost()">
+      <option value="1">週1日（週末のみ等）</option>
+      <option value="2">週2日</option>
+      <option value="3">週3日</option>
+      <option value="4">週4日</option>
+      <option value="5" selected>週5日（平日のみ）</option>
+      <option value="6">週6日</option>
+      <option value="7">週7日（毎日装着）</option>
+    </select>
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">コンタクトレンズ洗浄液・保存液 まとめ買いセット</div>
+        <p class="aff-item-desc">2Week派の維持費を大幅削減！大容量マルチパーパスソリューションで1ヶ月あたりのケア代を最小限に抑えられます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%B3%E3%83%B3%E3%82%BF%E3%82%AF%E3%83%88%20%E6%B4%97%E6%B5%84%E6%B6%B2%20%E5%A4%A7%E5%AE%B9%E9%87%8F%20%E3%81%BE%E3%81%A8%E3%82%81%E8%B2%B7%E3%81%84&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">超音波コンタクトレンズ洗浄器</div>
+        <p class="aff-item-desc">手こすり洗いの手間を減らし、タンパク汚れをしっかり除去。2Weekレンズの装用感を維持し長持ちさせます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%B3%E3%83%B3%E3%82%BF%E3%82%AF%E3%83%88%E3%83%AC%E3%83%B3%E3%82%BA%20%E8%B6%85%E9%9F%B3%E6%B3%A2%E6%B4%97%E6%B5%84%E6%A9%9F&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>1Dayと2Week、本当に安いのはどっち？</h2><p>コンタクトレンズを選ぶ際、最も気になるのが「年間でどれくらいお金がかかるのか」という維持費の問題です。「2Weekの方がコスパが良い」とよく言われますが、実は<strong>「週に何日装着するか」</strong>や<strong>「ケア用品（洗浄液・保存液）の代金」</strong>を含めて計算すると、必ずしも2Weekが安くなるとは限りません。</p><h2>維持費計算で見落とされがちな「3つのポイント」</h2><h3>1. 2Weekは開封したら装着しなくても14日で交換</h3><p>2Weekレンズは「14回使える」のではなく「開封から14日間使える」というルールです。つまり、週に2〜3日しかコンタクトを使わない方でも、2週間経過すれば破棄しなければなりません。そのため着用日数が少ない人ほど、1Dayの方が無駄なく経済的になります。</p><h3>2. 洗浄液・ケア用品の継続コスト</h3><p>2Weekを使用する場合、毎日のこすり洗いや消毒に必要な洗浄液・保存液のコストが発生します。一般的なマルチパーパスソリューション（MPS）や過酸化水素系消毒液は、1ヶ月あたり500円〜1,000円程度かかります。年間では6,000円〜12,000円前後の出費となり、無視できない金額です。</p><h3>3. 破損・紛失リスク</h3><p>2Weekレンズを装着後数日で破棄・紛失してしまった場合、1枚あたりの損失が大きくなります。1Dayであれば予備を持ち歩くだけで済み、トラブル時の損失も小さく抑えられます。</p><h2>タイプ別おすすめ：あなたに合うコンタクトの選び方</h2><h3>1Dayが向いている人</h3><ul><li>週4日以下しかコンタクトを着用しない（休日のみ、運動時のみなど）</li><li>毎日の洗浄・ケアの手間をなくしたい</li><li>アレルギー体質や目が乾きやすく、常に清潔なレンズを使いたい</li></ul><h3>2Weekが向いている人</h3><ul><li>週5日以上（ほぼ毎日）コンタクトを着用する</li><li>洗浄液をまとめ買いしてケア用品代を安く抑えられる</li><li>毎日のレンズケアを苦に感じない</li></ul><h2>まとめ：洗浄液のまとめ買いや定期購入でお得に運用しよう</h2><p>上記シミュレーターで計算した通り、毎日使う方なら2Weekの方が年間数万円単位で節約できるケースが多いです。2Week派の方は、洗浄液やケースなどのケア用品をネット通販でまとめ買いすることで、さらに維持費を削ることができます。ご自身のライフスタイルと着用頻度に合わせた最適なタイプを選びましょう。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/car-refrigerator-road-trip-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>車載冷蔵庫は車中泊・キャンプ何回で元が取れる？コンビニ代＆氷代節約シミュレーター</h3>
+        <p>車載冷蔵庫（ポータブル冷蔵庫）の導入コストは、キャンプや車中泊で何回使えば回収できる？氷代・コンビニ食材代の節約額から損益分岐点を瞬時に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/smart-remote-standby-power-savings.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>スマートリモコンは何年で元が取れる？エアコン消し忘れ防止＆節電シミュレーター</h3>
+        <p>スマートリモコン（SwitchBot等）の導入費用は何年で回収できる？エアコンの消し忘れ防止やタイマー制御による年間節約額と、投資回収期間（損益分岐点）を瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/vacuum-sealer-food-savings-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>真空パック機は何ヶ月で元が取れる？食材まとめ買い＆フードロス削減シミュレーター</h3>
+        <p>真空パック機（フードセーバー等）の本体代や袋のコストと、まとめ買い・フードロス削減による節約額を比較。何ヶ月で元が取れて年間いくら食費が浮くのかを瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/sous-vide-cooker-savings-breakeven.html">
+        <span class="category-badge">キッチン・調理家電</span>
+        <h3>低温調理器（サラダチキン自作）損益分岐点シミュレーター｜市販品比較で本体代は何食で元が取れる？</h3>
+        <p>コンビニのサラダチキンを低温調理器での自作に切り替えると本体代は何食・何ヶ月で回収できる？電気代や耐熱ポリ袋代も含めたリアルな差額と損益分岐点を瞬時に逆算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/motorcycle-commute-vs-transit-breakeven.html">
+        <span class="category-badge">乗り物・交通</span>
+        <h3>原付二種（125cc）通勤シミュレーター｜電車定期代との比較・年間維持費と本体回収期間計算</h3>
+        <p>電車定期代と125cc（原付二種）通勤の総コストを徹底比較！ガソリン代・駐輪場・任意保険・税金を含めた年間維持費の差額と、車両購入費用を何ヶ月で回収できるかを即座に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/automatic-cat-litter-box-breakeven.html">
+        <span class="category-badge">暮らし・ペット</span>
+        <h3>自動猫トイレ損益分岐シミュレーター｜手動掃除の時間価値・猫砂コストから元が取れる期間を逆算</h3>
+        <p>高価な自動猫トイレは本当に元が取れる？日々の掃除にかける「自分の時給」と猫砂の節約効果から実質的な損益分岐点を瞬時に算出。購入前のコスパ判定に役立ちます。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateLensCost() {
+  const day1BoxPrice = parseFloat(document.getElementById('day1BoxPrice').value) || 0;
+  const week2BoxPrice = parseFloat(document.getElementById('week2BoxPrice').value) || 0;
+  const careCostMonthly = parseFloat(document.getElementById('careCostMonthly').value) || 0;
+  const daysPerWeek = parseFloat(document.getElementById('daysPerWeek').value) || 0;
+
+  const day1CostPerDayBoth = (day1BoxPrice / 30) * 2;
+  const day1AnnualCost = Math.round(day1CostPerDayBoth * daysPerWeek * 52.1429);
+
+  const week2CostPerDayBoth = (week2BoxPrice / 6) * 2 / 14;
+  const week2AnnualLensCost = week2CostPerDayBoth * 365;
+  const week2AnnualCareCost = careCostMonthly * 12;
+  const week2AnnualCost = Math.round(week2AnnualLensCost + week2AnnualCareCost);
+
+  const diff = day1AnnualCost - week2AnnualCost;
+  const breakEvenDays = (day1CostPerDayBoth > 0) ? (week2AnnualCost / (day1CostPerDayBoth * 52.1429)) : 0;
+
+  let resultMessage = '';
+  if (diff > 0) {
+    resultMessage = `2Weekの方が年間 <strong>${diff.toLocaleString()}円</strong> お得！`;
+  } else if (diff < 0) {
+    resultMessage = `1Dayの方が年間 <strong>${Math.abs(diff).toLocaleString()}円</strong> お得！`;
+  } else {
+    resultMessage = `1Dayと2Weekの年間コストは<strong>同等</strong>です`;
+  }
+
+  const resultElement = document.getElementById('calcResult');
+  resultElement.innerHTML = `
+    <div class="result-headline">結論：${resultMessage}</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>1Day 年間コスト</span>
+        <strong>${day1AnnualCost.toLocaleString()}円</strong>
+        <small>週${daysPerWeek}日装着時のレンズ代</small>
+      </div>
+      <div class="metric-card">
+        <span>2Week 年間コスト</span>
+        <strong>${week2AnnualCost.toLocaleString()}円</strong>
+        <small>レンズ代＋ケア用品(${Math.round(week2AnnualCareCost).toLocaleString()}円)</small>
+      </div>
+      <div class="metric-card">
+        <span>損益分岐点</span>
+        <strong>週 ${breakEvenDays > 7 ? '> 7' : breakEvenDays.toFixed(1)} 日</strong>
+        <small>${breakEvenDays > 7 ? '1Dayがお得' : '以上使うなら2Weekが得'}</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateLensCost);
+  </script>
+</body>
+</html>
