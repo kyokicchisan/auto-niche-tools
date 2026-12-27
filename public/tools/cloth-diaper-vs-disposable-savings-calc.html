@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>布おむつ vs 紙おむつ 節約額＆初期費用・洗濯代ペイライン計算機 | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="紙おむつと布おむつで実際どれくらい費用が変わる？初期費用や洗濯代、日中だけ布にするハイブリッド利用まで含めた実質トータルコストと元が取れる月数を即座に試算します。">
+  <meta name="keywords" content="布おむつ 紙おむつ コスト比較, 布おむつ 節約 計算, 紙おむつ 年間費用">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">暮らし・節約</span>
+      <h1>布おむつ vs 紙おむつ 節約額＆初期費用・洗濯代ペイライン計算機</h1>
+      <p class="summary">紙おむつと布おむつで実際どれくらい費用が変わる？初期費用や洗濯代、日中だけ布にするハイブリッド利用まで含めた実質トータルコストと元が取れる月数を即座に試算します。</p>
+      
+      <div class="calc-grid"><div class="form-group"><label for="diaperPeriod">おむつ使用予定期間（月）</label><input type="number" id="diaperPeriod" value="24" min="6" max="48" step="1" oninput="calculateDiaperCost()"></div><div class="form-group"><label for="dailyChanges">1日の平均交換回数（回）</label><input type="number" id="dailyChanges" value="7" min="3" max="15" step="1" oninput="calculateDiaperCost()"></div><div class="form-group"><label for="disposablePrice">紙おむつ1枚あたりの平均単価（円）</label><input type="number" id="disposablePrice" value="25" min="15" max="50" step="1" oninput="calculateDiaperCost()"></div><div class="form-group"><label for="clothRatio">布おむつの利用割合</label><select id="clothRatio" onchange="calculateDiaperCost()"><option value="1.0">完全布おむつ（100%布）</option><option value="0.7" selected>日中布・夜＆外出は紙（約70%布）</option><option value="0.5">半々ハイブリッド（約50%布）</option></select></div><div class="form-group"><label for="initialCost">布おむつ初期導入費用（円）</label><input type="number" id="initialCost" value="15000" min="3000" max="50000" step="1000" oninput="calculateDiaperCost()"></div><div class="form-group"><label for="dailyLaundryCost">布おむつの1日あたり洗濯・水道光熱費（円）</label><input type="number" id="dailyLaundryCost" value="35" min="10" max="100" step="5" oninput="calculateDiaperCost()"></div></div><div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">成形布おむつ＆防水カバー スターターセット</div>
+        <p class="aff-item-desc">折る手間がなく洗濯後も乾きやすい成形おむつと、サイズ調整可能な外カバーのセット。初期投資を抑えつつスムーズに布おむつ育児を開始できます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E5%B8%83%E3%81%8A%E3%82%80%E3%81%A4%20%E6%88%90%E5%BD%A2%E3%81%8A%E3%82%80%E3%81%A4%20%E3%82%AB%E3%83%90%E3%83%BC%20%E3%82%BB%E3%83%83%E3%83%88&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">つけ置き洗い用 密閉バケツ＆セスキ炭酸ソーダ</div>
+        <p class="aff-item-desc">布おむつのニオイ漏れを防ぐパッキン付きバケツと、汚れ落ちを劇的に向上させるアルカリ洗剤。日々の洗濯負担を最小限にする必須アイテムです。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E5%B8%83%E3%81%8A%E3%82%80%E3%81%A4%20%E3%81%A4%E3%81%91%E7%BD%AE%E3%81%8D%20%E3%83%90%E3%82%B1%E3%83%84%20%E3%82%BB%E3%82%B9%E3%82%AD%E7%82%AD%E9%85%B8%E3%82%BD%E3%83%BC%E3%83%80&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>布おむつと紙おむつのトータルコスト比較</h2><p>赤ちゃんが産まれてからおむつが外れるまでの約2〜3年間、紙おむつを使い続けると累計費用は<strong>10万円〜15万円以上</strong>に達します。一方、布おむつは「初期費用が高く、洗濯代がかかる」というイメージを持たれがちですが、適切に運用すれば半分以下のコストに抑えることが可能です。</p><h3>紙おむつの年間費用と内訳</h3><p>新生児期は1日10〜12回、1歳前後でも1日6〜8回の交換が必要です。テープ型やパンツ型、メーカーによって異なりますが、1枚あたり約20〜30円。1日あたり150〜250円、<strong>月額4,500〜7,500円</strong>、年間では約5万〜9万円の出費が継続します。</p><h3>布おむつにかかる初期費用とランニングコスト</h3><p>布おむつ運用で必要な初期投資は以下の通りです。</p><ul><li><strong>おむつカバー（4〜6枚）：</strong>約4,000〜8,000円</li><li><strong>輪おむつまたは成形おむつ（20〜30枚）：</strong>約5,000〜10,000円</li><li><strong>つけ置きバケツ・洗剤等：</strong>約2,000〜3,000円</li></ul><p>初期投資の目安は合計15,000円前後です。日々のランニングコストとしては洗濯機の水道代・電気代・洗剤代が発生しますが、他の洗濯物と一緒に洗う・まとめ洗いする工夫により、1日あたり約30〜40円（月額約1,000円）程度に収まります。</p><h2>無理なく節約を成功させる「ハイブリッド併用」のすすめ</h2><p>布おむつで最も挫折しやすい理由は「完全移行による洗濯負担や外出時の荷物増加」です。現在主流となっているのは、<strong>日中の在宅時のみ布おむつを使い、夜間や外出時は紙おむつを使うハイブリッドスタイル</strong>です。</p><h3>ハイブリッド運用のメリット</h3><p>日中だけ布にする（全体の約60〜70%を布にする）だけでも、紙おむつの消費量は劇的に減少し、<strong>約半年〜8ヶ月程度で初期費用を回収</strong>できます。2人目、3人目の子どもが生まれた場合はカバーやおむつ生地を再利用できるため、節約効果はさらに倍増します。</p><p>本シミュレーターに現在想定している使用期間や交換頻度を入力し、ご家庭のライフスタイルに合った最適なバランスを見つけてみてください。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/contact-lens-1day-vs-2week-cost-calc.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>「1Day vs 2Week＋洗浄液」コンタクトレンズ維持費＆乗り換え損益分岐点シミュレーター</h3>
+        <p>1Dayと2Weekコンタクトレンズの年間維持費を徹底比較！洗浄液代や週の着用日数から、あなたにとってどちらが安いか・乗り換えるべき損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/car-refrigerator-road-trip-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>車載冷蔵庫は車中泊・キャンプ何回で元が取れる？コンビニ代＆氷代節約シミュレーター</h3>
+        <p>車載冷蔵庫（ポータブル冷蔵庫）の導入コストは、キャンプや車中泊で何回使えば回収できる？氷代・コンビニ食材代の節約額から損益分岐点を瞬時に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/smart-remote-standby-power-savings.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>スマートリモコンは何年で元が取れる？エアコン消し忘れ防止＆節電シミュレーター</h3>
+        <p>スマートリモコン（SwitchBot等）の導入費用は何年で回収できる？エアコンの消し忘れ防止やタイマー制御による年間節約額と、投資回収期間（損益分岐点）を瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/vacuum-sealer-food-savings-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>真空パック機は何ヶ月で元が取れる？食材まとめ買い＆フードロス削減シミュレーター</h3>
+        <p>真空パック機（フードセーバー等）の本体代や袋のコストと、まとめ買い・フードロス削減による節約額を比較。何ヶ月で元が取れて年間いくら食費が浮くのかを瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/sous-vide-cooker-savings-breakeven.html">
+        <span class="category-badge">キッチン・調理家電</span>
+        <h3>低温調理器（サラダチキン自作）損益分岐点シミュレーター｜市販品比較で本体代は何食で元が取れる？</h3>
+        <p>コンビニのサラダチキンを低温調理器での自作に切り替えると本体代は何食・何ヶ月で回収できる？電気代や耐熱ポリ袋代も含めたリアルな差額と損益分岐点を瞬時に逆算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/motorcycle-commute-vs-transit-breakeven.html">
+        <span class="category-badge">乗り物・交通</span>
+        <h3>原付二種（125cc）通勤シミュレーター｜電車定期代との比較・年間維持費と本体回収期間計算</h3>
+        <p>電車定期代と125cc（原付二種）通勤の総コストを徹底比較！ガソリン代・駐輪場・任意保険・税金を含めた年間維持費の差額と、車両購入費用を何ヶ月で回収できるかを即座に自動計算します。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateDiaperCost() {
+  const periodMonths = parseFloat(document.getElementById('diaperPeriod').value) || 24;
+  const dailyChanges = parseFloat(document.getElementById('dailyChanges').value) || 7;
+  const disposablePrice = parseFloat(document.getElementById('disposablePrice').value) || 25;
+  const clothRatio = parseFloat(document.getElementById('clothRatio').value) || 0.7;
+  const initialCost = parseFloat(document.getElementById('initialCost').value) || 15000;
+  const dailyLaundryCost = parseFloat(document.getElementById('dailyLaundryCost').value) || 35;
+
+  const totalDays = periodMonths * 30.4;
+  const allDisposableTotal = Math.round(totalDays * dailyChanges * disposablePrice);
+
+  const clothDiaperChanges = dailyChanges * clothRatio;
+  const remainingDisposableChanges = dailyChanges * (1 - clothRatio);
+
+  const clothPlanLaundryTotal = Math.round(totalDays * dailyLaundryCost);
+  const clothPlanDisposableTotal = Math.round(totalDays * remainingDisposableChanges * disposablePrice);
+  const clothPlanTotal = Math.round(initialCost + clothPlanLaundryTotal + clothPlanDisposableTotal);
+
+  const totalSavings = allDisposableTotal - clothPlanTotal;
+
+  const dailySavings = (clothDiaperChanges * disposablePrice) - dailyLaundryCost;
+  let paybackMonths = 0;
+  if (dailySavings > 0) {
+    paybackMonths = (initialCost / (dailySavings * 30.4)).toFixed(1);
+  } else {
+    paybackMonths = -1;
+  }
+
+  const resultBox = document.getElementById('calcResult');
+  if (totalSavings > 0) {
+    resultBox.innerHTML = `
+      <div class="result-headline">結論：布おむつ導入で約<strong>${totalSavings.toLocaleString()}円</strong>の節約になります</div>
+      <div class="metrics-row">
+        <div class="metric-card">
+          <span>全紙おむつ運用</span>
+          <strong>${allDisposableTotal.toLocaleString()}円</strong>
+          <small>約${Math.round(allDisposableTotal / (periodMonths / 12)).toLocaleString()}円/年</small>
+        </div>
+        <div class="metric-card">
+          <span>布併用トータル費用</span>
+          <strong>${clothPlanTotal.toLocaleString()}円</strong>
+          <small>初期費+洗濯代+併用紙代</small>
+        </div>
+        <div class="metric-card">
+          <span>元が取れる目安</span>
+          <strong>約${paybackMonths}ヶ月</strong>
+          <small>初期投資の回収時期</small>
+        </div>
+      </div>
+    `;
+  } else {
+    resultBox.innerHTML = `
+      <div class="result-headline">結論：現在の設定では<strong>紙おむつ中心の方が${Math.abs(totalSavings).toLocaleString()}円お得</strong>です</div>
+      <div class="metrics-row">
+        <div class="metric-card">
+          <span>全紙おむつ費用</span>
+          <strong>${allDisposableTotal.toLocaleString()}円</strong>
+          <small>期間総額</small>
+        </div>
+        <div class="metric-card">
+          <span>布運用費用</span>
+          <strong>${clothPlanTotal.toLocaleString()}円</strong>
+          <small>初期費+洗濯代含む</small>
+        </div>
+        <div class="metric-card">
+          <span>回収可否</span>
+          <strong>回収不可</strong>
+          <small>使用頻度または期間を要見直し</small>
+        </div>
+      </div>
+    `;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', calculateDiaperCost);
+  </script>
+</body>
+</html>
