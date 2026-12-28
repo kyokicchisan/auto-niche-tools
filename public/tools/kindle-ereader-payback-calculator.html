@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電子書籍リーダー（Kindle等）は何冊読めば端末代の元が取れる？損益分岐点シミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="Kindleなどの電子書籍リーダーを買っても元は取れる？端末価格・紙の本との差額・読書ペースから、端末代の元が取れる必要冊数と回収期間（損益分岐点）を即座に自動計算します。">
+  <meta name="keywords" content="Kindle 元が取れる 何冊, 電子書籍リーダー 紙の本 コスト比較, Kindle 損益分岐点">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">ガジェット・PC</span>
+      <h1>電子書籍リーダー（Kindle等）は何冊読めば端末代の元が取れる？損益分岐点シミュレーター</h1>
+      <p class="summary">Kindleなどの電子書籍リーダーを買っても元は取れる？端末価格・紙の本との差額・読書ペースから、端末代の元が取れる必要冊数と回収期間（損益分岐点）を即座に自動計算します。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="devicePrice">購入予定の端末価格 (円)</label>
+    <input type="number" id="devicePrice" value="27980" step="500" min="0" oninput="calculatePayback()">
+  </div>
+  <div class="form-group">
+    <label for="bookPrice">よく読む本の平均定価 (円/冊)</label>
+    <input type="number" id="bookPrice" value="1600" step="50" min="100" oninput="calculatePayback()">
+  </div>
+  <div class="form-group">
+    <label for="discountRate">電子書籍の平均割引・還元率 (%)</label>
+    <select id="discountRate" onchange="calculatePayback()">
+      <option value="10">10% (通常セール・定価差のみ)</option>
+      <option value="20" selected>20% (ポイント還元＋プチセール平均)</option>
+      <option value="35">35% (大型セール・まとめ買い併用)</option>
+      <option value="50">50% (半額セール・Kindle本中心)</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="monthlyBooks">月に読む本の平均冊数 (冊)</label>
+    <input type="number" id="monthlyBooks" value="3" step="1" min="1" max="100" oninput="calculatePayback()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">Kindle Paperwhite (16GB)</div>
+        <p class="aff-item-desc">6.8インチ大画面・防水・色調調節ライト搭載でコスパ抜群の電子書籍リーダー定番モデル。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=Kindle%20Paperwhite&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">Kindle Unlimited 読み放題サービス</div>
+        <p class="aff-item-desc">月額980円で200万冊以上が読み放題。月に1〜2冊読めばそれだけで元が取れる最強の併用プラン。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=Kindle%20Unlimited&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>Kindleなどの電子書籍リーダーは本当に元が取れる？損益分岐点の真実</h2><p>「Kindle端末は便利そうだけど、2〜3万円も出して元が取れるのか？」と悩む方は非常に多いです。結論から言うと、<strong>月に2〜3冊以上の本やビジネス書・漫画を読む習慣があるなら、1〜2年以内にほぼ確実に端末代の元が取れます。</strong></p><p>本シミュレーターでは、紙の本とKindle（電子書籍）の実質的な価格差をもとに、何冊読めば購入代金を回収できるのかを簡単に算出できます。</p><h3>電子書籍で本代が浮く主な理由</h3><p>紙の本に比べてKindle本がお得になる理由は主に3つあります。</p><ul><li><strong>定価そのものが安い：</strong>多くの電子書籍は、印刷・物流コストがかからないため紙の定価より5〜10%ほど安く設定されています。</li><li><strong>頻繁なセールとポイント還元：</strong>Amazonでは「最大50%ポイント還元」や「Kindle日替わり・月替わりセール」が定期開催されており、実質20〜40%オフで購入できるチャンスが豊富です。</li><li><strong>買いに行く交通費や時間の削減：</strong>書店に行く往復の手間や送料がかからないのも隠れたコストメリットです。</li></ul><h3>損益分岐点を早めるためのコツ</h3><p>端末代の回収をさらに早めるなら、以下の工夫を取り入れるのがおすすめです。</p><ol><li><strong>大型セール（プライムデー等）で端末自体を安く買う：</strong>端末購入価格が下がれば、その分回収に必要な冊数が大幅に減ります。</li><li><strong>Kindle Unlimited（読み放題）を組み合わせる：</strong>月額980円で200万冊以上が対象となるため、月に新書や実用書を2冊読むだけで毎月数千円単位の節約になります。</li><li><strong>本棚のスペース代（家賃）を削減する：</strong>数百冊の本を収納するための本棚や部屋の専有面積をゼロにできる価値は、金額以上のメリットをもたらします。</li></ol>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/cloth-diaper-vs-disposable-savings-calc.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>布おむつ vs 紙おむつ 節約額＆初期費用・洗濯代ペイライン計算機</h3>
+        <p>紙おむつと布おむつで実際どれくらい費用が変わる？初期費用や洗濯代、日中だけ布にするハイブリッド利用まで含めた実質トータルコストと元が取れる月数を即座に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/contact-lens-1day-vs-2week-cost-calc.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>「1Day vs 2Week＋洗浄液」コンタクトレンズ維持費＆乗り換え損益分岐点シミュレーター</h3>
+        <p>1Dayと2Weekコンタクトレンズの年間維持費を徹底比較！洗浄液代や週の着用日数から、あなたにとってどちらが安いか・乗り換えるべき損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/car-refrigerator-road-trip-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>車載冷蔵庫は車中泊・キャンプ何回で元が取れる？コンビニ代＆氷代節約シミュレーター</h3>
+        <p>車載冷蔵庫（ポータブル冷蔵庫）の導入コストは、キャンプや車中泊で何回使えば回収できる？氷代・コンビニ食材代の節約額から損益分岐点を瞬時に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/smart-remote-standby-power-savings.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>スマートリモコンは何年で元が取れる？エアコン消し忘れ防止＆節電シミュレーター</h3>
+        <p>スマートリモコン（SwitchBot等）の導入費用は何年で回収できる？エアコンの消し忘れ防止やタイマー制御による年間節約額と、投資回収期間（損益分岐点）を瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/vacuum-sealer-food-savings-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>真空パック機は何ヶ月で元が取れる？食材まとめ買い＆フードロス削減シミュレーター</h3>
+        <p>真空パック機（フードセーバー等）の本体代や袋のコストと、まとめ買い・フードロス削減による節約額を比較。何ヶ月で元が取れて年間いくら食費が浮くのかを瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/sous-vide-cooker-savings-breakeven.html">
+        <span class="category-badge">キッチン・調理家電</span>
+        <h3>低温調理器（サラダチキン自作）損益分岐点シミュレーター｜市販品比較で本体代は何食で元が取れる？</h3>
+        <p>コンビニのサラダチキンを低温調理器での自作に切り替えると本体代は何食・何ヶ月で回収できる？電気代や耐熱ポリ袋代も含めたリアルな差額と損益分岐点を瞬時に逆算します。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculatePayback() {
+  const devicePrice = parseFloat(document.getElementById('devicePrice').value) || 0;
+  const bookPrice = parseFloat(document.getElementById('bookPrice').value) || 0;
+  const discountRate = (parseFloat(document.getElementById('discountRate').value) || 0) / 100;
+  const monthlyBooks = parseFloat(document.getElementById('monthlyBooks').value) || 1;
+
+  const savingsPerBook = bookPrice * discountRate;
+  
+  let breakEvenBooks = 0;
+  let breakEvenMonths = 0;
+  let yearlySavings = 0;
+
+  if (savingsPerBook > 0) {
+    breakEvenBooks = Math.ceil(devicePrice / savingsPerBook);
+    breakEvenMonths = (breakEvenBooks / monthlyBooks).toFixed(1);
+    yearlySavings = Math.round((savingsPerBook * monthlyBooks * 12) - (devicePrice / 3)); // 3年償却換算での年間純利益
+  }
+
+  const resultBox = document.getElementById('calcResult');
+  if (!resultBox) return;
+
+  resultBox.innerHTML = `
+    <div class="result-headline">
+      結論：あと<strong>${breakEvenBooks.toLocaleString()}冊</strong>（約<strong>${breakEvenMonths}ヶ月</strong>）で端末代の元が取れます！
+    </div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>1冊あたりの浮く金額</span>
+        <strong>約${Math.round(savingsPerBook).toLocaleString()}円</strong>
+        <small>紙の本との実質差額</small>
+      </div>
+      <div class="metric-card">
+        <span>回収に必要な冊数</span>
+        <strong>${breakEvenBooks.toLocaleString()}冊</strong>
+        <small>損益分岐点となる購入数</small>
+      </div>
+      <div class="metric-card">
+        <span>回収までの期間</span>
+        <strong>約${breakEvenMonths}ヶ月</strong>
+        <small>月${monthlyBooks}冊ペースの場合</small>
+      </div>
+      <div class="metric-card">
+        <span>3年間利用時の実質得額</span>
+        <strong>約${Math.max(0, Math.round(savingsPerBook * monthlyBooks * 36 - devicePrice)).toLocaleString()}円</strong>
+        <small>端末代を引いた純節約額</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculatePayback);
+  </script>
+</body>
+</html>

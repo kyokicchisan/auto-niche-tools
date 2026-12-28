@@ -1,0 +1,28 @@
+{
+  "slug": "kindle-ereader-payback-calculator",
+  "title": "電子書籍リーダー（Kindle等）は何冊読めば端末代の元が取れる？損益分岐点シミュレーター",
+  "category": "ガジェット・PC",
+  "summary": "Kindleなどの電子書籍リーダーを買っても元は取れる？端末価格・紙の本との差額・読書ペースから、端末代の元が取れる必要冊数と回収期間（損益分岐点）を即座に自動計算します。",
+  "targetKeywords": [
+    "Kindle 元が取れる 何冊",
+    "電子書籍リーダー 紙の本 コスト比較",
+    "Kindle 損益分岐点"
+  ],
+  "affiliateSearchQuery": "Kindle Paperwhite 電子書籍リーダー",
+  "affiliateRecommendations": [
+    {
+      "name": "Kindle Paperwhite (16GB)",
+      "description": "6.8インチ大画面・防水・色調調節ライト搭載でコスパ抜群の電子書籍リーダー定番モデル。",
+      "searchQuery": "Kindle Paperwhite"
+    },
+    {
+      "name": "Kindle Unlimited 読み放題サービス",
+      "description": "月額980円で200万冊以上が読み放題。月に1〜2冊読めばそれだけで元が取れる最強の併用プラン。",
+      "searchQuery": "Kindle Unlimited"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"devicePrice\">購入予定の端末価格 (円)</label>\n    <input type=\"number\" id=\"devicePrice\" value=\"27980\" step=\"500\" min=\"0\" oninput=\"calculatePayback()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"bookPrice\">よく読む本の平均定価 (円/冊)</label>\n    <input type=\"number\" id=\"bookPrice\" value=\"1600\" step=\"50\" min=\"100\" oninput=\"calculatePayback()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"discountRate\">電子書籍の平均割引・還元率 (%)</label>\n    <select id=\"discountRate\" onchange=\"calculatePayback()\">\n      <option value=\"10\">10% (通常セール・定価差のみ)</option>\n      <option value=\"20\" selected>20% (ポイント還元＋プチセール平均)</option>\n      <option value=\"35\">35% (大型セール・まとめ買い併用)</option>\n      <option value=\"50\">50% (半額セール・Kindle本中心)</option>\n    </select>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"monthlyBooks\">月に読む本の平均冊数 (冊)</label>\n    <input type=\"number\" id=\"monthlyBooks\" value=\"3\" step=\"1\" min=\"1\" max=\"100\" oninput=\"calculatePayback()\">\n  </div>\n</div>\n<div id=\"calcResult\" class=\"result-box\"></div>",
+  "calculatorJs": "function calculatePayback() {\n  const devicePrice = parseFloat(document.getElementById('devicePrice').value) || 0;\n  const bookPrice = parseFloat(document.getElementById('bookPrice').value) || 0;\n  const discountRate = (parseFloat(document.getElementById('discountRate').value) || 0) / 100;\n  const monthlyBooks = parseFloat(document.getElementById('monthlyBooks').value) || 1;\n\n  const savingsPerBook = bookPrice * discountRate;\n  \n  let breakEvenBooks = 0;\n  let breakEvenMonths = 0;\n  let yearlySavings = 0;\n\n  if (savingsPerBook > 0) {\n    breakEvenBooks = Math.ceil(devicePrice / savingsPerBook);\n    breakEvenMonths = (breakEvenBooks / monthlyBooks).toFixed(1);\n    yearlySavings = Math.round((savingsPerBook * monthlyBooks * 12) - (devicePrice / 3)); // 3年償却換算での年間純利益\n  }\n\n  const resultBox = document.getElementById('calcResult');\n  if (!resultBox) return;\n\n  resultBox.innerHTML = `\n    <div class=\"result-headline\">\n      結論：あと<strong>${breakEvenBooks.toLocaleString()}冊</strong>（約<strong>${breakEvenMonths}ヶ月</strong>）で端末代の元が取れます！\n    </div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>1冊あたりの浮く金額</span>\n        <strong>約${Math.round(savingsPerBook).toLocaleString()}円</strong>\n        <small>紙の本との実質差額</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>回収に必要な冊数</span>\n        <strong>${breakEvenBooks.toLocaleString()}冊</strong>\n        <small>損益分岐点となる購入数</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>回収までの期間</span>\n        <strong>約${breakEvenMonths}ヶ月</strong>\n        <small>月${monthlyBooks}冊ペースの場合</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>3年間利用時の実質得額</span>\n        <strong>約${Math.max(0, Math.round(savingsPerBook * monthlyBooks * 36 - devicePrice)).toLocaleString()}円</strong>\n        <small>端末代を引いた純節約額</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculatePayback);",
+  "articleHtml": "<h2>Kindleなどの電子書籍リーダーは本当に元が取れる？損益分岐点の真実</h2><p>「Kindle端末は便利そうだけど、2〜3万円も出して元が取れるのか？」と悩む方は非常に多いです。結論から言うと、<strong>月に2〜3冊以上の本やビジネス書・漫画を読む習慣があるなら、1〜2年以内にほぼ確実に端末代の元が取れます。</strong></p><p>本シミュレーターでは、紙の本とKindle（電子書籍）の実質的な価格差をもとに、何冊読めば購入代金を回収できるのかを簡単に算出できます。</p><h3>電子書籍で本代が浮く主な理由</h3><p>紙の本に比べてKindle本がお得になる理由は主に3つあります。</p><ul><li><strong>定価そのものが安い：</strong>多くの電子書籍は、印刷・物流コストがかからないため紙の定価より5〜10%ほど安く設定されています。</li><li><strong>頻繁なセールとポイント還元：</strong>Amazonでは「最大50%ポイント還元」や「Kindle日替わり・月替わりセール」が定期開催されており、実質20〜40%オフで購入できるチャンスが豊富です。</li><li><strong>買いに行く交通費や時間の削減：</strong>書店に行く往復の手間や送料がかからないのも隠れたコストメリットです。</li></ul><h3>損益分岐点を早めるためのコツ</h3><p>端末代の回収をさらに早めるなら、以下の工夫を取り入れるのがおすすめです。</p><ol><li><strong>大型セール（プライムデー等）で端末自体を安く買う：</strong>端末購入価格が下がれば、その分回収に必要な冊数が大幅に減ります。</li><li><strong>Kindle Unlimited（読み放題）を組み合わせる：</strong>月額980円で200万冊以上が対象となるため、月に新書や実用書を2冊読むだけで毎月数千円単位の節約になります。</li><li><strong>本棚のスペース代（家賃）を削減する：</strong>数百冊の本を収納するための本棚や部屋の専有面積をゼロにできる価値は、金額以上のメリットをもたらします。</li></ol>",
+  "createdAt": "2026-12-28"
+}
