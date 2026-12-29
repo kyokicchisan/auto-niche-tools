@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家庭用精米機は何年で元が取れる？玄米まとめ買いvs白米購入の損益分岐点シミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="家庭用精米機の購入で本当に節約できるのか？玄米30kgまとめ買いと市販白米の価格差、精米による目減り（約10%）や電気代まで加味し、本体代の元が取れる期間と年間節約額を瞬時に計算します。">
+  <meta name="keywords" content="家庭用精米機 元が取れる, 精米機 コスパ 比較, 玄米 白米 どっちが得">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">暮らし・節約</span>
+      <h1>家庭用精米機は何年で元が取れる？玄米まとめ買いvs白米購入の損益分岐点シミュレーター</h1>
+      <p class="summary">家庭用精米機の購入で本当に節約できるのか？玄米30kgまとめ買いと市販白米の価格差、精米による目減り（約10%）や電気代まで加味し、本体代の元が取れる期間と年間節約額を瞬時に計算します。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="monthlyRiceKg">世帯の月間お米消費量（白米換算/kg）</label>
+    <input type="number" id="monthlyRiceKg" value="15" min="1" max="100" step="1" oninput="calculateRiceBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="whiteRicePrice5kg">現在買っている白米の価格（5kgあたり/円）</label>
+    <input type="number" id="whiteRicePrice5kg" value="2600" min="1000" max="6000" step="50" oninput="calculateRiceBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="brownRicePrice30kg">購入予定の玄米価格（30kg袋あたり/円）</label>
+    <input type="number" id="brownRicePrice30kg" value="11000" min="5000" max="30000" step="100" oninput="calculateRiceBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="machinePrice">精米機の本体購入価格（円）</label>
+    <input type="number" id="machinePrice" value="14000" min="5000" max="50000" step="500" oninput="calculateRiceBreakeven()">
+  </div>
+  <div class="form-group">
+    <label for="lossRate">精米時のぬか減り率（％）</label>
+    <select id="lossRate" onchange="calculateRiceBreakeven()">
+      <option value="0.10" selected>標準白米（約10%目減り）</option>
+      <option value="0.12">上白米・無洗米（約12%目減り）</option>
+      <option value="0.05">七分づき・分づき米（約5%目減り）</option>
+    </select>
+  </div>
+  <div id="calcResult" class="result-box"></div>
+</div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">小型家庭用精米機（4合〜5合タイプ）</div>
+        <p class="aff-item-desc">場所を取らずお手入れ簡単な人気モデル。炊く直前に精米することでつきたての美味しさと経済性を両立できます。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E5%AE%B6%E5%BA%AD%E7%94%A8%E7%B2%BE%E7%B1%B3%E6%A9%9F%20%E5%B0%8F%E5%9E%8B%205%E5%90%88%20%E3%81%8A%E6%89%8B%E5%85%A5%E3%82%8C%E7%B0%A1%E5%8D%98&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">密閉米びつ（玄米用・防虫防湿）</div>
+        <p class="aff-item-desc">30kgの玄米をお得にまとめ買いした際の鮮度保持・虫害防止に必須の保存容器です。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E7%B1%B3%E3%81%B3%E3%81%A4%2030kg%20%E5%AF%86%E9%96%89%20%E3%82%AD%E3%83%A3%E3%82%B9%E3%82%BF%E3%83%BC%E4%BB%98%E3%81%8D&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>家庭用精米機は本当にお得？玄米まとめ買いの経済性を検証</h2><p>スーパーで売られている精白米（5kg袋や10kg袋）を都度買いするのと、農家やネット通販から玄米（30kg袋）をまとめ買いして家庭用精米機で都度精米するのとでは、どちらがお得なのでしょうか。「お米が美味しくなるのは魅力的だけど、精米機の本体代（1万〜2万円前後）の元が取れるか不安」と感じる方も少なくありません。</p><p>結論から言うと、<strong>毎月10kg以上のお米を消費するご家庭なら、1年〜2年程度で十分に元が取れる</strong>ケースが大半です。ただし、単純に「玄米30kgの価格」と「白米30kgの価格」を比較してはいけません。</p><h3>計算で絶対に見落としてはいけない「ぬか減り（約10%）」</h3><p>玄米を精米して白米にする過程で、外側の果皮や胚芽が削られ「米ぬか」として排出されます。通常の白米に仕上げる場合、重量はおよそ<strong>10%目減り</strong>します。つまり、玄米30kgを購入しても、実際に食べられる白米は約27kg（無洗米モードなど深めに削ると約26.4kg）になります。</p><p>この目減り分と、精米にかかるわずかな電気代（1kgあたり2〜3円程度）を合算した「実質白米単価」で比較することが、正確な損益分岐点を割り出すポイントです。</p><h3>元が取れるスピードを早める3つのポイント</h3><ul><li><strong>30kg紙袋での一括購入：</strong>玄米は5kg単位で買うと割高ですが、30kg（1俵の半分）単位で購入すると1kgあたりの仕入れ価格が大幅に下がります。</li><li><strong>親戚・実家からの玄米供給：</strong>実家から玄米を安く（または無料で）送ってもらえる環境なら、わずか数ヶ月で機械代をペイできます。</li><li><strong>コイン精米所の往復コスト削減：</strong>都度コイン精米所へ車で運ぶ手間、ガソリン代、精米料金（10kgで100円前後）をゼロにできる時間的メリットも見逃せません。</li></ul><h3>味の鮮度アップと分づき米による健康価値</h3><p>家庭用精米機を導入する最大の恩恵はコスト削減だけではありません。白米は空気に触れると徐々に酸化して味が落ちますが、玄米のまま密閉保存し「食べる直前に精米」することで、常に新米のような豊かな風味を楽しめます。また、胚芽の栄養を残した「七分づき」や「五分づき」といった分づき米を自由に選べる点も、市販の白米では得られない大きな魅力です。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/kindle-ereader-payback-calculator.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>電子書籍リーダー（Kindle等）は何冊読めば端末代の元が取れる？損益分岐点シミュレーター</h3>
+        <p>Kindleなどの電子書籍リーダーを買っても元は取れる？端末価格・紙の本との差額・読書ペースから、端末代の元が取れる必要冊数と回収期間（損益分岐点）を即座に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/cloth-diaper-vs-disposable-savings-calc.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>布おむつ vs 紙おむつ 節約額＆初期費用・洗濯代ペイライン計算機</h3>
+        <p>紙おむつと布おむつで実際どれくらい費用が変わる？初期費用や洗濯代、日中だけ布にするハイブリッド利用まで含めた実質トータルコストと元が取れる月数を即座に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/contact-lens-1day-vs-2week-cost-calc.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>「1Day vs 2Week＋洗浄液」コンタクトレンズ維持費＆乗り換え損益分岐点シミュレーター</h3>
+        <p>1Dayと2Weekコンタクトレンズの年間維持費を徹底比較！洗浄液代や週の着用日数から、あなたにとってどちらが安いか・乗り換えるべき損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/car-refrigerator-road-trip-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>車載冷蔵庫は車中泊・キャンプ何回で元が取れる？コンビニ代＆氷代節約シミュレーター</h3>
+        <p>車載冷蔵庫（ポータブル冷蔵庫）の導入コストは、キャンプや車中泊で何回使えば回収できる？氷代・コンビニ食材代の節約額から損益分岐点を瞬時に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/smart-remote-standby-power-savings.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>スマートリモコンは何年で元が取れる？エアコン消し忘れ防止＆節電シミュレーター</h3>
+        <p>スマートリモコン（SwitchBot等）の導入費用は何年で回収できる？エアコンの消し忘れ防止やタイマー制御による年間節約額と、投資回収期間（損益分岐点）を瞬時に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/vacuum-sealer-food-savings-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>真空パック機は何ヶ月で元が取れる？食材まとめ買い＆フードロス削減シミュレーター</h3>
+        <p>真空パック機（フードセーバー等）の本体代や袋のコストと、まとめ買い・フードロス削減による節約額を比較。何ヶ月で元が取れて年間いくら食費が浮くのかを瞬時に試算します。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateRiceBreakeven() {
+  var monthlyRiceKg = parseFloat(document.getElementById('monthlyRiceKg').value) || 0;
+  var whiteRicePrice5kg = parseFloat(document.getElementById('whiteRicePrice5kg').value) || 0;
+  var brownRicePrice30kg = parseFloat(document.getElementById('brownRicePrice30kg').value) || 0;
+  var machinePrice = parseFloat(document.getElementById('machinePrice').value) || 0;
+  var lossRate = parseFloat(document.getElementById('lossRate').value) || 0.10;
+
+  var whiteCostPerKg = whiteRicePrice5kg / 5;
+  var yieldMultiplier = 1 - lossRate;
+  var brownToWhiteYield30kg = 30 * yieldMultiplier;
+  var electricityCostPerKg = 2.5;
+  var brownCostPerKgWhite = (brownRicePrice30kg / brownToWhiteYield30kg) + electricityCostPerKg;
+
+  var diffPerKg = whiteCostPerKg - brownCostPerKgWhite;
+  var monthlySavings = diffPerKg * monthlyRiceKg;
+  var annualSavings = monthlySavings * 12;
+
+  var resultContainer = document.getElementById('calcResult');
+
+  if (diffPerKg <= 0) {
+    resultContainer.innerHTML = '<div class="result-headline">結論：<strong>白米購入の方が安いため元は取れません</strong></div>' +
+      '<div class="metrics-row">' +
+      '<div class="metric-card"><span>白米の実質単価</span><strong>' + Math.round(whiteCostPerKg) + ' 円/kg</strong><small>市販の白米</small></div>' +
+      '<div class="metric-card"><span>玄米精米の実質単価</span><strong>' + Math.round(brownCostPerKgWhite) + ' 円/kg</strong><small>ぬか減り・電気代込</small></div>' +
+      '<div class="metric-card"><span>月間差額</span><strong>+' + Math.round(Math.abs(monthlySavings)) + ' 円の割高</strong><small>玄米の方が割高です</small></div>' +
+      '</div>';
+    return;
+  }
+
+  var monthsToBreakeven = machinePrice / monthlySavings;
+  var years = Math.floor(monthsToBreakeven / 12);
+  var remainingMonths = Math.ceil(monthsToBreakeven % 12);
+
+  var periodText = '';
+  if (years > 0) {
+    periodText = years + '年' + (remainingMonths > 0 ? remainingMonths + 'ヶ月' : '');
+  } else {
+    periodText = remainingMonths + 'ヶ月';
+  }
+
+  resultContainer.innerHTML = '<div class="result-headline">結論：約<strong>' + periodText + '（' + Math.ceil(monthsToBreakeven) + 'ヶ月）</strong>で元が取れます！</div>' +
+    '<div class="metrics-row">' +
+    '<div class="metric-card"><span>1kgあたりの節約額</span><strong>約 ' + Math.round(diffPerKg) + ' 円</strong><small>白米単価との差</small></div>' +
+    '<div class="metric-card"><span>年間の食費削減額</span><strong>約 ' + Math.round(annualSavings).toLocaleString() + ' 円</strong><small>年間 ' + (monthlyRiceKg * 12) + 'kg 消費時</small></div>' +
+    '<div class="metric-card"><span>回収後の年間利回り</span><strong>' + Math.round((annualSavings / machinePrice) * 100) + ' %</strong><small>本体価格に対する削減効率</small></div>' +
+    '</div>';
+}
+
+document.addEventListener('DOMContentLoaded', calculateRiceBreakeven);
+  </script>
+</body>
+</html>

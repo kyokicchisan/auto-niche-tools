@@ -513,5 +513,41 @@
     ],
     "affiliateSearchQuery": "Kindle Paperwhite 電子書籍リーダー",
     "status": "done"
+  },
+  {
+    "slug": "rice-mill-household-breakeven",
+    "title": "家庭用精米機は何年で元が取れる？玄米まとめ買いvs白米購入の損益分岐点シミュレーター",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "家庭用精米機 元が取れる",
+      "精米機 コスパ 比較",
+      "玄米 白米 どっちが得"
+    ],
+    "affiliateSearchQuery": "家庭用精米機 小型",
+    "status": "done"
+  },
+  {
+    "slug": "teeth-whitening-home-vs-clinic-cost",
+    "title": "自宅セルフホワイトニングvs歯科・サロン施術の総費用比較＆損益分岐点シミュレーター",
+    "category": "美容・ヘルスケア",
+    "targetKeywords": [
+      "セルフホワイトニング 費用比較",
+      "ホワイトニング 自宅 歯科 どっちが安い",
+      "家庭用ホワイトニング コスパ"
+    ],
+    "affiliateSearchQuery": "ホワイトニング ledライト 自宅",
+    "status": "pending"
+  },
+  {
+    "slug": "security-camera-diy-vs-service-cost",
+    "title": "屋外防犯カメラDIY（ソーラー式）vs業者設置・クラウド月額のトータルコスト比較シミュレーター",
+    "category": "ガジェット・家電",
+    "targetKeywords": [
+      "防犯カメラ 設置費用 比較",
+      "ソーラー防犯カメラ コスパ",
+      "防犯カメラ DIY 工事費 比較"
+    ],
+    "affiliateSearchQuery": "防犯カメラ 屋外 ソーラー ワイヤレス",
+    "status": "pending"
   }
 ]
