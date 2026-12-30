@@ -1,0 +1,28 @@
+{
+  "slug": "teeth-whitening-home-vs-clinic-cost",
+  "title": "自宅セルフホワイトニングvs歯科・サロン施術の総費用比較＆損益分岐点シミュレーター",
+  "category": "美容・ヘルスケア",
+  "summary": "自宅用LEDセルフホワイトニングと歯科医院・専門サロンの総費用を即時比較！継続年数や通院頻度に応じた実質コスト差と損益分岐点を瞬時に可視化します。",
+  "targetKeywords": [
+    "セルフホワイトニング 費用比較",
+    "ホワイトニング 自宅 歯科 どっちが安い",
+    "家庭用ホワイトニング コスパ"
+  ],
+  "affiliateSearchQuery": "ホワイトニング ledライト 自宅",
+  "affiliateRecommendations": [
+    {
+      "name": "家庭用LEDホワイトニング機器セット",
+      "description": "初期投資を抑えつつサロンと同等の青色LED波長でケアできるコスパ最強キット。",
+      "searchQuery": "ホワイトニング ledライト 自宅 キット"
+    },
+    {
+      "name": "高濃度ポリリン酸配合 ホワイトニング専用ジェル",
+      "description": "研磨剤不使用で歯を痛めず着色汚れを浮かせて落とす毎日のリフィル用ジェル。",
+      "searchQuery": "ホワイトニングジェル 自宅 led用"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"clinicCostPerVisit\">歯科・サロン 1回あたりの費用 (円)</label>\n    <input type=\"number\" id=\"clinicCostPerVisit\" value=\"15000\" min=\"2000\" max=\"100000\" step=\"500\" oninput=\"calculateWhiteningCost()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"clinicVisitsPerYear\">歯科・サロン 年間通院回数 (回)</label>\n    <input type=\"number\" id=\"clinicVisitsPerYear\" value=\"4\" min=\"1\" max=\"24\" step=\"1\" oninput=\"calculateWhiteningCost()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"homeDeviceCost\">自宅LED照射器・キット初期費用 (円)</label>\n    <input type=\"number\" id=\"homeDeviceCost\" value=\"5800\" min=\"0\" max=\"50000\" step=\"500\" oninput=\"calculateWhiteningCost()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"homeMonthlyCost\">自宅用ジェル・消耗品 月額費用 (円)</label>\n    <input type=\"number\" id=\"homeMonthlyCost\" value=\"1800\" min=\"500\" max=\"20000\" step=\"100\" oninput=\"calculateWhiteningCost()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"periodYears\">比較シミュレーション期間 (年)</label>\n    <select id=\"periodYears\" onchange=\"calculateWhiteningCost()\">\n      <option value=\"1\">1年間</option>\n      <option value=\"2\" selected>2年間</option>\n      <option value=\"3\">3年間</option>\n      <option value=\"5\">5年間</option>\n    </select>\n  </div>\n</div>\n<div id=\"calcResult\" class=\"result-box\"></div>",
+  "calculatorJs": "function calculateWhiteningCost() {\n  const clinicCostPerVisit = parseFloat(document.getElementById('clinicCostPerVisit').value) || 0;\n  const clinicVisits = parseFloat(document.getElementById('clinicVisitsPerYear').value) || 0;\n  const homeDeviceCost = parseFloat(document.getElementById('homeDeviceCost').value) || 0;\n  const homeMonthlyCost = parseFloat(document.getElementById('homeMonthlyCost').value) || 0;\n  const years = parseFloat(document.getElementById('periodYears').value) || 1;\n\n  const totalMonths = years * 12;\n  const clinicTotal = clinicCostPerVisit * clinicVisits * years;\n  const homeTotal = homeDeviceCost + (homeMonthlyCost * totalMonths);\n  const diff = clinicTotal - homeTotal;\n\n  // 損益分岐点（月数）の計算\n  // clinicCostPerMonth = (clinicCostPerVisit * clinicVisits) / 12\n  const clinicMonthlyAvg = (clinicCostPerVisit * clinicVisits) / 12;\n  let breakEvenText = '即座';\n  if (clinicMonthlyAvg > homeMonthlyCost) {\n    const breakEvenMonths = Math.ceil(homeDeviceCost / (clinicMonthlyAvg - homeMonthlyCost));\n    breakEvenText = breakEvenMonths <= 0 ? '初月' : breakEvenMonths + 'ヶ月目';\n  } else {\n    breakEvenText = '歯科/サロンの方が低コスト';\n  }\n\n  const resultHeadline = diff > 0\n    ? `結論：自宅セルフホワイトニングが<strong>約${diff.toLocaleString()}円お得</strong>です`\n    : `結論：通院頻度・条件では<strong>歯科・サロン施術が約${Math.abs(diff).toLocaleString()}円お得</strong>です`;\n\n  document.getElementById('calcResult').innerHTML = `\n    <div class=\"result-headline\">${resultHeadline}</div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>歯科・サロン総費用 (${years}年)</span>\n        <strong>${clinicTotal.toLocaleString()}円</strong>\n        <small>年間約${(clinicTotal / years).toLocaleString()}円</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>自宅セルフ総費用 (${years}年)</span>\n        <strong>${homeTotal.toLocaleString()}円</strong>\n        <small>月換算約${Math.round(homeTotal / totalMonths).toLocaleString()}円</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>コスト分岐点</span>\n        <strong>${breakEvenText}</strong>\n        <small>機器代を回収できる目安期間</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateWhiteningCost);",
+  "articleHtml": "<h2>ホワイトニングにかかる費用の実態：自宅ケアと通院施術の違い</h2><p>歯を白く美しく保ちたいと考えたとき、選択肢として主に「歯科医院でのオフィスホワイトニング」「ホワイトニング専門サロン」「自宅でのセルフLEDホワイトニング」の3つが挙げられます。それぞれの特徴と費用の仕組みを理解することが、無駄な出費を防ぐ第一歩です。</p><h3>歯科オフィス・サロン施術の特徴とコスト</h3><p>歯科医院で行うオフィスホワイトニングは、医療機関専用の高濃度過酸化水素などを使用するため、1回の効果が高い半面、1回あたり15,000円〜40,000円程度と高額になりがちです。また、着色戻りを防ぐために年2〜4回程度の定期的なメンテナンス施術が必要となり、年間コストは5万〜10万円を超えることも珍しくありません。セルフサロンの場合は1回3,000円〜5,000円前後と手頃ですが、移動の手間や予約の手間が継続の壁となります。</p><h3>自宅セルフホワイトニングの特徴とコスパ</h3><p>近年人気を集めているのが、専用LED照射器とジェルを用いた自宅でのセルフケアです。初期費用としてLEDライト器具（3,000円〜8,000円程度）を購入すれば、以降は月1,000円〜2,000円前後の専用ジェル・溶剤のリフィル代のみで維持できます。歯科のような急激な漂白作用はありませんが、日々のステイン除去や自然な白さの維持（コーティング効果）を目的とする場合、ランニングコストは圧倒的に低く抑えられます。</p><h2>シミュレーターでわかる損益分岐点と賢い選び方</h2><p>上記のシミュレーターで試算すると、初期機器代を含めても<strong>約2〜3ヶ月程度で自宅セルフケアの総費用が歯科・サロン通院を下回る</strong>ケースが大半です。長期的に白い歯をキープしたい場合、2年間で10万円以上の差額が生まれることもあります。</p><h3>おすすめのハイブリッド活用法</h3><p>最も満足度とコスパが高くなるのは「併用（ハイブリッド）」スタイルです。最初に歯科医院でベースとなる白さまでトーンアップし、その後の白さ維持やメンテナンスを「自宅LEDホワイトニング」に切り替えることで、高額な再通院頻度を大幅に削減できます。ご自身の予算や通院の手間を考慮し、シミュレーターを活用して最適なケアプランを見つけてください。</p>",
+  "createdAt": "2026-12-30"
+}

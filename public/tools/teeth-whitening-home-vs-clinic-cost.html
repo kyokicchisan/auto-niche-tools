@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自宅セルフホワイトニングvs歯科・サロン施術の総費用比較＆損益分岐点シミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="自宅用LEDセルフホワイトニングと歯科医院・専門サロンの総費用を即時比較！継続年数や通院頻度に応じた実質コスト差と損益分岐点を瞬時に可視化します。">
+  <meta name="keywords" content="セルフホワイトニング 費用比較, ホワイトニング 自宅 歯科 どっちが安い, 家庭用ホワイトニング コスパ">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">美容・ヘルスケア</span>
+      <h1>自宅セルフホワイトニングvs歯科・サロン施術の総費用比較＆損益分岐点シミュレーター</h1>
+      <p class="summary">自宅用LEDセルフホワイトニングと歯科医院・専門サロンの総費用を即時比較！継続年数や通院頻度に応じた実質コスト差と損益分岐点を瞬時に可視化します。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="clinicCostPerVisit">歯科・サロン 1回あたりの費用 (円)</label>
+    <input type="number" id="clinicCostPerVisit" value="15000" min="2000" max="100000" step="500" oninput="calculateWhiteningCost()">
+  </div>
+  <div class="form-group">
+    <label for="clinicVisitsPerYear">歯科・サロン 年間通院回数 (回)</label>
+    <input type="number" id="clinicVisitsPerYear" value="4" min="1" max="24" step="1" oninput="calculateWhiteningCost()">
+  </div>
+  <div class="form-group">
+    <label for="homeDeviceCost">自宅LED照射器・キット初期費用 (円)</label>
+    <input type="number" id="homeDeviceCost" value="5800" min="0" max="50000" step="500" oninput="calculateWhiteningCost()">
+  </div>
+  <div class="form-group">
+    <label for="homeMonthlyCost">自宅用ジェル・消耗品 月額費用 (円)</label>
+    <input type="number" id="homeMonthlyCost" value="1800" min="500" max="20000" step="100" oninput="calculateWhiteningCost()">
+  </div>
+  <div class="form-group">
+    <label for="periodYears">比較シミュレーション期間 (年)</label>
+    <select id="periodYears" onchange="calculateWhiteningCost()">
+      <option value="1">1年間</option>
+      <option value="2" selected>2年間</option>
+      <option value="3">3年間</option>
+      <option value="5">5年間</option>
+    </select>
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">家庭用LEDホワイトニング機器セット</div>
+        <p class="aff-item-desc">初期投資を抑えつつサロンと同等の青色LED波長でケアできるコスパ最強キット。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%E3%83%8B%E3%83%B3%E3%82%B0%20led%E3%83%A9%E3%82%A4%E3%83%88%20%E8%87%AA%E5%AE%85%20%E3%82%AD%E3%83%83%E3%83%88&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">高濃度ポリリン酸配合 ホワイトニング専用ジェル</div>
+        <p class="aff-item-desc">研磨剤不使用で歯を痛めず着色汚れを浮かせて落とす毎日のリフィル用ジェル。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B8%E3%82%A7%E3%83%AB%20%E8%87%AA%E5%AE%85%20led%E7%94%A8&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>ホワイトニングにかかる費用の実態：自宅ケアと通院施術の違い</h2><p>歯を白く美しく保ちたいと考えたとき、選択肢として主に「歯科医院でのオフィスホワイトニング」「ホワイトニング専門サロン」「自宅でのセルフLEDホワイトニング」の3つが挙げられます。それぞれの特徴と費用の仕組みを理解することが、無駄な出費を防ぐ第一歩です。</p><h3>歯科オフィス・サロン施術の特徴とコスト</h3><p>歯科医院で行うオフィスホワイトニングは、医療機関専用の高濃度過酸化水素などを使用するため、1回の効果が高い半面、1回あたり15,000円〜40,000円程度と高額になりがちです。また、着色戻りを防ぐために年2〜4回程度の定期的なメンテナンス施術が必要となり、年間コストは5万〜10万円を超えることも珍しくありません。セルフサロンの場合は1回3,000円〜5,000円前後と手頃ですが、移動の手間や予約の手間が継続の壁となります。</p><h3>自宅セルフホワイトニングの特徴とコスパ</h3><p>近年人気を集めているのが、専用LED照射器とジェルを用いた自宅でのセルフケアです。初期費用としてLEDライト器具（3,000円〜8,000円程度）を購入すれば、以降は月1,000円〜2,000円前後の専用ジェル・溶剤のリフィル代のみで維持できます。歯科のような急激な漂白作用はありませんが、日々のステイン除去や自然な白さの維持（コーティング効果）を目的とする場合、ランニングコストは圧倒的に低く抑えられます。</p><h2>シミュレーターでわかる損益分岐点と賢い選び方</h2><p>上記のシミュレーターで試算すると、初期機器代を含めても<strong>約2〜3ヶ月程度で自宅セルフケアの総費用が歯科・サロン通院を下回る</strong>ケースが大半です。長期的に白い歯をキープしたい場合、2年間で10万円以上の差額が生まれることもあります。</p><h3>おすすめのハイブリッド活用法</h3><p>最も満足度とコスパが高くなるのは「併用（ハイブリッド）」スタイルです。最初に歯科医院でベースとなる白さまでトーンアップし、その後の白さ維持やメンテナンスを「自宅LEDホワイトニング」に切り替えることで、高額な再通院頻度を大幅に削減できます。ご自身の予算や通院の手間を考慮し、シミュレーターを活用して最適なケアプランを見つけてください。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/rice-mill-household-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>家庭用精米機は何年で元が取れる？玄米まとめ買いvs白米購入の損益分岐点シミュレーター</h3>
+        <p>家庭用精米機の購入で本当に節約できるのか？玄米30kgまとめ買いと市販白米の価格差、精米による目減り（約10%）や電気代まで加味し、本体代の元が取れる期間と年間節約額を瞬時に計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/kindle-ereader-payback-calculator.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>電子書籍リーダー（Kindle等）は何冊読めば端末代の元が取れる？損益分岐点シミュレーター</h3>
+        <p>Kindleなどの電子書籍リーダーを買っても元は取れる？端末価格・紙の本との差額・読書ペースから、端末代の元が取れる必要冊数と回収期間（損益分岐点）を即座に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/cloth-diaper-vs-disposable-savings-calc.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>布おむつ vs 紙おむつ 節約額＆初期費用・洗濯代ペイライン計算機</h3>
+        <p>紙おむつと布おむつで実際どれくらい費用が変わる？初期費用や洗濯代、日中だけ布にするハイブリッド利用まで含めた実質トータルコストと元が取れる月数を即座に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/contact-lens-1day-vs-2week-cost-calc.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>「1Day vs 2Week＋洗浄液」コンタクトレンズ維持費＆乗り換え損益分岐点シミュレーター</h3>
+        <p>1Dayと2Weekコンタクトレンズの年間維持費を徹底比較！洗浄液代や週の着用日数から、あなたにとってどちらが安いか・乗り換えるべき損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/car-refrigerator-road-trip-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>車載冷蔵庫は車中泊・キャンプ何回で元が取れる？コンビニ代＆氷代節約シミュレーター</h3>
+        <p>車載冷蔵庫（ポータブル冷蔵庫）の導入コストは、キャンプや車中泊で何回使えば回収できる？氷代・コンビニ食材代の節約額から損益分岐点を瞬時に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/smart-remote-standby-power-savings.html">
+        <span class="category-badge">家電・エネルギー</span>
+        <h3>スマートリモコンは何年で元が取れる？エアコン消し忘れ防止＆節電シミュレーター</h3>
+        <p>スマートリモコン（SwitchBot等）の導入費用は何年で回収できる？エアコンの消し忘れ防止やタイマー制御による年間節約額と、投資回収期間（損益分岐点）を瞬時に試算します。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateWhiteningCost() {
+  const clinicCostPerVisit = parseFloat(document.getElementById('clinicCostPerVisit').value) || 0;
+  const clinicVisits = parseFloat(document.getElementById('clinicVisitsPerYear').value) || 0;
+  const homeDeviceCost = parseFloat(document.getElementById('homeDeviceCost').value) || 0;
+  const homeMonthlyCost = parseFloat(document.getElementById('homeMonthlyCost').value) || 0;
+  const years = parseFloat(document.getElementById('periodYears').value) || 1;
+
+  const totalMonths = years * 12;
+  const clinicTotal = clinicCostPerVisit * clinicVisits * years;
+  const homeTotal = homeDeviceCost + (homeMonthlyCost * totalMonths);
+  const diff = clinicTotal - homeTotal;
+
+  // 損益分岐点（月数）の計算
+  // clinicCostPerMonth = (clinicCostPerVisit * clinicVisits) / 12
+  const clinicMonthlyAvg = (clinicCostPerVisit * clinicVisits) / 12;
+  let breakEvenText = '即座';
+  if (clinicMonthlyAvg > homeMonthlyCost) {
+    const breakEvenMonths = Math.ceil(homeDeviceCost / (clinicMonthlyAvg - homeMonthlyCost));
+    breakEvenText = breakEvenMonths <= 0 ? '初月' : breakEvenMonths + 'ヶ月目';
+  } else {
+    breakEvenText = '歯科/サロンの方が低コスト';
+  }
+
+  const resultHeadline = diff > 0
+    ? `結論：自宅セルフホワイトニングが<strong>約${diff.toLocaleString()}円お得</strong>です`
+    : `結論：通院頻度・条件では<strong>歯科・サロン施術が約${Math.abs(diff).toLocaleString()}円お得</strong>です`;
+
+  document.getElementById('calcResult').innerHTML = `
+    <div class="result-headline">${resultHeadline}</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>歯科・サロン総費用 (${years}年)</span>
+        <strong>${clinicTotal.toLocaleString()}円</strong>
+        <small>年間約${(clinicTotal / years).toLocaleString()}円</small>
+      </div>
+      <div class="metric-card">
+        <span>自宅セルフ総費用 (${years}年)</span>
+        <strong>${homeTotal.toLocaleString()}円</strong>
+        <small>月換算約${Math.round(homeTotal / totalMonths).toLocaleString()}円</small>
+      </div>
+      <div class="metric-card">
+        <span>コスト分岐点</span>
+        <strong>${breakEvenText}</strong>
+        <small>機器代を回収できる目安期間</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateWhiteningCost);
+  </script>
+</body>
+</html>
