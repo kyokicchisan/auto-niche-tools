@@ -1,0 +1,33 @@
+{
+  "slug": "security-camera-diy-vs-service-cost",
+  "title": "屋外防犯カメラDIY（ソーラー式）vs業者設置・クラウド月額のトータルコスト比較シミュレーター",
+  "category": "ガジェット・家電",
+  "summary": "屋外防犯カメラをソーラー式DIYで導入する場合と、警備会社・専門業者に依頼してクラウド録画で運用する場合のトータルコスト（初期費用＋月額維持費）を年数別に一発比較できます。",
+  "targetKeywords": [
+    "防犯カメラ 設置費用 比較",
+    "ソーラー防犯カメラ コスパ",
+    "防犯カメラ DIY 工事費 比較"
+  ],
+  "affiliateSearchQuery": "防犯カメラ 屋外 ソーラー ワイヤレス",
+  "affiliateRecommendations": [
+    {
+      "name": "屋外用ソーラー給電ワイヤレス防犯カメラ（microSD録画対応）",
+      "description": "電源配線工事不要で月額コスト0円運用が可能。夜間カラー撮影や動体検知通知など高コスパな最新モデル。",
+      "searchQuery": "防犯カメラ 屋外 ソーラー ワイヤレス 4K スマホ連動"
+    },
+    {
+      "name": "雨樋・柱用 防犯カメラ取付金具ポールブラケット（穴あけ不要）",
+      "description": "外壁に穴を開けずに雨樋や格子、ポールへ強固に固定できるステンレスバンド式金具。",
+      "searchQuery": "防犯カメラ 取付金具 ポール 雨樋 穴あけ不要"
+    },
+    {
+      "name": "高耐久・監視カメラ用microSDカード（64GB〜128GB）",
+      "description": "常時・動体検知の上書き録画に耐えるMLC/TLC高耐久フラッシュメモリ採用カード。",
+      "searchQuery": "高耐久 microSDカード ドライブレコーダー 監視カメラ用"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"camCount\">設置台数</label>\n    <select id=\"camCount\" onchange=\"calculateSecurityCost()\">\n      <option value=\"1\">1台（玄関または駐車場）</option>\n      <option value=\"2\" selected>2台（玄関＋裏口/駐車場）</option>\n      <option value=\"3\">3台（戸建外周の主要部）</option>\n      <option value=\"4\">4台（死角なしの四隅設置）</option>\n    </select>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"years\">想定運用年数</label>\n    <select id=\"years\" onchange=\"calculateSecurityCost()\">\n      <option value=\"1\">1年</option>\n      <option value=\"2\">2年</option>\n      <option value=\"3\" selected>3年</option>\n      <option value=\"5\">5年</option>\n      <option value=\"7\">7年</option>\n    </select>\n  </div>\n  <div class=\"form-group\">\n    <label for=\"diyCamPrice\">【DIY】ソーラーカメラ1台あたりの本体＋部材費（円）</label>\n    <input type=\"number\" id=\"diyCamPrice\" value=\"15000\" step=\"1000\" min=\"3000\" oninput=\"calculateSecurityCost()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"proCamPrice\">【業者】カメラ1台あたりの機器費（円）</label>\n    <input type=\"number\" id=\"proCamPrice\" value=\"35000\" step=\"1000\" min=\"10000\" oninput=\"calculateSecurityCost()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"proInstallBase\">【業者】配線・壁面貫通工事初期費用（円）</label>\n    <input type=\"number\" id=\"proInstallBase\" value=\"60000\" step=\"5000\" min=\"0\" oninput=\"calculateSecurityCost()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"proMonthly\">【業者】1台あたりのクラウド保守・録画月額（円）</label>\n    <input type=\"number\" id=\"proMonthly\" value=\"1100\" step=\"100\" min=\"0\" oninput=\"calculateSecurityCost()\">\n  </div>\n  <div id=\"calcResult\" class=\"result-box\"></div>\n</div>",
+  "calculatorJs": "function calculateSecurityCost() {\n  const count = parseInt(document.getElementById('camCount').value, 10) || 1;\n  const years = parseInt(document.getElementById('years').value, 10) || 3;\n  const diyCamPrice = parseFloat(document.getElementById('diyCamPrice').value) || 0;\n  const proCamPrice = parseFloat(document.getElementById('proCamPrice').value) || 0;\n  const proInstallBase = parseFloat(document.getElementById('proInstallBase').value) || 0;\n  const proMonthly = parseFloat(document.getElementById('proMonthly').value) || 0;\n\n  // DIYトータルコスト（microSD運用・月額0円想定）\n  // 4年以上の運用の場合はバッテリー経年劣化による予備・買い替え1回分（台数×5,000円程度）を軽微加算\n  const diyMaintenance = years >= 4 ? count * 5000 : 0;\n  const diyTotal = (diyCamPrice * count) + diyMaintenance;\n\n  // 業者設置トータルコスト\n  // 工事費（基本工事費＋2台目以降追加工賃1台につき10,000円目安）＋機器代＋月額クラウド\n  const installTotal = proInstallBase + (count > 1 ? (count - 1) * 12000 : 0);\n  const equipmentTotal = proCamPrice * count;\n  const monthlyTotal = proMonthly * count * 12 * years;\n  const proTotal = installTotal + equipmentTotal + monthlyTotal;\n\n  const diff = proTotal - diyTotal;\n  const diffFormatted = Math.abs(diff).toLocaleString();\n\n  const headlineText = diff > 0\n    ? `DIYソーラー設置なら ${years}年間で約 ${diffFormatted} 円の節約になります`\n    : `業者設置のほうが約 ${diffFormatted} 円お得（または同等）になります`;\n\n  const resultEl = document.getElementById('calcResult');\n  resultEl.innerHTML = `\n    <div class=\"result-headline\">結論：<strong>${headlineText}</strong></div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\">\n        <span>DIYソーラー総額</span>\n        <strong>約 ${diyTotal.toLocaleString()} 円</strong>\n        <small>初期機材費＋SDカード代（月額0円）</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>業者工事＋クラウド総額</span>\n        <strong>約 ${proTotal.toLocaleString()} 円</strong>\n        <small>工事費＋機器代＋${years}年分の月額費</small>\n      </div>\n      <div class=\"metric-card\">\n        <span>月換算の負担差（${years}年）</span>\n        <strong>約 ${Math.round(diff / (years * 12)).toLocaleString()} 円/月</strong>\n        <small>DIYによる実質的な毎月の固定費削減額</small>\n      </div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateSecurityCost);",
+  "articleHtml": "<h2>屋外防犯カメラの導入コストは「工事費」と「月額費用」で激変する</h2><p>戸建て住宅や店舗の外周セキュリティを強化する際、多くの方が悩むのが「DIYでソーラー式防犯カメラを取り付けるか」「セキュリティ業者や電気工事店にプロ仕様の有線配線・クラウド録画を依頼するか」という選択です。結論から言うと、<strong>一般的な住宅であればDIYソーラー防犯カメラを選ぶことで、3年間で10万〜20万円以上の大幅なコスト削減</strong>が可能です。</p><h3>DIYソーラー防犯カメラが選ばれる3つの理由</h3><ul><li><strong>高額な壁面穴あけ・電源配線工事費（4〜8万円）が不要：</strong>ソーラーパネル一体型や分離型のカメラは太陽光で給電するため、屋外コンセントの増設や外壁の貫通工事がいりません。</li><li><strong>雨樋やポール金具を使えば「賃貸・外壁保証切れ」リスクを回避：</strong>専用のステンレスバンド固定ブラケットを使用すれば、ビス打ち不要で雨樋やベランダの格子に無傷で取り付け可能です。</li><li><strong>microSDカード運用でランニングコストが0円：</strong>クラウド録画サービスは1台あたり月額1,000円〜2,000円程度かかりますが、大容量高耐久microSDカードを用いれば毎月の維持費は完全に無料です。</li></ul><h3>プロ業者施工・有線クラウドカメラが推奨されるケース</h3><p>一方で、DIYソーラーカメラにもデメリットは存在します。太陽光が極端に当たらない北側の狭小地、常に車通りの多い通りに面しており1日数百回の動体検知が発生してバッテリーが追いつかない環境、または法人の店舗で「絶対に1秒も録画が途切れては困る（24時間常時録画が必要）」という用途では、業者による有線PoE配線とクラウド保存が安全です。</p><h3>賢い選択の目安</h3><p>玄関周りやマイカーのいたずら防止、ゴミ荒らし対策といった一般的な家庭用防犯であれば、まずは最新のWi-Fiソーラー式カメラ（人感検知センサー付き）を1〜2台DIY導入するのが最も費用対効果に優れています。上のシミュレーターで、ご自宅の台数や運用年数に応じた差額を試算してみましょう。</p>",
+  "createdAt": "2027-01-01"
+}

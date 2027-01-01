@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>屋外防犯カメラDIY（ソーラー式）vs業者設置・クラウド月額のトータルコスト比較シミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="屋外防犯カメラをソーラー式DIYで導入する場合と、警備会社・専門業者に依頼してクラウド録画で運用する場合のトータルコスト（初期費用＋月額維持費）を年数別に一発比較できます。">
+  <meta name="keywords" content="防犯カメラ 設置費用 比較, ソーラー防犯カメラ コスパ, 防犯カメラ DIY 工事費 比較">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">ガジェット・家電</span>
+      <h1>屋外防犯カメラDIY（ソーラー式）vs業者設置・クラウド月額のトータルコスト比較シミュレーター</h1>
+      <p class="summary">屋外防犯カメラをソーラー式DIYで導入する場合と、警備会社・専門業者に依頼してクラウド録画で運用する場合のトータルコスト（初期費用＋月額維持費）を年数別に一発比較できます。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="camCount">設置台数</label>
+    <select id="camCount" onchange="calculateSecurityCost()">
+      <option value="1">1台（玄関または駐車場）</option>
+      <option value="2" selected>2台（玄関＋裏口/駐車場）</option>
+      <option value="3">3台（戸建外周の主要部）</option>
+      <option value="4">4台（死角なしの四隅設置）</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="years">想定運用年数</label>
+    <select id="years" onchange="calculateSecurityCost()">
+      <option value="1">1年</option>
+      <option value="2">2年</option>
+      <option value="3" selected>3年</option>
+      <option value="5">5年</option>
+      <option value="7">7年</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="diyCamPrice">【DIY】ソーラーカメラ1台あたりの本体＋部材費（円）</label>
+    <input type="number" id="diyCamPrice" value="15000" step="1000" min="3000" oninput="calculateSecurityCost()">
+  </div>
+  <div class="form-group">
+    <label for="proCamPrice">【業者】カメラ1台あたりの機器費（円）</label>
+    <input type="number" id="proCamPrice" value="35000" step="1000" min="10000" oninput="calculateSecurityCost()">
+  </div>
+  <div class="form-group">
+    <label for="proInstallBase">【業者】配線・壁面貫通工事初期費用（円）</label>
+    <input type="number" id="proInstallBase" value="60000" step="5000" min="0" oninput="calculateSecurityCost()">
+  </div>
+  <div class="form-group">
+    <label for="proMonthly">【業者】1台あたりのクラウド保守・録画月額（円）</label>
+    <input type="number" id="proMonthly" value="1100" step="100" min="0" oninput="calculateSecurityCost()">
+  </div>
+  <div id="calcResult" class="result-box"></div>
+</div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">屋外用ソーラー給電ワイヤレス防犯カメラ（microSD録画対応）</div>
+        <p class="aff-item-desc">電源配線工事不要で月額コスト0円運用が可能。夜間カラー撮影や動体検知通知など高コスパな最新モデル。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E9%98%B2%E7%8A%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%B1%8B%E5%A4%96%20%E3%82%BD%E3%83%BC%E3%83%A9%E3%83%BC%20%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%AC%E3%82%B9%204K%20%E3%82%B9%E3%83%9E%E3%83%9B%E9%80%A3%E5%8B%95&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">雨樋・柱用 防犯カメラ取付金具ポールブラケット（穴あけ不要）</div>
+        <p class="aff-item-desc">外壁に穴を開けずに雨樋や格子、ポールへ強固に固定できるステンレスバンド式金具。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E9%98%B2%E7%8A%AF%E3%82%AB%E3%83%A1%E3%83%A9%20%E5%8F%96%E4%BB%98%E9%87%91%E5%85%B7%20%E3%83%9D%E3%83%BC%E3%83%AB%20%E9%9B%A8%E6%A8%8B%20%E7%A9%B4%E3%81%82%E3%81%91%E4%B8%8D%E8%A6%81&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">高耐久・監視カメラ用microSDカード（64GB〜128GB）</div>
+        <p class="aff-item-desc">常時・動体検知の上書き録画に耐えるMLC/TLC高耐久フラッシュメモリ採用カード。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E9%AB%98%E8%80%90%E4%B9%85%20microSD%E3%82%AB%E3%83%BC%E3%83%89%20%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%80%E3%83%BC%20%E7%9B%A3%E8%A6%96%E3%82%AB%E3%83%A1%E3%83%A9%E7%94%A8&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>屋外防犯カメラの導入コストは「工事費」と「月額費用」で激変する</h2><p>戸建て住宅や店舗の外周セキュリティを強化する際、多くの方が悩むのが「DIYでソーラー式防犯カメラを取り付けるか」「セキュリティ業者や電気工事店にプロ仕様の有線配線・クラウド録画を依頼するか」という選択です。結論から言うと、<strong>一般的な住宅であればDIYソーラー防犯カメラを選ぶことで、3年間で10万〜20万円以上の大幅なコスト削減</strong>が可能です。</p><h3>DIYソーラー防犯カメラが選ばれる3つの理由</h3><ul><li><strong>高額な壁面穴あけ・電源配線工事費（4〜8万円）が不要：</strong>ソーラーパネル一体型や分離型のカメラは太陽光で給電するため、屋外コンセントの増設や外壁の貫通工事がいりません。</li><li><strong>雨樋やポール金具を使えば「賃貸・外壁保証切れ」リスクを回避：</strong>専用のステンレスバンド固定ブラケットを使用すれば、ビス打ち不要で雨樋やベランダの格子に無傷で取り付け可能です。</li><li><strong>microSDカード運用でランニングコストが0円：</strong>クラウド録画サービスは1台あたり月額1,000円〜2,000円程度かかりますが、大容量高耐久microSDカードを用いれば毎月の維持費は完全に無料です。</li></ul><h3>プロ業者施工・有線クラウドカメラが推奨されるケース</h3><p>一方で、DIYソーラーカメラにもデメリットは存在します。太陽光が極端に当たらない北側の狭小地、常に車通りの多い通りに面しており1日数百回の動体検知が発生してバッテリーが追いつかない環境、または法人の店舗で「絶対に1秒も録画が途切れては困る（24時間常時録画が必要）」という用途では、業者による有線PoE配線とクラウド保存が安全です。</p><h3>賢い選択の目安</h3><p>玄関周りやマイカーのいたずら防止、ゴミ荒らし対策といった一般的な家庭用防犯であれば、まずは最新のWi-Fiソーラー式カメラ（人感検知センサー付き）を1〜2台DIY導入するのが最も費用対効果に優れています。上のシミュレーターで、ご自宅の台数や運用年数に応じた差額を試算してみましょう。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/teeth-whitening-home-vs-clinic-cost.html">
+        <span class="category-badge">美容・ヘルスケア</span>
+        <h3>自宅セルフホワイトニングvs歯科・サロン施術の総費用比較＆損益分岐点シミュレーター</h3>
+        <p>自宅用LEDセルフホワイトニングと歯科医院・専門サロンの総費用を即時比較！継続年数や通院頻度に応じた実質コスト差と損益分岐点を瞬時に可視化します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/rice-mill-household-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>家庭用精米機は何年で元が取れる？玄米まとめ買いvs白米購入の損益分岐点シミュレーター</h3>
+        <p>家庭用精米機の購入で本当に節約できるのか？玄米30kgまとめ買いと市販白米の価格差、精米による目減り（約10%）や電気代まで加味し、本体代の元が取れる期間と年間節約額を瞬時に計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/kindle-ereader-payback-calculator.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>電子書籍リーダー（Kindle等）は何冊読めば端末代の元が取れる？損益分岐点シミュレーター</h3>
+        <p>Kindleなどの電子書籍リーダーを買っても元は取れる？端末価格・紙の本との差額・読書ペースから、端末代の元が取れる必要冊数と回収期間（損益分岐点）を即座に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/cloth-diaper-vs-disposable-savings-calc.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>布おむつ vs 紙おむつ 節約額＆初期費用・洗濯代ペイライン計算機</h3>
+        <p>紙おむつと布おむつで実際どれくらい費用が変わる？初期費用や洗濯代、日中だけ布にするハイブリッド利用まで含めた実質トータルコストと元が取れる月数を即座に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/contact-lens-1day-vs-2week-cost-calc.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>「1Day vs 2Week＋洗浄液」コンタクトレンズ維持費＆乗り換え損益分岐点シミュレーター</h3>
+        <p>1Dayと2Weekコンタクトレンズの年間維持費を徹底比較！洗浄液代や週の着用日数から、あなたにとってどちらが安いか・乗り換えるべき損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/car-refrigerator-road-trip-breakeven.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>車載冷蔵庫は車中泊・キャンプ何回で元が取れる？コンビニ代＆氷代節約シミュレーター</h3>
+        <p>車載冷蔵庫（ポータブル冷蔵庫）の導入コストは、キャンプや車中泊で何回使えば回収できる？氷代・コンビニ食材代の節約額から損益分岐点を瞬時に自動計算します。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2027 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateSecurityCost() {
+  const count = parseInt(document.getElementById('camCount').value, 10) || 1;
+  const years = parseInt(document.getElementById('years').value, 10) || 3;
+  const diyCamPrice = parseFloat(document.getElementById('diyCamPrice').value) || 0;
+  const proCamPrice = parseFloat(document.getElementById('proCamPrice').value) || 0;
+  const proInstallBase = parseFloat(document.getElementById('proInstallBase').value) || 0;
+  const proMonthly = parseFloat(document.getElementById('proMonthly').value) || 0;
+
+  // DIYトータルコスト（microSD運用・月額0円想定）
+  // 4年以上の運用の場合はバッテリー経年劣化による予備・買い替え1回分（台数×5,000円程度）を軽微加算
+  const diyMaintenance = years >= 4 ? count * 5000 : 0;
+  const diyTotal = (diyCamPrice * count) + diyMaintenance;
+
+  // 業者設置トータルコスト
+  // 工事費（基本工事費＋2台目以降追加工賃1台につき10,000円目安）＋機器代＋月額クラウド
+  const installTotal = proInstallBase + (count > 1 ? (count - 1) * 12000 : 0);
+  const equipmentTotal = proCamPrice * count;
+  const monthlyTotal = proMonthly * count * 12 * years;
+  const proTotal = installTotal + equipmentTotal + monthlyTotal;
+
+  const diff = proTotal - diyTotal;
+  const diffFormatted = Math.abs(diff).toLocaleString();
+
+  const headlineText = diff > 0
+    ? `DIYソーラー設置なら ${years}年間で約 ${diffFormatted} 円の節約になります`
+    : `業者設置のほうが約 ${diffFormatted} 円お得（または同等）になります`;
+
+  const resultEl = document.getElementById('calcResult');
+  resultEl.innerHTML = `
+    <div class="result-headline">結論：<strong>${headlineText}</strong></div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <span>DIYソーラー総額</span>
+        <strong>約 ${diyTotal.toLocaleString()} 円</strong>
+        <small>初期機材費＋SDカード代（月額0円）</small>
+      </div>
+      <div class="metric-card">
+        <span>業者工事＋クラウド総額</span>
+        <strong>約 ${proTotal.toLocaleString()} 円</strong>
+        <small>工事費＋機器代＋${years}年分の月額費</small>
+      </div>
+      <div class="metric-card">
+        <span>月換算の負担差（${years}年）</span>
+        <strong>約 ${Math.round(diff / (years * 12)).toLocaleString()} 円/月</strong>
+        <small>DIYによる実質的な毎月の固定費削減額</small>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateSecurityCost);
+  </script>
+</body>
+</html>
