@@ -549,5 +549,41 @@
     ],
     "affiliateSearchQuery": "防犯カメラ 屋外 ソーラー ワイヤレス",
     "status": "done"
+  },
+  {
+    "slug": "home-bakery-bread-cost-breakeven",
+    "title": "ホームベーカリーは何斤で元が取れる？市販パンとのコスパ比較シミュレーター",
+    "category": "家電・エネルギー",
+    "targetKeywords": [
+      "ホームベーカリー 元取れる",
+      "ホームベーカリー コスパ 計算",
+      "食パン 手作り 節約 比較"
+    ],
+    "affiliateSearchQuery": "ホームベーカリー 本体",
+    "status": "done"
+  },
+  {
+    "slug": "electric-kickboard-commute-breakeven",
+    "title": "電動キックボード通勤は電車・バスよりお得？元が取れる期間・維持費シミュレーター",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "電動キックボード 通勤 コスト",
+      "電動キックボード 元が取れる",
+      "特定小型原付 維持費 比較"
+    ],
+    "affiliateSearchQuery": "特定小型原動機付自転車 電動キックボード 公道走行可能",
+    "status": "pending"
+  },
+  {
+    "slug": "window-insulation-film-payback",
+    "title": "窓用断熱・遮熱フィルムで電気代はいくら浮く？施工費Paybackシミュレーター",
+    "category": "暮らし・節約",
+    "targetKeywords": [
+      "窓 遮熱フィルム 電気代 節約",
+      "窓 断熱シート 元取れる",
+      "窓ガラス 遮熱フィルム 費用対効果"
+    ],
+    "affiliateSearchQuery": "窓 断熱フィルム 遮熱シート 紫外線カット",
+    "status": "pending"
   }
 ]

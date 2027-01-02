@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ホームベーカリーは何斤で元が取れる？市販パンとのコスパ比較シミュレーター | 損得・コスト逆算シミュレーター Lab</title>
+  <meta name="description" content="ホームベーカリーの購入コストを何斤の食パンで作れば回収できるかを自動計算！材料費・電気代・普段買う市販パンの価格から、元が取れる食パンの枚数や期間をシミュレーションします。">
+  <meta name="keywords" content="ホームベーカリー 元取れる, ホームベーカリー コスパ 計算, 食パン 手作り 節約 比較">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --good: #16a34a;
+      --neg: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .site-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .site-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .site-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    main {
+      padding: 2rem 0 3rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .category-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.75rem;
+    }
+    .summary {
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: #1e293b;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .result-box {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .result-headline {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-headline strong {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      background: #fef08a;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+    .verdict-line {
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .badge-good { color: #15803d; }
+    .badge-mid { color: #b45309; }
+    .badge-low { color: #b91c1c; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .metric-card strong {
+      font-size: 1.35rem;
+      margin: 0.2rem 0;
+      color: var(--text);
+    }
+    .metric-card strong.pos { color: var(--good); }
+    .metric-card strong.neg { color: var(--neg); }
+    .metric-card small {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .affiliate-section {
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .affiliate-badge {
+      font-weight: 800;
+      color: #b45309;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .aff-item {
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aff-item:last-child { margin-bottom: 0; }
+    .aff-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .aff-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .aff-btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 0.25rem;
+      transition: background 0.15s;
+    }
+    .aff-btn:hover { background: #d97706; }
+    .article-content h2 {
+      font-size: 1.25rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.7rem;
+      margin-top: 1.75rem;
+    }
+    .article-content h3 {
+      font-size: 1.08rem;
+      color: #1e3a8a;
+      margin-top: 1.3rem;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+    .tool-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .tool-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.09);
+    }
+    .tool-link-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .tool-link-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="site-title"><a href="../index.html">⚡ 損得・コスト逆算シミュレーター Lab</a></p>
+      <p class="site-sub">「買い替えたら何年で元が取れる？」「自分の使い方だとどのスペックが最適？」を3秒で計算できる無料シミュレーター集</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <span class="category-badge">家電・エネルギー</span>
+      <h1>ホームベーカリーは何斤で元が取れる？市販パンとのコスパ比較シミュレーター</h1>
+      <p class="summary">ホームベーカリーの購入コストを何斤の食パンで作れば回収できるかを自動計算！材料費・電気代・普段買う市販パンの価格から、元が取れる食パンの枚数や期間をシミュレーションします。</p>
+      
+      <div class="calc-grid">
+  <div class="form-group">
+    <label for="machinePrice">ホームベーカリー本体価格 (円)</label>
+    <input type="number" id="machinePrice" value="15000" min="0" step="500" oninput="calculateBreadCost()">
+  </div>
+  <div class="form-group">
+    <label for="storePrice">市販食パン1斤の価格 (円)</label>
+    <input type="number" id="storePrice" value="220" min="0" step="10" oninput="calculateBreadCost()">
+  </div>
+  <div class="form-group">
+    <label for="ingredientCost">手作り1斤あたりの材料費 (円)</label>
+    <input type="number" id="ingredientCost" value="95" min="0" step="5" oninput="calculateBreadCost()">
+  </div>
+  <div class="form-group">
+    <label for="electricityCost">1回あたりの電気代 (円)</label>
+    <input type="number" id="electricityCost" value="15" min="0" step="1" oninput="calculateBreadCost()">
+  </div>
+  <div class="form-group">
+    <label for="weeklyFrequency">1週間に焼く回数 (斤/週)</label>
+    <input type="number" id="weeklyFrequency" value="3" min="1" step="1" oninput="calculateBreadCost()">
+  </div>
+</div>
+<div id="calcResult" class="result-box"></div>
+    </div>
+
+    <div class="affiliate-section">
+      <span class="affiliate-badge">💡 計算結果とあわせてチェック</span>
+      
+      <div class="aff-item">
+        <div class="aff-item-title">パナソニック ホームベーカリー ビストロ</div>
+        <p class="aff-item-desc">高精度な温度センサーで年中安定したプロ級の焼き上がり。本格派食パンを毎日楽しみたい方に最適です。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%83%91%E3%83%8A%E3%82%BD%E3%83%8B%E3%83%83%E3%82%AF%20%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%99%E3%83%BC%E3%82%AB%E3%83%AA%E3%83%BC%20%E3%83%93%E3%82%B9%E3%83%88%E3%83%AD&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+      <div class="aff-item">
+        <div class="aff-item-title">シロカ 全自動ホームベーカリー</div>
+        <p class="aff-item-desc">手軽な価格帯で初心者にも人気。リーズナブルな本体価格のため、短期間で元が取れるコスパ最強モデルです。</p>
+        <a class="aff-btn" href="https://www.amazon.co.jp/s?k=%E3%82%B7%E3%83%AD%E3%82%AB%20%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%99%E3%83%BC%E3%82%AB%E3%83%AA%E3%83%BC&tag=your-tag-22" target="_blank" rel="nofollow sponsored noopener">
+          Amazonで人気の対象アイテム・価格を見る →
+        </a>
+      </div>
+    
+    </div>
+
+    <div class="card article-content">
+      <h2>ホームベーカリーは本当に節約になる？コスト構造を徹底分析</h2><p>ホームベーカリーの導入を検討する際、「本当に市販の食パンを買うより安上がりになるのか？」という疑問は誰もが抱くポイントです。結論から言えば、<strong>高級食パンを普段から買っている家庭や、頻繁に食パンを消費する世帯では確実に元が取れます</strong>。</p><p>一方、スーパーの特売で1斤100円前後（いわゆる激安食パン）を買っている場合、材料費＋電気代だけでも同程度のコストがかかるため、本体費用を含めた完全な節約目的での回収は難しくなります。しかし、安心安全な無添加材料を使えるメリットや、焼き立ての美味しさを味わえる「満足度の向上」というプライスレスな価値が存在します。</p><h3>1斤あたりの手作り食パンコストの内訳</h3><p>一般的に、シンプルな食パン（基本の角食パン）を1斤焼くのに必要な材料とその平均コストは以下のようになります。</p><ul><li><strong>強力粉（250g）：</strong>約50〜70円（業務スーパーや大容量パック利用時）</li><li><strong>ドライイースト（3g）：</strong>約15〜20円</li><li><strong>砂糖・塩・バター・スキムミルク：</strong>約20〜30円</li><li><strong>電気代（約1回4時間動作）：</strong>約10〜18円</li></ul><p>合計すると、<strong>1斤あたり約95円〜140円程度</strong>が実質コストとなります。ドラッグストアや格安スーパーのPB食パンと競うのは難しいですが、コンビニのプレミアム食パンや有名ベーカリーの食パン（1斤300〜500円）と比較すると、半分以下のコストで作ることができます。</p><h2>元を取るスピードを早める3つの節約テクニック</h2><h3>1. 材料を大容量パック・業務用で購入する</h3><p>ホームベーカリーのコスパを高める最大のポイントは「強力粉」と「ドライイースト」の調達です。スーパーで250g小袋を買うのではなく、2.5kgや25kgの業務用袋をオンラインショップで購入することで、1斤あたりの材料費を大きく下げられます。</p><h3>2. 電気代の安い夜間電力を活用する</h3><p>タイマー機能を使って、深夜電力プランが適用される夜間に焼き上がるようセットすることで、1回あたりの電気代を数十%抑えることが可能です。朝起きたときに焼きたての香りが広がるメリットもあります。</p><h3>3. 高価格帯のパン（リッチ食パン・全粒粉パン）を作る</h3><p>市販の高級生食パンや全粒粉パン、米粉パンは店舗で買うと非常に高価ですが、手作りなら数十円の追加コストで作れます。高付加価値なパンを作るほど、市販品との差額が大きくなり、本体代金を早く回収できます。</p>
+      
+    </div>
+
+    <section>
+      <h2>他の損得・コスト逆算シミュレーター</h2>
+      <div class="tools-grid">
+        
+      <a class="tool-link-card" href="../tools/security-camera-diy-vs-service-cost.html">
+        <span class="category-badge">ガジェット・家電</span>
+        <h3>屋外防犯カメラDIY（ソーラー式）vs業者設置・クラウド月額のトータルコスト比較シミュレーター</h3>
+        <p>屋外防犯カメラをソーラー式DIYで導入する場合と、警備会社・専門業者に依頼してクラウド録画で運用する場合のトータルコスト（初期費用＋月額維持費）を年数別に一発比較できます。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/teeth-whitening-home-vs-clinic-cost.html">
+        <span class="category-badge">美容・ヘルスケア</span>
+        <h3>自宅セルフホワイトニングvs歯科・サロン施術の総費用比較＆損益分岐点シミュレーター</h3>
+        <p>自宅用LEDセルフホワイトニングと歯科医院・専門サロンの総費用を即時比較！継続年数や通院頻度に応じた実質コスト差と損益分岐点を瞬時に可視化します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/rice-mill-household-breakeven.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>家庭用精米機は何年で元が取れる？玄米まとめ買いvs白米購入の損益分岐点シミュレーター</h3>
+        <p>家庭用精米機の購入で本当に節約できるのか？玄米30kgまとめ買いと市販白米の価格差、精米による目減り（約10%）や電気代まで加味し、本体代の元が取れる期間と年間節約額を瞬時に計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/kindle-ereader-payback-calculator.html">
+        <span class="category-badge">ガジェット・PC</span>
+        <h3>電子書籍リーダー（Kindle等）は何冊読めば端末代の元が取れる？損益分岐点シミュレーター</h3>
+        <p>Kindleなどの電子書籍リーダーを買っても元は取れる？端末価格・紙の本との差額・読書ペースから、端末代の元が取れる必要冊数と回収期間（損益分岐点）を即座に自動計算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/cloth-diaper-vs-disposable-savings-calc.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>布おむつ vs 紙おむつ 節約額＆初期費用・洗濯代ペイライン計算機</h3>
+        <p>紙おむつと布おむつで実際どれくらい費用が変わる？初期費用や洗濯代、日中だけ布にするハイブリッド利用まで含めた実質トータルコストと元が取れる月数を即座に試算します。</p>
+      </a>
+    
+      <a class="tool-link-card" href="../tools/contact-lens-1day-vs-2week-cost-calc.html">
+        <span class="category-badge">暮らし・節約</span>
+        <h3>「1Day vs 2Week＋洗浄液」コンタクトレンズ維持費＆乗り換え損益分岐点シミュレーター</h3>
+        <p>1Dayと2Weekコンタクトレンズの年間維持費を徹底比較！洗浄液代や週の着用日数から、あなたにとってどちらが安いか・乗り換えるべき損益分岐点を瞬時にシミュレーションします。</p>
+      </a>
+    
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; 2027 損得・コスト逆算シミュレーター Lab | <a href="../index.html">トップページへ戻る</a></p>
+    </div>
+  </footer>
+  <script>
+    function calculateBreadCost() {
+  const machinePrice = parseFloat(document.getElementById('machinePrice').value) || 0;
+  const storePrice = parseFloat(document.getElementById('storePrice').value) || 0;
+  const ingredientCost = parseFloat(document.getElementById('ingredientCost').value) || 0;
+  const electricityCost = parseFloat(document.getElementById('electricityCost').value) || 0;
+  const weeklyFrequency = parseFloat(document.getElementById('weeklyFrequency').value) || 0;
+
+  const homeCostPerLoaf = ingredientCost + electricityCost;
+  const savingsPerLoaf = storePrice - homeCostPerLoaf;
+  const resultDiv = document.getElementById('calcResult');
+
+  if (savingsPerLoaf <= 0) {
+    resultDiv.innerHTML = `
+      <div class="result-headline">結論：<strong>市販パンの方が安いため、金銭面での元は取れません</strong></div>
+      <div class="metrics-row">
+        <div class="metric-card"><span>手作り1斤のコスト</span><strong>${Math.round(homeCostPerLoaf)}円</strong><small>材料費＋電気代</small></div>
+        <div class="metric-card"><span>1斤あたりの損益</span><strong>-${Math.round(Math.abs(savingsPerLoaf))}円</strong><small>市販品より高コスト</small></div>
+      </div>
+    `;
+    return;
+  }
+
+  const breakEvenLoaves = Math.ceil(machinePrice / savingsPerLoaf);
+  const totalWeeks = breakEvenLoaves / weeklyFrequency;
+  const months = (totalWeeks / 4.333).toFixed(1);
+  const years = (totalWeeks / 52).toFixed(1);
+
+  resultDiv.innerHTML = `
+    <div class="result-headline">結論：約 <strong>${breakEvenLoaves.toLocaleString()}斤</strong>（約 <strong>${months}ヶ月 / ${years}年</strong>）で元が取れます！</div>
+    <div class="metrics-row">
+      <div class="metric-card"><span>手作り1斤のコスト</span><strong>${Math.round(homeCostPerLoaf)}円</strong><small>材料費＋電気代</small></div>
+      <div class="metric-card"><span>1斤あたりの節約額</span><strong>${Math.round(savingsPerLoaf)}円</strong><small>市販品との差額</small></div>
+      <div class="metric-card"><span>回収に必要な斤数</span><strong>${breakEvenLoaves.toLocaleString()}斤</strong><small>本体代金の回収</small></div>
+      <div class="metric-card"><span>回収までの期間</span><strong>約${months}ヶ月</strong><small>週${weeklyFrequency}斤ペースの場合</small></div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', calculateBreadCost);
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "slug": "home-bakery-bread-cost-breakeven",
+  "title": "ホームベーカリーは何斤で元が取れる？市販パンとのコスパ比較シミュレーター",
+  "category": "家電・エネルギー",
+  "summary": "ホームベーカリーの購入コストを何斤の食パンで作れば回収できるかを自動計算！材料費・電気代・普段買う市販パンの価格から、元が取れる食パンの枚数や期間をシミュレーションします。",
+  "targetKeywords": [
+    "ホームベーカリー 元取れる",
+    "ホームベーカリー コスパ 計算",
+    "食パン 手作り 節約 比較"
+  ],
+  "affiliateSearchQuery": "ホームベーカリー 本体",
+  "affiliateRecommendations": [
+    {
+      "name": "パナソニック ホームベーカリー ビストロ",
+      "description": "高精度な温度センサーで年中安定したプロ級の焼き上がり。本格派食パンを毎日楽しみたい方に最適です。",
+      "searchQuery": "パナソニック ホームベーカリー ビストロ"
+    },
+    {
+      "name": "シロカ 全自動ホームベーカリー",
+      "description": "手軽な価格帯で初心者にも人気。リーズナブルな本体価格のため、短期間で元が取れるコスパ最強モデルです。",
+      "searchQuery": "シロカ ホームベーカリー"
+    }
+  ],
+  "calculatorHtml": "<div class=\"calc-grid\">\n  <div class=\"form-group\">\n    <label for=\"machinePrice\">ホームベーカリー本体価格 (円)</label>\n    <input type=\"number\" id=\"machinePrice\" value=\"15000\" min=\"0\" step=\"500\" oninput=\"calculateBreadCost()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"storePrice\">市販食パン1斤の価格 (円)</label>\n    <input type=\"number\" id=\"storePrice\" value=\"220\" min=\"0\" step=\"10\" oninput=\"calculateBreadCost()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"ingredientCost\">手作り1斤あたりの材料費 (円)</label>\n    <input type=\"number\" id=\"ingredientCost\" value=\"95\" min=\"0\" step=\"5\" oninput=\"calculateBreadCost()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"electricityCost\">1回あたりの電気代 (円)</label>\n    <input type=\"number\" id=\"electricityCost\" value=\"15\" min=\"0\" step=\"1\" oninput=\"calculateBreadCost()\">\n  </div>\n  <div class=\"form-group\">\n    <label for=\"weeklyFrequency\">1週間に焼く回数 (斤/週)</label>\n    <input type=\"number\" id=\"weeklyFrequency\" value=\"3\" min=\"1\" step=\"1\" oninput=\"calculateBreadCost()\">\n  </div>\n</div>\n<div id=\"calcResult\" class=\"result-box\"></div>",
+  "calculatorJs": "function calculateBreadCost() {\n  const machinePrice = parseFloat(document.getElementById('machinePrice').value) || 0;\n  const storePrice = parseFloat(document.getElementById('storePrice').value) || 0;\n  const ingredientCost = parseFloat(document.getElementById('ingredientCost').value) || 0;\n  const electricityCost = parseFloat(document.getElementById('electricityCost').value) || 0;\n  const weeklyFrequency = parseFloat(document.getElementById('weeklyFrequency').value) || 0;\n\n  const homeCostPerLoaf = ingredientCost + electricityCost;\n  const savingsPerLoaf = storePrice - homeCostPerLoaf;\n  const resultDiv = document.getElementById('calcResult');\n\n  if (savingsPerLoaf <= 0) {\n    resultDiv.innerHTML = `\n      <div class=\"result-headline\">結論：<strong>市販パンの方が安いため、金銭面での元は取れません</strong></div>\n      <div class=\"metrics-row\">\n        <div class=\"metric-card\"><span>手作り1斤のコスト</span><strong>${Math.round(homeCostPerLoaf)}円</strong><small>材料費＋電気代</small></div>\n        <div class=\"metric-card\"><span>1斤あたりの損益</span><strong>-${Math.round(Math.abs(savingsPerLoaf))}円</strong><small>市販品より高コスト</small></div>\n      </div>\n    `;\n    return;\n  }\n\n  const breakEvenLoaves = Math.ceil(machinePrice / savingsPerLoaf);\n  const totalWeeks = breakEvenLoaves / weeklyFrequency;\n  const months = (totalWeeks / 4.333).toFixed(1);\n  const years = (totalWeeks / 52).toFixed(1);\n\n  resultDiv.innerHTML = `\n    <div class=\"result-headline\">結論：約 <strong>${breakEvenLoaves.toLocaleString()}斤</strong>（約 <strong>${months}ヶ月 / ${years}年</strong>）で元が取れます！</div>\n    <div class=\"metrics-row\">\n      <div class=\"metric-card\"><span>手作り1斤のコスト</span><strong>${Math.round(homeCostPerLoaf)}円</strong><small>材料費＋電気代</small></div>\n      <div class=\"metric-card\"><span>1斤あたりの節約額</span><strong>${Math.round(savingsPerLoaf)}円</strong><small>市販品との差額</small></div>\n      <div class=\"metric-card\"><span>回収に必要な斤数</span><strong>${breakEvenLoaves.toLocaleString()}斤</strong><small>本体代金の回収</small></div>\n      <div class=\"metric-card\"><span>回収までの期間</span><strong>約${months}ヶ月</strong><small>週${weeklyFrequency}斤ペースの場合</small></div>\n    </div>\n  `;\n}\n\ndocument.addEventListener('DOMContentLoaded', calculateBreadCost);",
+  "articleHtml": "<h2>ホームベーカリーは本当に節約になる？コスト構造を徹底分析</h2><p>ホームベーカリーの導入を検討する際、「本当に市販の食パンを買うより安上がりになるのか？」という疑問は誰もが抱くポイントです。結論から言えば、<strong>高級食パンを普段から買っている家庭や、頻繁に食パンを消費する世帯では確実に元が取れます</strong>。</p><p>一方、スーパーの特売で1斤100円前後（いわゆる激安食パン）を買っている場合、材料費＋電気代だけでも同程度のコストがかかるため、本体費用を含めた完全な節約目的での回収は難しくなります。しかし、安心安全な無添加材料を使えるメリットや、焼き立ての美味しさを味わえる「満足度の向上」というプライスレスな価値が存在します。</p><h3>1斤あたりの手作り食パンコストの内訳</h3><p>一般的に、シンプルな食パン（基本の角食パン）を1斤焼くのに必要な材料とその平均コストは以下のようになります。</p><ul><li><strong>強力粉（250g）：</strong>約50〜70円（業務スーパーや大容量パック利用時）</li><li><strong>ドライイースト（3g）：</strong>約15〜20円</li><li><strong>砂糖・塩・バター・スキムミルク：</strong>約20〜30円</li><li><strong>電気代（約1回4時間動作）：</strong>約10〜18円</li></ul><p>合計すると、<strong>1斤あたり約95円〜140円程度</strong>が実質コストとなります。ドラッグストアや格安スーパーのPB食パンと競うのは難しいですが、コンビニのプレミアム食パンや有名ベーカリーの食パン（1斤300〜500円）と比較すると、半分以下のコストで作ることができます。</p><h2>元を取るスピードを早める3つの節約テクニック</h2><h3>1. 材料を大容量パック・業務用で購入する</h3><p>ホームベーカリーのコスパを高める最大のポイントは「強力粉」と「ドライイースト」の調達です。スーパーで250g小袋を買うのではなく、2.5kgや25kgの業務用袋をオンラインショップで購入することで、1斤あたりの材料費を大きく下げられます。</p><h3>2. 電気代の安い夜間電力を活用する</h3><p>タイマー機能を使って、深夜電力プランが適用される夜間に焼き上がるようセットすることで、1回あたりの電気代を数十%抑えることが可能です。朝起きたときに焼きたての香りが広がるメリットもあります。</p><h3>3. 高価格帯のパン（リッチ食パン・全粒粉パン）を作る</h3><p>市販の高級生食パンや全粒粉パン、米粉パンは店舗で買うと非常に高価ですが、手作りなら数十円の追加コストで作れます。高付加価値なパンを作るほど、市販品との差額が大きくなり、本体代金を早く回収できます。</p>",
+  "createdAt": "2027-01-02"
+}
